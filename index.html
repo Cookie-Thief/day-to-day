@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Day to day</title>
+<meta name="claude:search" content="A personal phone learning app with short courses on radar and manufacturing. You swipe through bite-sized lesson cards, flip flashcards, and take quizzes with multiple choice and typed answers. A planner tab sorts quick notes into tasks, events and notes, with a day view, an inbox for end-of-day review and reminders. It looks like a clean iPhone app with a bottom tab bar and illustrated course cards, similar to Duolingo or Brilliant.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Day to day">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#121417">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident study companion; short bites, no clutter
+   IDEA: a pocket field notebook where each course is an instrument (radar scope, machine shop)
+   PICTURE: each course card carries its own drawn instrument: a sweeping radar scope, meshing gears
+   COLOUR/TYPE: white or near-black ground; phosphor green for radar, safety orange for manufacturing; Sora titles, Inter body
+   LAYOUT: one phone column, large iOS-style title, bottom tab bar, swipe decks for lessons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#121417,#eef0f2);--mute:light-dark(#5d636b,#9aa1aa);--card:light-dark(#f2f3f0,#181b20);--line:light-dark(#e2e4df,#2a2e35);--ok:#18a058;--bad:#d64545;--ac:#121417}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:34px}h2{font-size:24px}h3{font-size:18px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 96px)}
+.sub{color:var(--mute);font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
+.streak{background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.cont{display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);border-radius:20px;padding:16px 18px;margin-bottom:22px;width:100%;text-align:left}
+.cont b{display:block;font-family:Sora;font-size:17px}.cont span{opacity:.75;font-size:14px}
+.cont .go{margin-left:auto;font-size:22px}
+.course{display:block;width:100%;text-align:left;border-radius:24px;overflow:hidden;background:var(--card);margin-bottom:16px}
+.art{height:170px;display:block;width:100%}
+.course .info{padding:14px 18px 18px}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--mute);margin:-6px 0 6px -4px;padding:0 4px}
+.hero{border-radius:24px;overflow:hidden;margin-bottom:18px}
+.unit{background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:14px}
+.unit .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.pill{min-height:64px;border-radius:14px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:14px;gap:2px;padding:6px}
+.pill small{font-weight:500;color:var(--mute);font-size:12px}
+.pill.done small{color:var(--ok)}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:4px 18px 8px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.lc{flex:0 0 100%;scroll-snap-align:center;border-radius:24px;padding:24px 22px;min-height:360px;display:flex;flex-direction:column;color:#fff}
+.lc .n{font-size:13px;opacity:.8;font-weight:600}
+.lc h2{margin:12px 0 14px;font-size:26px}
+.lc p{margin:0;font-size:17px;line-height:1.6}
+.lc .k{margin-top:auto;padding-top:18px;font-size:15px;background:rgba(0,0,0,.18);border-radius:14px;padding:12px 14px}
+.nav{display:flex;gap:10px;margin-top:14px}
+.btn{min-height:50px;border-radius:14px;padding:0 18px;font-weight:600;background:var(--card);flex:1}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}.dots i{width:7px;height:7px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--ink)}
+.flip{perspective:1200px;height:300px;margin:8px 0 16px;width:100%;display:block}
+.fi{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:21px;font-family:Sora;font-weight:600}
+.face small{font-family:Inter;font-weight:500;font-size:13px;opacity:.7;position:absolute;top:18px}
+.face.f{background:var(--card)}
+.face.b{transform:rotateY(180deg);color:#fff;font-size:19px;line-height:1.4}
+.q{font-family:Sora;font-size:21px;font-weight:600;line-height:1.3;margin:10px 0 18px}
+.opt{display:block;width:100%;text-align:left;min-height:54px;border-radius:14px;background:var(--card);padding:14px 16px;margin-bottom:10px;border:2px solid transparent;font-weight:500}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+input.ans{width:100%;font:inherit;font-size:18px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
+.fb{border-radius:16px;padding:14px 16px;margin:14px 0;font-size:15px}
+.fb.ok{background:color-mix(in srgb,var(--ok) 15%,transparent)}.fb.bad{background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.fb b{display:block;font-size:16px;margin-bottom:4px}
+.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:600}
+.big{font-family:Sora;font-size:64px;font-weight:700;line-height:1;margin:24px 0 8px}
+.empty{background:var(--card);border-radius:20px;padding:22px;margin-top:8px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;max-width:160px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--mute);gap:3px}
+.tabs button.on{color:var(--ink)}
+.tabs svg{width:24px;height:24px}
+.sweep{transform-origin:100px 85px;animation:spin 4s linear infinite}
+.gear1{transform-origin:78px 80px;animation:spin 9s linear infinite}.gear2{transform-origin:138px 64px;animation:spin 6.4s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cap{background:var(--card);border-radius:20px;padding:12px;margin-bottom:16px}
+.cap textarea{width:100%;font:inherit;font-size:17px;border:0;background:transparent;color:var(--ink);resize:none;padding:6px}
+.cap textarea:focus{outline:none}.cap:focus-within{outline:3px solid var(--ink);outline-offset:1px}
+.cap .btn{width:100%;margin-top:6px}
+.cpv{font-size:14px;color:var(--mute);min-height:22px;padding:2px 6px}
+.chip{color:#fff;border-radius:999px;padding:2px 10px;font-weight:600;font-size:13px;margin-right:4px}
+.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;margin-bottom:16px;overflow-x:auto}
+.seg button{flex:1;min-height:40px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mute);white-space:nowrap;padding:0 10px}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg.sm{margin:10px 0}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.dy{border-radius:14px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);gap:2px}
+.dy small{font-size:12px;color:var(--mute)}.dy b{font-family:Sora;font-size:18px}.dy i{width:5px;height:5px;border-radius:9px;background:#e8621a}
+.dy.on{background:var(--ink);color:var(--bg)}.dy.on small{color:inherit;opacity:.7}
+.sh{margin:20px 0 8px;font-size:16px}
+.it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex:1}
+.it .tx{flex:1}.it .wh{font-size:13px;color:var(--mute)}
+.it.dn .tx>div:first-child{text-decoration:line-through;color:var(--mute)}
+.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--mute);flex:none;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.it.dn .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.kd{width:12px;height:12px;border-radius:4px;flex:none;margin:0 8px}
+.del{width:44px;height:44px;font-size:22px;color:var(--mute);flex:none}
+.ev{display:flex;align-items:center;gap:6px}.tm{width:64px;flex:none;font-weight:600;font-size:14px;white-space:nowrap}
+.rv{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.rv .tx{font-weight:500}.rv .seg{background:var(--bg)}.rv .seg button.on{background:var(--card)}.rv .btn:not(.pri){background:var(--bg)}
+.dt{display:flex;gap:8px}.dt input{flex:1;font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 70px);max-width:536px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.toast button{font-weight:700;color:var(--bg);text-decoration:underline;min-height:36px;padding:0 6px}
+@media(prefers-reduced-motion:reduce){.sweep,.gear1,.gear2{animation:none}.fi{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"><h1>Day to day</h1><p class="sub">Loading your courses…</p></main>
+<nav class="tabs" id="tabs"></nav>
+<script>
+{
+const COURSES=[
+{id:'radar',name:'Radar',tag:'Range, Doppler and antennas',color:'#0f9a68',dark:'#0b3d2c',units:[
+{id:'r1',title:'Pulses and range',lesson:[
+['A radar is a stopwatch','It sends a short burst of radio energy and times the echo. The signal goes out and comes back, so range = c × t ÷ 2.','Every microsecond of round trip ≈ 150 m.'],
+['PRF sets how far you see cleanly','Pulse repetition frequency (PRF) is pulses per second. If an echo arrives after the next pulse has left, the radar can’t tell which pulse it belongs to.','Max unambiguous range = c ÷ (2 × PRF). At 1 kHz that’s 150 km.'],
+['Pulse width sets how sharp you see','Two targets closer than c × τ ÷ 2 blur into one echo. Pulse compression gets around this by sweeping frequency inside a long pulse.','1 µs pulse → 150 m resolution. Compressed: c ÷ 2B.'],
+['The fourth-power problem','Energy spreads out on the way to the target and again on the way back, so echo power falls with range to the fourth power.','Doubling range takes 16× the power.']],
+cards:[['Range from echo time','R = c·t ÷ 2 (≈150 m per µs)'],['Max unambiguous range','c ÷ (2·PRF)'],['Range resolution','c·τ ÷ 2, or c ÷ 2B with pulse compression'],['Duty cycle','Pulse width × PRF'],['Echo power vs range','Falls as 1/R⁴']],
+quiz:[
+{t:'mc',q:'An echo returns 100 µs after the pulse leaves. How far away is the target?',o:['7.5 km','15 km','30 km','150 km'],a:1,w:'100 µs × 150 m per µs = 15 km.'},
+{t:'num',q:'PRF is 2 kHz. What is the max unambiguous range, in km?',v:75,tol:1,w:'c ÷ (2 × 2000) = 3×10⁸ ÷ 4000 = 75 km.'},
+{t:'mc',q:'To double detection range, transmit power must go up by…',o:['2×','4×','8×','16×'],a:3,w:'Range goes as the fourth root of power: 2⁴ = 16.'},
+{t:'num',q:'A 0.5 µs pulse gives what range resolution, in meters?',v:75,tol:1,w:'c·τ ÷ 2 = 3×10⁸ × 0.5×10⁻⁶ ÷ 2 = 75 m.'},
+{t:'txt',q:'Which technique lets a long pulse get fine range resolution?',acc:['pulse compression','compression','chirp','lfm','linear fm','linear frequency modulation'],w:'Pulse compression: a long coded or chirped pulse is squeezed by a matched filter, so resolution depends on bandwidth.'}]},
+{id:'r2',title:'Doppler',lesson:[
+['Moving targets shift frequency','A target moving toward you compresses the returning wave. Doppler shift fd = 2v ÷ λ, where v is speed along the line of sight.','The 2 is there because the shift happens going out and coming back.'],
+['Feel the numbers','At X-band (10 GHz, λ = 3 cm) each 1 m/s of closing speed adds about 67 Hz. A car at 30 m/s gives about 2 kHz.','X-band: ≈67 Hz per m/s.'],
+['Only radial speed counts','A jet crossing straight across the beam shows almost zero Doppler, however fast it flies. That is how a target can hide among ground clutter.','Tangential motion → near-zero Doppler.'],
+['The PRF trade','Doppler is sampled once per pulse, so speed becomes ambiguous past ±λ·PRF ÷ 4. Low PRF: clean range, ambiguous speed. High PRF: the opposite. Medium PRF juggles several PRFs to resolve both.','Max unambiguous speed = λ·PRF ÷ 4.']],
+cards:[['Doppler shift','fd = 2v ÷ λ'],['X-band Doppler per m/s','≈ 67 Hz (λ = 3 cm)'],['Max unambiguous velocity','λ·PRF ÷ 4'],['High PRF is good at…','Unambiguous velocity (range is ambiguous)'],['MTI','Moving target indication: filters out zero-Doppler clutter']],
+quiz:[
+{t:'mc',q:'Why is there a factor of 2 in fd = 2v ÷ λ?',o:['The wave is shifted on the way out and again on the way back','Radars use two antennas','I and Q channels double it','Nyquist sampling'],a:0,w:'The target sees a shifted wave, then re-radiates it while moving, shifting it again.'},
+{t:'num',q:'X-band (λ = 3 cm). A target closes at 150 m/s. Doppler shift in kHz?',v:10,tol:0.2,w:'2 × 150 ÷ 0.03 = 10,000 Hz = 10 kHz.'},
+{t:'mc',q:'A jet flies perpendicular to the radar beam. Its Doppler shift is…',o:['At its maximum','Near zero','Negative','Doubled'],a:1,w:'Only motion along the line of sight shifts frequency.'},
+{t:'mc',q:'Which PRF mode gives unambiguous velocity?',o:['Low PRF','Medium PRF','High PRF','PRF doesn’t matter'],a:2,w:'High PRF samples Doppler fast enough to avoid aliasing, at the cost of range ambiguity.'},
+{t:'txt',q:'What does MTI stand for?',acc:['moving target indication','moving target indicator'],w:'Moving target indication: it rejects stationary clutter at zero Doppler.'}]},
+{id:'r3',title:'Antennas and bands',lesson:[
+['Bigger dish, narrower beam','Beamwidth is roughly 70 × λ ÷ D degrees. A 1 m dish at 3 cm wavelength gives about 2°.','Double the dish → half the beamwidth.'],
+['Gain is focus','Gain G = 4πAₑ ÷ λ². It isn’t extra power, it’s power squeezed into one direction. A radar benefits twice: once sending, once receiving.','Gain helps on transmit and receive.'],
+['The band letters','L 1–2 GHz, S 2–4, C 4–8, X 8–12, Ku 12–18, Ka 27–40. Lower bands punch through rain and reach far; higher bands give sharp beams from small antennas.','Weather and long range → S. Fire control → X.'],
+['RCS: how big it looks','Radar cross section is the area a target “looks like” to the radar, in m² or dBsm. Shape beats size: flat plates facing the radar shine, angled facets deflect energy away.','0 dBsm = 1 m². 10 dBsm = 10 m².']],
+cards:[['Beamwidth (approx.)','≈ 70·λ ÷ D degrees'],['Antenna gain','G = 4πAₑ ÷ λ²'],['X-band','8–12 GHz'],['S-band','2–4 GHz'],['0 dBsm','1 m² radar cross section']],
+quiz:[
+{t:'num',q:'A 2 m dish at λ = 3 cm. Beamwidth in degrees?',v:1.05,tol:0.1,w:'70 × 0.03 ÷ 2 ≈ 1.05°.'},
+{t:'mc',q:'A long-range weather radar that must see through heavy rain would favor…',o:['S-band','Ku-band','Ka-band','W-band'],a:0,w:'Longer wavelengths are attenuated far less by rain.'},
+{t:'num',q:'A target has an RCS of 10 dBsm. What is that in m²?',v:10,tol:0.1,w:'10 dB = a factor of 10 over 1 m².'},
+{t:'mc',q:'Antenna gain comes from…',o:['Amplifying the signal','Focusing energy into a direction','Raising the frequency','Lowering the noise floor'],a:1,w:'An antenna is passive: gain is directivity, not added power.'}]}]},
+{id:'mfg',name:'Manufacturing',tag:'Lean, quality and processes',color:'#e8621a',dark:'#5a2208',units:[
+{id:'m1',title:'Lean basics',lesson:[
+['Waste is what the customer won’t pay for','Lean names seven wastes: Transport, Inventory, Motion, Waiting, Overproduction, Overprocessing, Defects. Many add an eighth: unused skills.','Remember it as TIMWOOD.'],
+['Takt time is the heartbeat','Takt = available production time ÷ customer demand. A 7.5 h shift (27,000 s) making 450 parts needs one part every 60 s.','Any step slower than takt is a bottleneck.'],
+['Pull, don’t push','Kanban cards or bins let the next step pull parts only when it needs them, which caps inventory. Overproduction is called the worst waste because it hides all the others.','Make only what’s pulled.'],
+['Make mistakes impossible','Poka-yoke designs errors out: a fixture that only accepts a part one way, a connector that can’t be plugged in backwards. Andon lets anyone stop the line to flag a problem.','Poka-yoke = mistake-proofing.']],
+cards:[['TIMWOOD','Transport, Inventory, Motion, Waiting, Overproduction, Overprocessing, Defects'],['Takt time','Available time ÷ customer demand'],['Kanban','A pull signal that authorizes making or moving parts'],['Poka-yoke','Mistake-proofing built into the process'],['5S','Sort, Set in order, Shine, Standardize, Sustain'],['Kaizen','Small, continuous improvement by the people doing the work']],
+quiz:[
+{t:'num',q:'An 8 h shift has two 30 min breaks. Demand is 420 parts. Takt time in seconds?',v:60,tol:0.5,w:'7 h = 25,200 s ÷ 420 = 60 s.'},
+{t:'mc',q:'Which waste is often called the worst?',o:['Motion','Overproduction','Transport','Waiting'],a:1,w:'It creates inventory and hides every other problem.'},
+{t:'mc',q:'A fixture pin that only lets a part load one way is an example of…',o:['Kanban','Andon','Poka-yoke','SMED'],a:2,w:'It makes the wrong orientation physically impossible.'},
+{t:'txt',q:'5S: Sort, Set in order, Shine, Standardize and… ?',acc:['sustain'],w:'Sustain: keep the discipline so it doesn’t slide back.'}]},
+{id:'m2',title:'Quality and SPC',lesson:[
+['Two kinds of variation','Common cause is the normal noise of a stable process. Special cause means something changed: a worn tool, a new material lot, a new operator.','Control charts tell the two apart.'],
+['Control limits','Drawn at the process mean ± 3σ, calculated from the process itself, not the drawing. A point outside, or a run of 7 on one side of the mean, signals special cause.','Control limits: voice of the process. Spec limits: voice of the customer.'],
+['Cp and Cpk','Cp = (USL − LSL) ÷ 6σ asks “would it fit if centered?” Cpk = min(USL − μ, μ − LSL) ÷ 3σ asks “does it fit where it actually sits?”','1.33 is a common minimum, 1.67 for critical features.'],
+['OEE','Overall equipment effectiveness = Availability × Performance × Quality. 90% × 95% × 99% ≈ 85%, often called world class.','Three losses: downtime, slow cycles, scrap.']],
+cards:[['Common vs special cause','Normal process noise vs something changed'],['Control limits','Mean ± 3σ of the process'],['Cp','(USL − LSL) ÷ 6σ'],['Cpk','min(USL − μ, μ − LSL) ÷ 3σ'],['OEE','Availability × Performance × Quality'],['Six Sigma','3.4 defects per million opportunities']],
+quiz:[
+{t:'num',q:'USL 10.6, LSL 10.0, σ = 0.05. What is Cp?',v:2,tol:0.02,w:'0.6 ÷ (6 × 0.05) = 0.6 ÷ 0.3 = 2.0.'},
+{t:'num',q:'Same part, but the mean has drifted to 10.4. What is Cpk?',v:1.33,tol:0.02,w:'min(0.2, 0.4) ÷ 0.15 = 1.33.'},
+{t:'mc',q:'A point falls outside the 3σ control limits. This suggests…',o:['Common-cause variation','A special cause','The spec is too tight','Nothing, it’s random'],a:1,w:'Beyond 3σ is very unlikely from normal noise, so look for what changed.'},
+{t:'num',q:'Availability 80%, Performance 90%, Quality 95%. OEE in %?',v:68.4,tol:0.5,w:'0.8 × 0.9 × 0.95 = 0.684 → 68.4%.'},
+{t:'txt',q:'In DMAIC (Define, Measure, Analyze, Improve, …), what does C stand for?',acc:['control'],w:'Control: lock in the gain with charts, standard work and audits.'}]},
+{id:'m3',title:'Making parts',lesson:[
+['Milling and turning','Milling spins the cutter and moves the part. Turning spins the part against a still tool on a lathe. Turning makes round parts; milling makes flats, pockets and slots.','Round → lathe. Prismatic → mill.'],
+['Molding wins at volume','Injection molding shoots molten plastic into a steel mold. The tool can cost tens of thousands of dollars, but each part costs cents.','High tooling cost, low part cost.'],
+['Additive: no tooling','3D printing builds layer by layer. No tooling and complex internal shapes make it ideal for prototypes and low volumes, but it’s slower and costlier per part at scale.','Great for one-offs and odd shapes.'],
+['Design for manufacturing','Add draft so molded parts release. Avoid sharp inside corners, since a round cutter can’t make them. Keep walls even to prevent sink marks and warping.','Draft, radii, uniform walls.']],
+cards:[['Turning','Part spins, tool is still (lathe)'],['Milling','Tool spins, part moves'],['Draft angle','Taper on molded walls so parts release'],['SMED','Single-minute exchange of die: fast changeovers'],['DFM','Design for manufacturing: make parts easy to make']],
+quiz:[
+{t:'mc',q:'Best process for 500,000 identical plastic housings?',o:['3D printing','CNC milling','Injection molding','Hand fabrication'],a:2,w:'Tool cost is spread over huge volume, so per-part cost is tiny.'},
+{t:'mc',q:'A round shaft with grooves is mainly made by…',o:['Turning','Milling','Molding','Stamping'],a:0,w:'Rotational parts are turned on a lathe.'},
+{t:'txt',q:'What is added to molded walls so the part releases from the mold?',acc:['draft','draft angle','taper'],w:'Draft: usually 1–2° on walls parallel to the pull direction.'},
+{t:'mc',q:'Why can’t a milled pocket have perfectly sharp inside corners?',o:['The cutter is round','The metal springs back','Coolant gets in the way','It’s a drawing convention'],a:0,w:'A spinning end mill leaves a radius equal to its own radius.'}]}]}
+];
+
+const KEY='dtd.v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.u=S.u||{};S.fc=S.fc||{};S.st=S.st||{n:0,last:''};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const day=(d=new Date())=>{const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return day(d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const touch=()=>{const t=day(),y=addDays(-1);if(S.st.last===t)return;S.st.n=S.st.last===y?S.st.n+1:1;S.st.last=t;save()};
+const streak=()=>(S.st.last===day()||S.st.last===addDays(-1))?S.st.n:0;
+const unitState=id=>S.u[id]||(S.u[id]={lesson:false,best:null});
+const courseOf=id=>COURSES.find(c=>c.id===id);
+const unitOf=(c,id)=>c.units.find(u=>u.id===id);
+const pct=c=>{let d=0;c.units.forEach(u=>{const s=S.u[u.id]||{};if(s.lesson)d++;if(s.best!=null&&s.best>=.7)d++});return Math.round(d/(c.units.length*2)*100)};
+const INT=[0,1,3,7,14,30];
+const allCards=()=>COURSES.flatMap(c=>c.units.flatMap(u=>u.cards.map((k,i)=>({c,u,k,id:u.id+'-'+i}))));
+const due=()=>allCards().filter(x=>{const f=S.fc[x.id];return f&&f.due<=day()});
+
+function radarArt(c){
+  const blips=[[132,58],[74,112],[148,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#7dffc4"/><circle cx="${x}" cy="${y}" r="8" fill="#7dffc4" opacity=".18"/>`).join('');
+  return `<svg class="art" viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${c.color}"/><stop offset="1" stop-color="${c.dark}"/></radialGradient>
+<linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dffc4" stop-opacity="0"/><stop offset="1" stop-color="#7dffc4" stop-opacity=".55"/></linearGradient></defs>
+<rect width="200" height="170" fill="${c.dark}"/>
+<circle cx="100" cy="85" r="74" fill="url(#rg)" opacity=".55"/>
+${[24,48,72].map(r=>`<circle cx="100" cy="85" r="${r}" fill="none" stroke="#7dffc4" stroke-opacity=".35" stroke-width="1"/>`).join('')}
+<path d="M100 11V159M26 85H174" stroke="#7dffc4" stroke-opacity=".25"/>
+<g class="sweep"><path d="M100 85L172 85A72 72 0 0 0 151 34Z" fill="url(#sw)"/><path d="M100 85H172" stroke="#b8ffe0" stroke-width="1.5"/></g>${blips}</svg>`}
+function gear(cx,cy,r,n){let p='';for(let i=0;i<n*2;i++){const a1=Math.PI*i/n,a2=Math.PI*(i+1)/n,R=i%2?r:r+7;p+=(i?'L':'M')+(cx+R*Math.cos(a1)).toFixed(1)+' '+(cy+R*Math.sin(a1)).toFixed(1)+'L'+(cx+R*Math.cos(a2)).toFixed(1)+' '+(cy+R*Math.sin(a2)).toFixed(1)}return p+'Z'}
+function mfgArt(c){
+  return `<svg class="art" viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="200" height="170" fill="${c.dark}"/>
+<rect y="118" width="200" height="52" fill="#000" opacity=".25"/>
+<g class="gear1"><path d="${gear(78,80,30,12)}" fill="${c.color}"/><circle cx="78" cy="80" r="11" fill="${c.dark}"/></g>
+<g class="gear2"><path d="${gear(138,64,20,8)}" fill="#ffb27a"/><circle cx="138" cy="64" r="7" fill="${c.dark}"/></g>
+<rect x="10" y="132" width="180" height="10" rx="5" fill="#ffb27a" opacity=".5"/>
+${[30,82,134].map(x=>`<rect x="${x}" y="114" width="26" height="18" rx="3" fill="${c.color}" opacity=".9"/><rect x="${x}" y="114" width="26" height="5" rx="2" fill="#fff" opacity=".25"/>`).join('')}
+${[20,60,100,140,180].map(x=>`<circle cx="${x}" cy="137" r="3" fill="${c.dark}"/>`).join('')}</svg>`}
+const art=c=>c.id==='radar'?radarArt(c):mfgArt(c);
+
+let V={tab:'learn',v:'home'};
+const app=document.getElementById('app'),tabs=document.getElementById('tabs');
+const ICON={learn:'<path d="M4 6l8-3 8 3-8 3-8-3zm3 2v5c0 2 2.5 3.5 5 3.5s5-1.5 5-3.5V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',review:'<rect x="4" y="6" width="13" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3h10a2 2 0 012 2v12" fill="none" stroke="currentColor" stroke-width="2"/>',plan:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/>'};
+function drawTabs(){const n=due().length;tabs.innerHTML=[['learn','Learn'],['review','Review'+(n?' ('+n+')':'')],['plan','Planner']].map(([k,l])=>`<button data-tab="${k}" class="${V.tab===k?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}</button>`).join('')}
+function go(v){V=Object.assign({tab:V.tab},v);render();window.scrollTo(0,0)}
+
+function home(){
+  const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  let next=null;for(const c of COURSES){for(const u of c.units){const s=S.u[u.id]||{};if(!s.lesson){next={c,u,m:'lesson'};break}if(s.best==null||s.best<.7){next={c,u,m:'quiz'};break}}if(next)break}
+  const n=due().length;
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="hi" title="Tap to set your name">${g}${S.name?', '+esc(S.name):''}</h1></div><span class="streak">🔥 ${streak()} day${streak()===1?'':'s'}</span></div>
+${next?`<button class="cont" data-go="${next.m}" data-c="${next.c.id}" data-u="${next.u.id}"><div><span>${next.m==='lesson'?'Up next':'Ready for the quiz'}</span><b>${esc(next.c.name)}: ${esc(next.u.title)}</b></div><span class="go">→</span></button>`:''}
+${n?`<button class="cont" style="background:var(--card);color:var(--ink)" data-tabgo="review"><div><span>Flashcards due today</span><b>${n} card${n>1?'s':''} to review</b></div><span class="go">→</span></button>`:''}
+<h2 style="margin:6px 0 14px">Your courses</h2>
+${COURSES.map(c=>`<button class="course" data-go="course" data-c="${c.id}">${art(c)}<div class="info"><h3>${esc(c.name)}</h3><div class="sub">${esc(c.tag)} · ${c.units.length} units</div><div class="bar"><i style="width:${pct(c)}%;background:${c.color}"></i></div></div></button>`).join('')}`}
+
+function course(c){
+  return `<button class="back" data-go="home">‹ Courses</button><div class="hero">${art(c)}</div>
+<h1>${esc(c.name)}</h1><p class="sub" style="margin:6px 0 18px">${esc(c.tag)} · ${pct(c)}% complete</p>
+${c.units.map((u,i)=>{const s=S.u[u.id]||{};return `<div class="unit"><div class="sub">Unit ${i+1}</div><h3>${esc(u.title)}</h3><div class="row">
+<button class="pill ${s.lesson?'done':''}" data-go="lesson" data-c="${c.id}" data-u="${u.id}">Lesson<small>${s.lesson?'Done ✓':u.lesson.length+' cards'}</small></button>
+<button class="pill" data-go="flash" data-c="${c.id}" data-u="${u.id}">Flashcards<small>${u.cards.length} cards</small></button>
+<button class="pill ${s.best>=.7?'done':''}" data-go="quiz" data-c="${c.id}" data-u="${u.id}">Quiz<small>${s.best==null?u.quiz.length+' questions':'Best '+Math.round(s.best*100)+'%'}</small></button></div></div>`}).join('')}`}
+
+function lesson(c,u){
+  return `<button class="back" data-go="course" data-c="${c.id}">‹ ${esc(c.name)}</button><h2 style="margin-bottom:14px">${esc(u.title)}</h2>
+<div class="deck" id="deck">${u.lesson.map(([h,p,k],i)=>`<article class="lc" style="background:linear-gradient(160deg,${c.color},${c.dark})"><span class="n">${i+1} of ${u.lesson.length}</span><h2>${esc(h)}</h2><p>${esc(p)}</p><div class="k">${esc(k)}</div></article>`).join('')}</div>
+<div class="dots" id="dots">${u.lesson.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+<div class="nav" id="lnav"><button class="btn" id="prev">Back</button><button class="btn pri" id="next">Next</button></div>`}
+function wireLesson(c,u){
+  const d=document.getElementById('deck'),dots=[...document.querySelectorAll('#dots i')],n=u.lesson.length;
+  const idx=()=>Math.round(d.scrollLeft/d.clientWidth);
+  const sync=()=>{const i=idx();dots.forEach((x,j)=>x.classList.toggle('on',j===i));
+    const nav=document.getElementById('lnav');
+    if(i===n-1){if(!unitState(u.id).lesson){unitState(u.id).lesson=true;touch();save()}
+      nav.innerHTML=`<button class="btn" data-go="flash" data-c="${c.id}" data-u="${u.id}">Flashcards</button><button class="btn pri" data-go="quiz" data-c="${c.id}" data-u="${u.id}">Take the quiz</button>`}
+    else if(!document.getElementById('next')){nav.innerHTML='<button class="btn" id="prev">Back</button><button class="btn pri" id="next">Next</button>';bind()}};
+  const to=i=>d.children[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  const bind=()=>{document.getElementById('prev').onclick=()=>to(idx()-1);document.getElementById('next').onclick=()=>to(idx()+1)};
+  bind();let t;d.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(sync,80)});
+  d.tabIndex=0;d.addEventListener('keydown',e=>{if(e.key==='ArrowRight')to(idx()+1);if(e.key==='ArrowLeft')to(idx()-1)})}
+
+let FQ=null;
+function startFlash(list,back){FQ={q:list.slice(),done:0,total:list.length,back}}
+function flash(){
+  const back=FQ.back;
+  if(!FQ.q.length)return `<button class="back" data-go="${back.v}" data-c="${back.c||''}">‹ Back</button><div class="big">✓</div><h2>Deck done</h2><p class="sub">${FQ.total} card${FQ.total>1?'s':''} reviewed. Cards you knew come back in a few days; ones you missed come back sooner.</p><div class="nav"><button class="btn pri" data-go="${back.v}" data-c="${back.c||''}">Done</button></div>`;
+  const x=FQ.q[0];
+  return `<button class="back" data-go="${back.v}" data-c="${back.c||''}">‹ Back</button>
+<div class="prog"><span>${esc(x.c.name)} · ${esc(x.u.title)}</span><span>${FQ.done}/${FQ.total}</span></div>
+<button class="flip" id="flip" aria-label="Flip card"><div class="fi"><div class="face f"><small>Tap to flip</small>${esc(x.k[0])}</div><div class="face b" style="background:linear-gradient(160deg,${x.c.color},${x.c.dark})">${esc(x.k[1])}</div></div></button>
+<div class="nav"><button class="btn" id="again">Again</button><button class="btn pri" id="got">Got it</button></div>`}
+function wireFlash(){
+  const f=document.getElementById('flip');if(!f)return;
+  f.onclick=()=>f.classList.toggle('on');
+  const grade=ok=>{const x=FQ.q.shift(),cur=S.fc[x.id]||{b:0};
+    if(ok){cur.b=Math.min(cur.b+1,INT.length-1);cur.due=addDays(INT[cur.b]);FQ.done++}else{cur.b=0;cur.due=day();FQ.q.push(x)}
+    S.fc[x.id]=cur;touch();save();render()};
+  document.getElementById('again').onclick=()=>grade(false);document.getElementById('got').onclick=()=>grade(true)}
+
+let QZ=null;
+const norm=s=>String(s).toLowerCase().replace(/[^a-z0-9.]/g,'');
+function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
+function check(q,v){
+  if(q.t==='num'){const x=parseFloat(String(v).replace(/,/g,'').replace(/[^0-9.\-]/g,''));return !isNaN(x)&&Math.abs(x-q.v)<=q.tol}
+  const a=norm(v);if(!a)return false;return q.acc.some(s=>{const b=norm(s);return a===b||(b.length>5&&lev(a,b)<=2)})}
+function quiz(c,u){
+  const back=`<button class="back" data-go="course" data-c="${c.id}">‹ ${esc(c.name)}</button>`;
+  if(QZ.i>=u.quiz.length){const sc=QZ.right/u.quiz.length;
+    return `${back}<div class="big">${Math.round(sc*100)}%</div><h2>${sc>=.7?'Nice work':'Worth another pass'}</h2><p class="sub">${QZ.right} of ${u.quiz.length} right on ${esc(u.title)}. ${sc>=.7?'This unit counts as passed.':'Score 70% or more to pass the unit.'}</p>
+<div class="nav"><button class="btn" data-go="quiz" data-c="${c.id}" data-u="${u.id}">Retry</button><button class="btn pri" data-go="course" data-c="${c.id}">Back to course</button></div>`}
+  const q=u.quiz[QZ.i],a=QZ.ans;
+  let body='';
+  if(q.t==='mc')body=q.o.map((o,i)=>`<button class="opt ${a!=null?(i===q.a?'ok':i===a.pick?'bad':''):''}" data-pick="${i}" ${a!=null?'disabled':''}>${esc(o)}</button>`).join('');
+  else body=`<form id="tf"><input class="ans" id="ta" autocomplete="off" autocapitalize="off" ${q.t==='num'?'inputmode="decimal"':''} placeholder="${q.t==='num'?'Type a number':'Type your answer'}" ${a!=null?'disabled value="'+esc(a.val)+'"':''}>${a==null?'<div class="nav"><button class="btn pri">Check</button></div>':''}</form>`;
+  const right=q.t==='mc'?q.o[q.a]:q.t==='num'?q.v:q.acc[0];
+  const fb=a!=null?`<div class="fb ${a.ok?'ok':'bad'}"><b>${a.ok?'Correct':'Not quite. Answer: '+esc(right)}</b>${esc(q.w)}</div><div class="nav"><button class="btn pri" id="qn">${QZ.i===u.quiz.length-1?'See score':'Next'}</button></div>`:'';
+  return `${back}<div class="prog"><span>${esc(u.title)}</span><span>${QZ.i+1} of ${u.quiz.length}</span></div><div class="bar"><i style="width:${QZ.i/u.quiz.length*100}%;background:${c.color}"></i></div>
+<div class="q">${esc(q.q)}</div>${body}${fb}`}
+function wireQuiz(c,u){
+  if(QZ.i>=u.quiz.length){if(!QZ.saved){const s=unitState(u.id),sc=QZ.right/u.quiz.length;s.best=Math.max(s.best||0,sc);QZ.saved=1;touch();save()}return}
+  const q=u.quiz[QZ.i];
+  const answer=(ok,extra)=>{QZ.ans=Object.assign({ok},extra);if(ok)QZ.right++;render()};
+  document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pick;answer(i===q.a,{pick:i})});
+  const tf=document.getElementById('tf');if(tf&&QZ.ans==null){const ta=document.getElementById('ta');ta.focus();tf.onsubmit=e=>{e.preventDefault();if(!ta.value.trim())return;answer(check(q,ta.value),{val:ta.value})}}
+  const qn=document.getElementById('qn');if(qn)qn.onclick=()=>{QZ.i++;QZ.ans=null;render();window.scrollTo(0,0)}}
+
+function review(){
+  const d=due(),seen=Object.keys(S.fc).length;
+  return `<h1 style="margin-bottom:6px">Review</h1><p class="sub" style="margin:0 0 18px">Flashcards come back on a schedule: tomorrow, then 3, 7, 14 and 30 days as you get them right.</p>
+${d.length?`<div class="empty"><h2>${d.length} due today</h2><p class="sub">Mixed from every course you’ve started.</p><div class="nav"><button class="btn pri" id="rv">Start review</button></div></div>`:`<div class="empty"><h3>All caught up</h3><p class="sub">${seen?'Nothing due today. '+seen+' cards in rotation.':'Open any unit’s flashcards to start building your review deck.'}</p></div>`}
+<h2 style="margin:24px 0 12px">Practice a whole course</h2>
+${COURSES.map(c=>`<button class="cont" style="background:linear-gradient(160deg,${c.color},${c.dark});color:#fff" data-allc="${c.id}"><div><span>All flashcards</span><b>${esc(c.name)}</b></div><span class="go">→</span></button>`).join('')}`}
+/* ---------- Planner ---------- */
+S.items=S.items||[];S.pt=S.pt||'today';
+const WD=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+const MO=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const pad=n=>String(n).padStart(2,'0');
+const parseDay=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+function parse(raw){
+  const t=' '+raw.toLowerCase()+' ';let date=null,time=null;const now=new Date();
+  const set=d=>{date=day(d)};
+  if(/\btoday\b|\btonight\b|\bthis (morning|afternoon|evening)\b/.test(t))set(now);
+  if(/\btomorrow\b|\btmrw\b/.test(t)){const d=new Date();d.setDate(d.getDate()+1);set(d)}
+  let m=t.match(/\bin (\d+) (day|days|week|weeks)\b/);if(m){const d=new Date();d.setDate(d.getDate()+(+m[1])*(m[2].startsWith('week')?7:1));set(d)}
+  m=t.match(/\b(next )?(sun|mon|tue|tues|wed|thu|thur|thurs|fri|sat)(day|nesday|sday|urday)?\b/);
+  if(m&&!date){const k=WD.findIndex(w=>w.startsWith(m[2].slice(0,3)));const d=new Date();let diff=(k-d.getDay()+7)%7;if(diff===0)diff=7;d.setDate(d.getDate()+diff);set(d)}
+  m=t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.? (\d{1,2})(st|nd|rd|th)?\b/);
+  if(m){const d=new Date(now.getFullYear(),MO.indexOf(m[1].slice(0,3)),+m[2]);if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d.setFullYear(d.getFullYear()+1);set(d)}
+  m=t.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/);
+  if(m&&!date){let y=m[3]?+m[3]:now.getFullYear();if(y<100)y+=2000;const d=new Date(y,+m[1]-1,+m[2]);if(!m[3]&&d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d.setFullYear(y+1);set(d)}
+  m=t.match(/\b(?:at |@ ?)?(\d{1,2})(?::(\d{2}))? ?(am|pm|a\.m\.|p\.m\.)/)||t.match(/\b(?:at |@ ?)(\d{1,2})(?::(\d{2}))?\b/)||t.match(/\b(\d{1,2}):(\d{2})\b/);
+  if(m){let h=+m[1];const mi=m[2]?+m[2]:0;const ap=m[3]||'';if(ap.startsWith('p')&&h<12)h+=12;if(ap.startsWith('a')&&h===12)h=0;if(!ap&&h>=1&&h<=6)h+=12;if(h<24&&mi<60)time=pad(h)+':'+pad(mi)}
+  if(/\bnoon\b/.test(t))time='12:00';
+  if(/\btonight\b/.test(t)&&!time)time='19:00';
+  if(time&&!date){const d=new Date();const [h,mi]=time.split(':').map(Number);if(h*60+mi<d.getHours()*60+d.getMinutes())d.setDate(d.getDate()+1);set(d)}
+  m=t.match(/\bin (\d+) (min|mins|minutes|hour|hours|hr|hrs)\b/);if(m){const d=new Date(Date.now()+(+m[1])*(m[2].startsWith('h')?3600e3:60e3));set(d);time=pad(d.getHours())+':'+pad(d.getMinutes())}
+  const ev=/\b(meeting|meet|appointment|appt|dentist|doctor|call with|lunch|dinner|breakfast|coffee|interview|class|flight|party|game|practice|event|conference|1:1|standup|review with)\b/.test(t);
+  const task=/\b(need to|have to|must|should|remember to|don'?t forget|todo|to do|buy|call|email|text|send|pay|book|schedule|finish|submit|order|pick up|fix|clean|renew|sign up|reply|print|due|by )\b/.test(t)||/^\s*(buy|call|email|pay|finish|submit|send|book|fix|order|clean|renew|get|make|write|read)\b/.test(t);
+  let kind='note';
+  if(ev&&(date||time))kind='event';else if(task||(date&&!time))kind='task';else if(time&&date)kind='event';
+  if(/\bby\b/.test(t)&&kind==='event'&&!ev)kind='task';
+  return {kind,date,time}}
+const KIND={task:'Task',event:'Event',note:'Note'};
+const KC={task:'#2f6bff',event:'#e8621a',note:'#8a6d2f'};
+const fmtDay=d=>{if(!d)return '';if(d===day())return 'Today';if(d===addDays(1))return 'Tomorrow';if(d===addDays(-1))return 'Yesterday';return parseDay(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
+const fmtTime=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+pad(m):'')+(h<12?' AM':' PM')};
+const when=x=>[fmtDay(x.date),fmtTime(x.time)].filter(Boolean).join(', ');
+const inbox=()=>S.items.filter(x=>!x.rev);
+const byWhen=(a,b)=>((a.date||'9')+(a.time||'99')).localeCompare((b.date||'9')+(b.time||'99'));
+let undo=null;
+function itemRow(x,opts={}){
+  const over=x.kind==='task'&&!x.done&&x.date&&x.date<day();
+  return `<div class="it ${x.done?'dn':''}" data-id="${x.id}">
+${x.kind==='task'?`<button class="ck" data-act="done" aria-label="Mark done">${x.done?'✓':''}</button>`:`<span class="kd" style="background:${KC[x.kind]}"></span>`}
+<div class="tx"><div>${esc(x.text)}</div><div class="wh">${x.kind==='note'?'Note':esc(when(x)||'No date')}${over?' · <b style="color:var(--bad)">Overdue</b>':''}</div></div>
+<button class="del" data-act="del" aria-label="Delete">×</button></div>`}
+function planner(){
+  const tab=S.pt,ib=inbox(),late=new Date().getHours()>=17;
+  const strip=[...Array(7)].map((_,i)=>{const d=addDays(i),dt=parseDay(d),n=S.items.filter(x=>x.date===d&&!x.done&&x.kind!=='note').length;return `<button class="dy ${V.pd===d?'on':''}" data-day="${d}"><small>${dt.toLocaleDateString(undefined,{weekday:'short'})}</small><b>${dt.getDate()}</b><i style="opacity:${n?1:0}"></i></button>`}).join('');
+  let body='';
+  if(tab==='today'){const sel=V.pd||day();
+    const ev=S.items.filter(x=>x.kind==='event'&&x.date===sel).sort(byWhen);
+    const tk=S.items.filter(x=>x.kind==='task'&&(x.date===sel||(sel===day()&&x.date&&x.date<day()&&!x.done))).sort(byWhen);
+    body=`<div class="strip">${strip}</div><h3 class="sh">Schedule · ${esc(fmtDay(sel))}</h3>${ev.length?ev.map(x=>`<div class="ev"><span class="tm">${esc(fmtTime(x.time)||'All day')}</span>${itemRow(x)}</div>`).join(''):'<p class="sub">No events.</p>'}
+<h3 class="sh">Tasks</h3>${tk.length?tk.map(x=>itemRow(x)).join(''):'<p class="sub">Nothing due.</p>'}`}
+  else if(tab==='up'){const all=S.items.filter(x=>x.kind!=='note'&&!x.done&&x.date&&x.date>=day()).sort(byWhen);const nod=S.items.filter(x=>x.kind==='task'&&!x.done&&!x.date);
+    const g={};all.forEach(x=>(g[x.date]=g[x.date]||[]).push(x));
+    body=(Object.keys(g).length?Object.entries(g).map(([d,xs])=>`<h3 class="sh">${esc(fmtDay(d))}</h3>${xs.map(x=>itemRow(x)).join('')}`).join(''):'<p class="sub">Nothing scheduled ahead.</p>')+(nod.length?`<h3 class="sh">Someday (no date)</h3>${nod.map(x=>itemRow(x)).join('')}`:'')}
+  else if(tab==='inbox'){body=ib.length?`<p class="sub">Check how each capture was sorted, fix the type or date, then tap “Looks good”.</p>`+ib.map(x=>`<div class="rv" data-id="${x.id}"><div class="tx">${esc(x.text)}</div>
+<div class="seg sm">${['task','event','note'].map(k=>`<button data-kind="${k}" class="${x.kind===k?'on':''}">${KIND[k]}</button>`).join('')}</div>
+${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.date||''}" aria-label="Date"><input type="time" data-f="time" value="${x.time||''}" aria-label="Time"></div>`:''}
+<div class="nav"><button class="btn" data-act="del">Delete</button><button class="btn pri" data-act="ok">Looks good</button></div></div>`).join('')+(ib.length>1?`<div class="nav"><button class="btn" id="allok">Accept all ${ib.length}</button></div>`:''):'<div class="empty"><h3>Inbox zero</h3><p class="sub">Everything you’ve captured has been reviewed.</p></div>'}
+  else{const ns=S.items.filter(x=>x.kind==='note').sort((a,b)=>b.c-a.c);body=ns.length?ns.map(x=>itemRow(x)).join(''):'<p class="sub">Notes you capture land here.</p>'}
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Planner</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'🔔 On':'🔔 Reminders'}</button></div>
+<form id="cap" class="cap"><textarea id="capt" rows="2" placeholder="Jot anything: “dentist Fri 3pm”, “email Sam the quote by Tuesday”, “idea: …”"></textarea><div class="cpv" id="cpv"></div><button class="btn pri" id="capb">Add</button></form>
+${late&&ib.length&&tab!=='inbox'?`<button class="cont" data-pt="inbox"><div><span>End of day review</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
+<div class="seg">${[['today','Today'],['up','Upcoming'],['inbox','Inbox'+(ib.length?' ('+ib.length+')':'')],['notes','Notes']].map(([k,l])=>`<button data-pt="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
+${body}${undo?`<div class="toast">Deleted “${esc(undo.text.slice(0,28))}” <button id="undo">Undo</button></div>`:''}`}
+function wirePlanner(){
+  const ta=document.getElementById('capt'),pv=document.getElementById('cpv');
+  const show=()=>{const v=ta.value.trim();if(!v){pv.innerHTML='';return}const p=parse(v);pv.innerHTML=`<span class="chip" style="background:${KC[p.kind]}">${KIND[p.kind]}</span> ${esc(when(p)||(p.kind==='note'?'Saved to notes':'No date yet'))}`};
+  ta.addEventListener('input',show);
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('cap').requestSubmit()}});
+  document.getElementById('cap').onsubmit=e=>{e.preventDefault();const v=ta.value.trim();if(!v)return;const p=parse(v);
+    S.items.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:v,done:false,rev:false,c:Date.now()},p));save();render();
+    const f=document.getElementById('capt');f.focus();const pv2=document.getElementById('cpv');pv2.innerHTML=`Added as <b>${KIND[p.kind].toLowerCase()}</b>${when(p)?' for '+esc(when(p)):''}. You can fix it in Inbox.`};
+  const find=el=>S.items.find(x=>x.id===el.closest('[data-id]').dataset.id);
+  app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const x=find(b),a=b.dataset.act;
+    if(a==='done'){x.done=!x.done;if(x.done)x.rev=true}
+    if(a==='del'){undo=x;S.items=S.items.filter(y=>y!==x);clearTimeout(window._ut);window._ut=setTimeout(()=>{undo=null;if(V.tab==='plan')render()},6000)}
+    if(a==='ok')x.rev=true;save();render()});
+  app.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const x=find(b);x.kind=b.dataset.kind;save();render()});
+  app.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{const x=find(i);x[i.dataset.f]=i.value||null;save()});
+  const ao=document.getElementById('allok');if(ao)ao.onclick=()=>{inbox().forEach(x=>x.rev=true);save();render()};
+  const u=document.getElementById('undo');if(u)u.onclick=()=>{S.items.push(undo);undo=null;save();render()};
+  document.getElementById('notif').onclick=async()=>{
+    if(typeof Notification==='undefined'){toast('Reminders need the app installed on your home screen. Until then they show inside the app.');return}
+    try{const r=await Notification.requestPermission();toast(r==='granted'?'Reminders are on.':'Reminders were not allowed. They’ll show inside the app instead.')}catch(e){toast('Reminders show inside the app for now.')}render()}}
+function toast(msg,actions=''){let t=document.getElementById('tt');if(!t){t=document.createElement('div');t.id='tt';t.className='toast';document.body.appendChild(t)}t.innerHTML=esc(msg)+actions;t.style.display='flex';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',actions?15000:5000);return t}
+/* reminders: events 15 min before, timed tasks at their time, morning nudge for tasks due today */
+S.sent=S.sent||{};
+function tick(){
+  const now=new Date(),nm=now.getTime();
+  for(const x of S.items){if(x.done||x.kind==='note'||!x.date)continue;
+    const at=x.time?parseDay(x.date).getTime()+(+x.time.slice(0,2))*3600e3+(+x.time.slice(3))*60e3:parseDay(x.date).getTime()+9*3600e3;
+    const lead=x.kind==='event'?15*60e3:0,key=x.id+'@'+x.date+x.time;
+    if(nm>=at-lead&&nm<at+60*60e3&&!S.sent[key]){S.sent[key]=1;save();
+      const msg=(x.kind==='event'?'Coming up '+fmtTime(x.time)+': ':'Due now: ')+x.text;
+      try{if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&document.hidden){navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification('Day to day',{body:msg,tag:key,icon:'icon-192.png'})):new Notification('Day to day',{body:msg,tag:key})}}catch(e){}
+      const t=toast(msg,x.kind==='task'?'<button data-r="done">Done</button><button data-r="snz">Snooze 1h</button>':'<button data-r="ok">OK</button>');
+      t.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='done')x.done=true;if(b.dataset.r==='snz'){const d=new Date(Date.now()+3600e3);x.date=day(d);x.time=pad(d.getHours())+':'+pad(d.getMinutes())}save();t.style.display='none';render()})}}}
+setInterval(tick,30000);setTimeout(tick,1500);
+
+function render(){
+  drawTabs();const c=V.c&&courseOf(V.c),u=c&&V.u&&unitOf(c,V.u);
+  if(V.tab==='review'&&V.v!=='flash'){app.innerHTML=review();const b=document.getElementById('rv');if(b)b.onclick=()=>{startFlash(due(),{v:'review'});go({v:'flash'})};return}
+  if(V.tab==='plan'){app.innerHTML=planner();wirePlanner();return}
+  if(V.v==='course')app.innerHTML=course(c);
+  else if(V.v==='lesson'){app.innerHTML=lesson(c,u);wireLesson(c,u)}
+  else if(V.v==='flash'){app.innerHTML=flash();wireFlash()}
+  else if(V.v==='quiz'){app.innerHTML=quiz(c,u);wireQuiz(c,u)}
+  else app.innerHTML=home()}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab]');if(t){V={tab:t.dataset.tab,v:'home'};render();window.scrollTo(0,0);return}
+  const pt=e.target.closest('[data-pt]');if(pt){S.pt=pt.dataset.pt;save();render();return}
+  const dy=e.target.closest('[data-day]');if(dy){V.pd=dy.dataset.day;render();return}
+  const tg=e.target.closest('[data-tabgo]');if(tg){V={tab:tg.dataset.tabgo,v:'home'};render();return}
+  const ac=e.target.closest('[data-allc]');if(ac){const id=ac.dataset.allc;startFlash(allCards().filter(x=>x.c.id===id),{v:'review'});go({v:'flash'});return}
+  const b=e.target.closest('[data-go]');if(!b)return;
+  const v=b.dataset.go,cid=b.dataset.c,uid=b.dataset.u;
+  if(V.tab==='review'&&v==='review'){V={tab:'review',v:'home'};render();return}
+  if(v==='flash'&&uid){const c=courseOf(cid),u=unitOf(c,uid);startFlash(u.cards.map((k,i)=>({c,u,k,id:u.id+'-'+i})),{v:'course',c:cid})}
+  if(v==='quiz')QZ={i:0,right:0,ans:null};
+  go({tab:'learn',v,c:cid,u:uid})});
+render();
+document.addEventListener('click',e=>{const h=e.target.closest('#hi');if(!h||h.querySelector('input'))return;h.innerHTML='<input class="ans" id="nm" placeholder="Your first name" value="'+esc(S.name||'')+'">';const i=document.getElementById('nm');i.focus();const done=()=>{S.name=i.value.trim().slice(0,30);save();render()};i.onblur=done;i.onkeydown=k=>{if(k.key==='Enter')i.blur()}});
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
