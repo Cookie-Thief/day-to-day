@@ -478,7 +478,7 @@ ${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.d
     body=ks.length?ks.map(k=>`<h3 class="sh">${esc(k)} · ${g[k].length}</h3>${g[k].sort(byWhen).map(x=>itemRow(x)).join('')}`).join(''):'<p class="sub">Projects appear here once Claude sorts your captures.</p>'}
   else if(tab==='needs'){const n=needsYou();body=n.length?'<p class="sub">Claude needs a bit more detail on these. Tap one to answer.</p>'+n.map(x=>`<div class="rv"><div class="tx" data-open="${x.id}"><b>${esc(x.text)}</b><p class="sub" style="margin:6px 0 0">${esc(CL(x).ask)}</p></div></div>`).join(''):'<div class="empty"><h3>Nothing needs you</h3><p class="sub">Questions from Claude about your captures show up here.</p></div>'}
   else{const ns=S.items.filter(x=>x.kind==='note').sort((a,b)=>b.c-a.c);body=ns.length?ns.map(x=>itemRow(x)).join(''):'<p class="sub">Notes you capture land here.</p>'}
-  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div><div style="display:flex;gap:6px"><button class="streak" data-go2="weekly">Week</button><button class="streak" data-go2="settings" aria-label="Settings">Sync</button><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div></div>
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div><div style="display:flex;gap:6px"><button class="streak" id="icsall">To Calendar</button><button class="streak" data-go2="weekly">Week</button><button class="streak" data-go2="settings" aria-label="Settings">Sync</button><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div></div>
 ${captureBox()}<p class="sub" style="margin:-6px 0 12px;font-size:12px">${esc(syncLine())}</p>
 ${late&&ib.length&&tab!=='inbox'?`<button class="cont" data-pt="inbox"><div><span>End of day review</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
 <div class="seg">${[['today','Today'],['up','Upcoming'],['proj','Projects'],['needs','Needs you'+(needsYou().length?' ('+needsYou().length+')':'')],['inbox','Inbox'+(ib.length?' ('+ib.length+')':'')],['notes','Notes']].map(([k,l])=>`<button data-pt="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
@@ -505,22 +505,36 @@ function wirePlanner(){
   app.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{const x=find(i);x[i.dataset.f]=i.value||null;x.u=Date.now();save();queueSync()});
   const ao=document.getElementById('allok');if(ao)ao.onclick=()=>{inbox().forEach(x=>{x.rev=true;x.u=Date.now()});save();render();queueSync()};
   const u=document.getElementById('undo');if(u)u.onclick=()=>{S.items.push(undo);delete S.tomb[undo.id];undo.u=Date.now();undo=null;save();render();queueSync()};
+  const ia=document.getElementById('icsall');if(ia)ia.onclick=()=>{const l=S.items.filter(x=>!x.done&&x.kind!=='note'&&x.date&&x.date>=day());if(!l.length){toast('No upcoming dated items.');return}downloadIcs(l,'day-to-day');toast('Opening '+l.length+' item'+(l.length>1?'s':'')+' for your calendar. Tap Add All.')};
   const nb=document.getElementById('notif');if(nb)nb.onclick=async()=>{
     if(typeof Notification==='undefined'){toast('Reminders need the app installed on your home screen. Until then they show inside the app.');return}
     try{const r=await Notification.requestPermission();toast(r==='granted'?'Reminders are on.':'Reminders were not allowed. They’ll show inside the app instead.')}catch(e){toast('Reminders show inside the app for now.')}render()}}
 function toast(msg,actions=''){let t=document.getElementById('tt');if(!t){t=document.createElement('div');t.id='tt';t.className='toast';document.body.appendChild(t)}t.innerHTML=esc(msg)+actions;t.style.display='flex';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',actions?15000:5000);return t}
 /* reminders: events 15 min before, timed tasks at their time, morning nudge for tasks due today */
 S.sent=S.sent||{};
+const itemAt=x=>x.date?parseDay(x.date).getTime()+(x.time?(+x.time.slice(0,2))*3600e3+(+x.time.slice(3))*60e3:9*3600e3):null;
+function remList(x){
+  if(x.remind&&x.remind.length)return x.remind.map(r=>({at:new Date(r.at).getTime(),msg:r.msg||x.text,key:x.id+'@r'+r.at})).filter(r=>!isNaN(r.at));
+  const b=itemAt(x);if(b==null)return [];
+  return [{at:b-(x.kind==='event'?15*60e3:0),msg:(x.kind==='event'?'Coming up '+fmtTime(x.time)+': ':'Due now: ')+x.text,key:x.id+'@'+x.date+x.time}]}
+function icsFor(list){
+  const z=n=>String(n).padStart(2,'0'),f=d=>d.getUTCFullYear()+z(d.getUTCMonth()+1)+z(d.getUTCDate())+'T'+z(d.getUTCHours())+z(d.getUTCMinutes())+'00Z';
+  const e=t=>String(t).replace(/[\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  let o='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Day to day//EN\r\n';
+  for(const x of list){const b=itemAt(x);if(b==null)continue;const st=new Date(b);const allDay=!x.time;
+    o+='BEGIN:VEVENT\r\nUID:'+x.id+'@daytoday\r\nDTSTAMP:'+f(new Date())+'\r\n'+(allDay?'DTSTART;VALUE=DATE:'+x.date.replace(/-/g,'')+'\r\n':'DTSTART:'+f(st)+'\r\nDTEND:'+f(new Date(b+(x.dur||60)*60e3))+'\r\n')+'SUMMARY:'+e(x.text)+'\r\n'+(x.loc?'LOCATION:'+e(x.loc)+'\r\n':'');
+    for(const r of remList(x))o+='BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:'+e(r.msg)+'\r\nTRIGGER;VALUE=DATE-TIME:'+f(new Date(r.at))+'\r\nEND:VALARM\r\n';
+    o+='END:VEVENT\r\n'}
+  return o+'END:VCALENDAR\r\n'}
+function downloadIcs(list,name){const blob=new Blob([icsFor(list)],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 function tick(){
   const now=new Date(),nm=now.getTime();
-  for(const x of S.items){if(x.done||x.kind==='note'||!x.date)continue;
-    const at=x.time?parseDay(x.date).getTime()+(+x.time.slice(0,2))*3600e3+(+x.time.slice(3))*60e3:parseDay(x.date).getTime()+9*3600e3;
-    const lead=x.kind==='event'?15*60e3:0,key=x.id+'@'+x.date+x.time;
-    if(nm>=at-lead&&nm<at+60*60e3&&!S.sent[key]){S.sent[key]=1;save();
-      const msg=(x.kind==='event'?'Coming up '+fmtTime(x.time)+': ':'Due now: ')+x.text;
+  for(const x of S.items){if(x.done||x.kind==='note')continue;
+    for(const R of remList(x)){const key=R.key,msg=R.msg;
+    if(nm>=R.at&&nm<R.at+60*60e3&&!S.sent[key]){S.sent[key]=1;save();
       try{if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&document.hidden){navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification('Day to day',{body:msg,tag:key,icon:'icon-192.png'})):new Notification('Day to day',{body:msg,tag:key})}}catch(e){}
       const t=toast(msg,x.kind==='task'?'<button data-r="done">Done</button><button data-r="snz">Snooze 1h</button>':'<button data-r="ok">OK</button>');
-      t.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{x.u=Date.now();if(b.dataset.r==='done')x.done=true;if(b.dataset.r==='snz'){const d=new Date(Date.now()+3600e3);x.date=day(d);x.time=pad(d.getHours())+':'+pad(d.getMinutes())}save();queueSync();t.style.display='none';render()})}}}
+      t.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{x.u=Date.now();if(b.dataset.r==='done')x.done=true;if(b.dataset.r==='snz'){const d=new Date(Date.now()+3600e3);x.date=day(d);x.time=pad(d.getHours())+':'+pad(d.getMinutes())}save();queueSync();t.style.display='none';render()})}}}}
 setInterval(tick,30000);setTimeout(tick,1500);
 
 
@@ -617,7 +631,8 @@ function merge(rem){
   S.items=Object.values(m).filter(x=>!tomb[x.id]);S.tomb=tomb;
   S.claude=rem.claude||S.claude;S.projects=rem.projects||S.projects||[];S.lastReview=rem.lastReview||S.lastReview||0;
   for(const k of ['plan','weekly','mynews'])if(rem[k])S[k]=rem[k];
-  if(rem.holdings&&(!S.holdings||(rem.holdings.at||0)>(S.holdings.at||0)))S.holdings=rem.holdings}
+  if(rem.holdings&&(!S.holdings||(rem.holdings.at||0)>(S.holdings.at||0)))S.holdings=rem.holdings;
+  if(rem.profile&&(!S.profile||(rem.profile.at||0)>(S.profile.at||0)))S.profile=rem.profile}
 
 async function ingestInbox(){
   let r;try{r=await gh('inbox?ref=main',{cache:'no-store'})}catch(e){return}
@@ -634,8 +649,8 @@ async function sync(manual){
     else if(g.status!==404)throw new Error(g.status===401?'the access key was refused':g.status===403?'the key lacks permission':'GitHub error '+g.status);
     await ingestInbox();
     merge(rem);
-    const doc=Object.assign({},rem,{v:1,updated:Date.now(),items:S.items,tomb:S.tomb,claude:S.claude,projects:S.projects||[],lastReview:S.lastReview||0},S.holdings?{holdings:S.holdings}:{});
-    const canon=d=>JSON.stringify({i:[...(d.items||[])].sort((a,b)=>a.id<b.id?-1:1),t:Object.keys(d.tomb||{}).sort(),h:(d.holdings||{}).at||0});
+    const doc=Object.assign({},rem,{v:1,updated:Date.now(),items:S.items,tomb:S.tomb,claude:S.claude,projects:S.projects||[],lastReview:S.lastReview||0},S.holdings?{holdings:S.holdings}:{},S.profile?{profile:S.profile}:{});
+    const canon=d=>JSON.stringify({i:[...(d.items||[])].sort((a,b)=>a.id<b.id?-1:1),t:Object.keys(d.tomb||{}).sort(),h:(d.holdings||{}).at||0,p:(d.profile||{}).at||0});
     const same=sha&&canon(doc)===canon(rem);
     if(same)break;
     const p=await gh('data.json',{method:'PUT',body:JSON.stringify(Object.assign({message:'App sync',content:b64e(JSON.stringify(doc,null,1)),branch:'main'},sha?{sha}:{}))});
@@ -652,10 +667,16 @@ function settings(){
 <label class="sub" for="stok">Access key ${tok()?'(saved)':''}</label><input class="ans" id="stok" type="password" placeholder="${tok()?'••••••••  paste a new key to replace':'Paste your access key'}" autocomplete="off" autocapitalize="off" style="margin-top:6px">
 <div class="nav"><button class="btn pri" id="ssave">Save and sync</button></div>
 ${tok()?'<div class="nav"><button class="btn" id="snow">Sync now</button><button class="btn warn" id="soff">Remove key</button></div>':''}
-<p class="sub" style="margin:12px 0 0">${esc(syncLine())}</p></div>`}
+<p class="sub" style="margin:12px 0 0">${esc(syncLine())}</p></div>
+<div class="rv"><b>About you</b><p class="sub" style="margin:6px 0 10px">Helps Claude time reminders, like leaving enough time to commute.</p>
+<input class="ans" id="phome" value="${esc((S.profile||{}).home||'')}" placeholder="Home area (city or neighborhood)" style="margin-bottom:8px">
+<input class="ans" id="pwork" value="${esc((S.profile||{}).work||'')}" placeholder="Work or school area (optional)" style="margin-bottom:8px">
+<input class="ans" id="pmode" value="${esc((S.profile||{}).mode||'')}" placeholder="Usually get around by (car, transit, bike…)">
+<div class="nav"><button class="btn" id="psave">Save</button></div></div>`}
 function wireSettings(){
   document.getElementById('ssave').onclick=()=>{const r=document.getElementById('srepo').value.trim(),k=document.getElementById('stok').value.trim();if(r)S.sy.repo=r;try{if(k)localStorage.setItem(TK,k)}catch(e){}S.sy.err='';save();render();sync(true)};
   const n=document.getElementById('snow');if(n)n.onclick=()=>sync(true);
+  document.getElementById('psave').onclick=()=>{S.profile={home:document.getElementById('phome').value.trim(),work:document.getElementById('pwork').value.trim(),mode:document.getElementById('pmode').value.trim(),at:Date.now()};save();queueSync();toast('Saved.')};
   const o=document.getElementById('soff');if(o)o.onclick=()=>{try{localStorage.removeItem(TK)}catch(e){}S.sy.last=0;save();render()}}
 function detail(x){
   if(!x)return `<button class="back" data-tab="plan">‹ Calendar</button><p class="sub">That item no longer exists.</p>`;
@@ -664,6 +685,7 @@ function detail(x){
 <div class="rv" data-id="${x.id}"><div class="seg sm" style="margin-top:0">${['task','event','note'].map(k=>`<button data-kind="${k}" class="${x.kind===k?'on':''}">${KIND[k]}</button>`).join('')}</div>
 ${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.date||''}" aria-label="Date"><input type="time" data-f="time" value="${x.time||''}" aria-label="Time"></div>`:''}
 <input class="ans" data-f="project" value="${esc(x.project||'')}" placeholder="Project (optional)" style="margin-top:8px;min-height:44px;font-size:16px"></div>
+${x.kind!=='note'&&x.date?`<div class="rv"><div class="uh"><b>Reminders</b><span class="sub" style="font-size:12px">${x.remind&&x.remind.length?'Set by Claude':'Default'}</span></div>${remList(x).map(r=>`<p style="margin:6px 0 0"><span class="tm" style="display:inline-block;width:auto;margin-right:8px">${esc(new Date(r.at).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}))}</span>${esc(r.msg)}</p>`).join('')}${x.loc?`<p class="sub" style="margin:8px 0 0">Location: ${esc(x.loc)}</p>`:''}<div class="nav"><button class="btn" id="ics1">Add to iPhone Calendar</button></div></div>`:''}
 ${c.ask?`<div class="rv" style="border-left:3px solid var(--ac)"><b>Claude asks</b><p style="margin:6px 0 10px">${esc(c.ask)}</p>${answered?`<p class="sub">You replied: ${esc(x.reply)}. Claude will pick it up at the next review.</p>`:''}<textarea class="ans" id="rply" rows="3" style="padding:10px 14px;min-height:80px" placeholder="Your answer">${answered?esc(x.reply):''}</textarea><div class="nav"><button class="btn pri" id="rsend">${answered?'Update answer':'Send answer'}</button></div></div>`:''}
 ${c.note||c.next||c.draft?`<h2 style="margin:20px 0 8px">Claude’s head start</h2>${c.status?`<span class="st now">${esc(c.status)}</span>`:''}
 ${c.note?String(c.note).split(/\n+/).map(p=>`<p style="margin:10px 0">${esc(p)}</p>`).join(''):''}
@@ -674,6 +696,7 @@ ${c.at?`<p class="sub" style="font-size:12px">Reviewed ${esc(new Date(c.at).toLo
 <div class="nav" style="margin-top:20px"><button class="btn warn" data-act="del" data-id="${x.id}">Delete</button>${x.kind==='task'?`<button class="btn pri" data-act="done" data-id="${x.id}">${x.done?'Mark not done':'Mark done'}</button>`:''}</div>`}
 function wireDetail(x){if(!x)return;wirePlanner();
   const r=document.getElementById('rsend');if(r)r.onclick=()=>{const v=document.getElementById('rply').value.trim();if(!v)return;x.reply=v;x.ru=Date.now();x.u=Date.now();save();render();queueSync();toast('Answer saved. Claude will use it at the next review.')};
+  const i1=document.getElementById('ics1');if(i1)i1.onclick=()=>downloadIcs([x],'day-to-day-item');
   const d=document.getElementById('dcopy');if(d)d.onclick=async()=>{try{await navigator.clipboard.writeText(CL(x).draft);toast('Draft copied.')}catch(e){toast('Press and hold the draft to copy it.')}}}
 
 function planCard(){
