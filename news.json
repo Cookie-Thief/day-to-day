@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-09",
+  "headline": "Fed raises rates again; stocks shrug, chips rally",
+  "summary": "The Federal Reserve raised its key rate a quarter point to 4.00–4.25%, its second hike this year, and signaled at least two more in 2027. Stocks barely moved overall: the S&P 500 and Dow finished flat, while small companies and chipmakers had a strong day. Treasury yields eased and gold climbed. Tomorrow's November inflation report is the next big test.",
+  "markets": [
+    {"name": "S&P 500", "value": "7,258", "change": "+0.01%"},
+    {"name": "Dow", "value": "50,735", "change": "-0.01%"},
+    {"name": "Nasdaq", "value": "24,063", "change": "+0.16%"},
+    {"name": "Russell 2000", "value": "2,735", "change": "+0.68%"},
+    {"name": "10-yr yield", "value": "4.94%", "change": "-0.07 pt"},
+    {"name": "Oil (WTI)", "value": "$82.18", "change": "-0.13%"},
+    {"name": "Gold", "value": "$3,865", "change": "+1.79%"}
+  ],
+  "sections": [
+    {"title": "The big picture", "items": [
+      {"headline": "Fed hikes to 4.00–4.25% and points to more",
+       "body": "The vote was unanimous. Fed officials' projections now show at least two more quarter-point hikes in 2027, with a median rate forecast of about 4.6%. Chair Kevin Warsh said inflation is too high but not getting worse. The Fed's preferred inflation gauge (PCE) was running at 3.8% a year in October.\nThe Dow dipped as much as 0.9% after the announcement before recovering to close flat.",
+       "why": "Higher rates make borrowing more expensive for companies and households, which usually weighs on stock prices and on big purchases like homes, cars and factory equipment.",
+       "source": "AP via Yahoo Finance", "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-211912648.html"}
+    ]},
+    {"title": "Stocks to know", "items": [
+      {"headline": "Micron jumps 11% as chip stocks rally",
+       "body": "Micron rose 11% to about $739 after a buyback restriction tied to its CHIPS Act funding expired and its board raised its share repurchase plan to over $35 billion. The broader semiconductor group gained more than 3%, and Nvidia added about 2%. Microsoft fell about 4%.",
+       "why": "Chipmakers are a big share of the Nasdaq, so their swings move the whole tech market. Micron reports earnings on December 17.",
+       "source": "Vista Global market wrap", "url": "https://vistapglobal.com/sp-500-dow-and-nasdaq-close-little-changed-as-the-fed-signals-more-hikes-bitcoin-gold-micron-and-chewy-in-focus-december-9-2026-ant-avgo-chwy-coin-eprx-jpm-modd-mu-nvda-ser-s/"}
+    ]},
+    {"title": "Defense and aerospace", "items": [
+      {"headline": "Last week's contract wins: Amentum, Lockheed, AeroVironment",
+       "body": "Amentum won an Air Force contract worth up to $5.24 billion supporting the US intercontinental ballistic missile program, running through 2035. Lockheed's Sikorsky unit won a $1.8 billion Navy contract for 25 Coast Guard helicopters, plus a deal worth up to $827 million for 200 aircraft electronic test systems. AeroVironment won up to $99.8 million for Air Force space research, and its stock rose about 16% for the week.",
+       "why": "Large multi-year contracts lock in revenue for years, which is why defense stocks often react more to contract news than to the Fed.",
+       "source": "Stocktwits (Dec 4)", "url": "https://stocktwits.com/news/markets/equity/lockheed-martin-amentum-landed-multi-billion-dollar-contracts-this-week-but-one-stock-outshone-them-a-look-at-the-latest-defense-deals/cN5JnzlR9s8"}
+    ]},
+    {"title": "Manufacturing", "items": [
+      {"headline": "Factories added 13,000 jobs in November; permitting bill heads to the President",
+       "body": "US manufacturing employment rose by about 13,000 in November. Separately, Congress passed an environmental permitting reform bill that industry groups say will make building and expanding plants faster and cheaper; President Trump is expected to sign it.",
+       "why": "Faster permits shorten the time from deciding to build a factory to actually running it, which matters for reshoring and defense supply chains.",
+       "source": "Manufacturing Dive", "url": "https://manufacturingdive.com/"}
+    ]}
+  ],
+  "watch": [
+    "Thursday: November consumer price index (CPI). Economists expect inflation of about 3.7% over the past year.",
+    "December 17: Micron earnings.",
+    "Whether the 10-year Treasury yield stays near 5%, which pressures stock valuations."
+  ]
+}
