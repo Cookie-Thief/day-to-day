@@ -266,6 +266,7 @@ m3:[
 COURSES.forEach(c=>c.units.forEach(u=>u.deep=DEEP[u.id]||[]));
 
 const KEY='dtd.v1';
+const TERMS={id:'terms',name:'Market terms',tag:'',color:'#3b82f6',dark:'#0e1530',units:[{id:'terms',title:'From the news',cards:[],lesson:[],quiz:[],deep:[]}]};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.u=S.u||{};S.fc=S.fc||{};S.st=S.st||{n:0,last:''};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -283,7 +284,7 @@ const unitDone=u=>{const s=S.u[u.id]||{};return !!(s.lesson&&s.deep&&s.best>=.7)
 const unlocked=(c,u)=>{const i=c.units.indexOf(u);return i<=0||unitDone(c.units[i-1])};
 const stepLabel=m=>m==='lesson'?'Up next: lesson':m==='deep'?'Up next: in-depth reading':'Ready for the quiz';
 const INT=[0,1,3,7,14,30];
-const allCards=()=>COURSES.flatMap(c=>c.units.flatMap(u=>u.cards.map((k,i)=>({c,u,k,id:u.id+'-'+i}))));
+const allCards=()=>[...COURSES,TERMS].flatMap(c=>c.units.flatMap(u=>u.cards.map((k,i)=>({c,u,k,id:u.id+'-'+i}))));
 const due=()=>allCards().filter(x=>{const f=S.fc[x.id];return f&&f.due<=day()});
 
 function radarArt(c){
@@ -477,7 +478,7 @@ ${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.d
     body=ks.length?ks.map(k=>`<h3 class="sh">${esc(k)} · ${g[k].length}</h3>${g[k].sort(byWhen).map(x=>itemRow(x)).join('')}`).join(''):'<p class="sub">Projects appear here once Claude sorts your captures.</p>'}
   else if(tab==='needs'){const n=needsYou();body=n.length?'<p class="sub">Claude needs a bit more detail on these. Tap one to answer.</p>'+n.map(x=>`<div class="rv"><div class="tx" data-open="${x.id}"><b>${esc(x.text)}</b><p class="sub" style="margin:6px 0 0">${esc(CL(x).ask)}</p></div></div>`).join(''):'<div class="empty"><h3>Nothing needs you</h3><p class="sub">Questions from Claude about your captures show up here.</p></div>'}
   else{const ns=S.items.filter(x=>x.kind==='note').sort((a,b)=>b.c-a.c);body=ns.length?ns.map(x=>itemRow(x)).join(''):'<p class="sub">Notes you capture land here.</p>'}
-  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div><div style="display:flex;gap:6px"><button class="streak" data-go2="settings" aria-label="Settings">Sync</button><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div></div>
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div><div style="display:flex;gap:6px"><button class="streak" data-go2="weekly">Week</button><button class="streak" data-go2="settings" aria-label="Settings">Sync</button><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div></div>
 ${captureBox()}<p class="sub" style="margin:-6px 0 12px;font-size:12px">${esc(syncLine())}</p>
 ${late&&ib.length&&tab!=='inbox'?`<button class="cont" data-pt="inbox"><div><span>End of day review</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
 <div class="seg">${[['today','Today'],['up','Upcoming'],['proj','Projects'],['needs','Needs you'+(needsYou().length?' ('+needsYou().length+')':'')],['inbox','Inbox'+(ib.length?' ('+ib.length+')':'')],['notes','Notes']].map(([k,l])=>`<button data-pt="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
@@ -523,9 +524,15 @@ function tick(){
 setInterval(tick,30000);setTimeout(tick,1500);
 
 
+S.terms=S.terms||[];TERMS.units[0].cards=S.terms.map(t=>[t.t,t.d]);
+function addExtra(ex){if(!ex)return;for(const c of COURSES){for(const u of (ex[c.id]||[])){if(u&&u.id&&!c.units.some(x=>x.id===u.id)&&u.lesson&&u.quiz&&u.cards){u.deep=u.deep||[];c.units.push(u)}}}}
+addExtra(S.extra);
+fetch('courses-extra.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){S.extra=j;addExtra(j);save();if(V.tab==='learn'||V.tab==='home')render()}}).catch(()=>{});
+function addTerms(n){if(!n||!n.terms)return;let added=0;for(const t of n.terms){if(t&&t.t&&t.d&&!S.terms.some(x=>x.t.toLowerCase()===t.t.toLowerCase())){S.terms.push({t:t.t,d:t.d,date:n.date});added++}}if(added){TERMS.units[0].cards=S.terms.map(t=>[t.t,t.d]);save()}}
+
 /* ---------- Home ---------- */
-let NEWS=null;try{NEWS=S.news||null}catch(e){}
-fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date){NEWS=j;S.news=j;save();if(V.tab==='home'||V.tab==='news')render()}}).catch(()=>{});
+let NEWS=null;try{NEWS=S.news||null;addTerms(NEWS)}catch(e){}
+fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date){NEWS=j;S.news=j;addTerms(j);save();if(V.tab==='home'||V.tab==='news')render()}}).catch(()=>{});
 function home(){
   const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const now=day(),wk=addDays(7),soon=addDays(1);
@@ -536,6 +543,7 @@ function home(){
   return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="hi" title="Tap to set your name">${g}${S.name?', '+esc(S.name):''}</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div>
 ${captureBox()}
 ${ib.length?`<button class="cont" data-tabgo="plan" data-pt2="inbox"><div><span>${h>=17?'End of day review':'Inbox'}</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
+${planCard()}${weeklyCard()}
 ${needsYou().length?`<button class="cont" data-tabgo="plan" data-pt2="needs"><div><span>Claude has questions</span><b>${needsYou().length} item${needsYou().length>1?'s':''} need${needsYou().length>1?'':'s'} you</b></div><span class="go">→</span></button>`:''}
 <div class="hs"><h2>Coming up</h2><button class="lk" data-tabgo="plan">Calendar ›</button></div>
 ${ev.length?ev.map(x=>`<div class="ev"><span class="tm">${esc(x.date===now?fmtTime(x.time)||'Today':fmtDay(x.date).replace(/,.*/,''))}</span>${itemRow(x)}</div>`).join(''):'<p class="sub">No events in the next 7 days.</p>'}
@@ -552,13 +560,41 @@ const askBox=()=>`<form class="ask" id="ask"><input class="ans" id="askq" placeh
 function wireAsk(){const f=document.getElementById('ask');if(!f)return;f.onsubmit=e=>{e.preventDefault();const q=document.getElementById('askq').value.trim();if(!q)return;
   let ctx='';if(NEWS){ctx='\n\nContext: my market briefing for '+NEWS.date+'.\nHeadline: '+(NEWS.headline||'')+'\nSummary: '+(NEWS.summary||'')+'\nStories: '+(NEWS.sections||[]).flatMap(s=>(s.items||[]).map(i=>i.headline)).join('; ')+'\nPrices: '+(NEWS.markets||[]).map(m=>m.name+' '+m.value+' '+m.change).join(', ')}
   const url='https://claude.ai/new?q='+encodeURIComponent((q+ctx).slice(0,1800));const w=window.open(url,'_blank');if(!w)location.href=url}}
+
+function parseHoldings(txt){
+  const rows=txt.split(/\r?\n/).map(l=>{const out=[];let cur='',q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===','&&!q){out.push(cur);cur=''}else cur+=ch}out.push(cur);return out.map(x=>x.trim())});
+  const hi=rows.findIndex(r=>r.some(c=>/^symbol$/i.test(c)));
+  if(hi>=0){const h=rows[hi].map(c=>c.toLowerCase());const col=re=>h.findIndex(c=>re.test(c));
+    const iS=col(/^symbol$/),iD=col(/description/),iQ=col(/qty|quantity/),iV=col(/mkt val|market value/);const list=[];
+    for(const r of rows.slice(hi+1)){const sy=(r[iS]||'').toUpperCase();if(!sy||/total|cash|account/i.test(sy)||!/^[A-Z0-9.\/\- ]{1,12}$/.test(sy))continue;list.push({s:sy.trim(),n:iD>=0?r[iD]:'',q:iQ>=0?r[iQ]:'',v:iV>=0?r[iV]:''})}
+    return list}
+  return txt.split(/[\n,;]+/).map(t=>t.trim()).filter(Boolean).map(t=>{const m=t.match(/^([A-Za-z.\-]{1,8})\s*(\d[\d.,]*)?/);return m?{s:m[1].toUpperCase(),n:'',q:m[2]||'',v:''}:null}).filter(Boolean)}
+function holdView(){
+  const h=S.holdings||{list:[],watch:[]};
+  return `<button class="back" data-tab="news">‹ Market news</button><h1>Holdings</h1>
+<p class="sub" style="margin:6px 0 14px">Saved only in your private storage. Each morning's briefing adds a “Your holdings” section about what you own or watch.</p>
+${!tok()?'<div class="empty"><p class="sub" style="margin:0">Turn on Sync (Calendar → Sync) first so Claude can see your holdings.</p></div>':''}
+<div class="rv"><b>Import from Schwab</b><p class="sub" style="margin:6px 0 10px">On schwab.com: Accounts → Positions → Export (top right). Then pick that file here.</p><input type="file" id="hfile" accept=".csv,text/csv" class="ans" style="padding:10px"></div>
+<div class="rv"><b>Or type them</b><p class="sub" style="margin:6px 0 10px">One per line or comma separated, quantity optional: “LMT 10, RTX, NVDA 5”.</p><textarea class="ans" id="htxt" rows="3" style="padding:10px 14px;min-height:80px"></textarea>
+<label class="sub" for="hwatch" style="display:block;margin-top:10px">Watchlist (stocks you don’t own yet)</label><input class="ans" id="hwatch" value="${esc((h.watch||[]).join(', '))}" placeholder="e.g. PLTR, AVAV" style="margin-top:6px">
+<div class="nav"><button class="btn pri" id="hsave">Save</button></div></div>
+<h3 class="sh">${h.list&&h.list.length?h.list.length+' holdings'+(h.at?' · updated '+esc(new Date(h.at).toLocaleDateString()):''):'No holdings yet'}</h3>
+${(h.list||[]).map(x=>`<div class="it"><div class="tx"><div><b>${esc(x.s)}</b> ${x.q?'· '+esc(x.q)+' sh':''}</div><div class="wh">${esc(x.n||'')}${x.v?' · '+esc(x.v):''}</div></div></div>`).join('')}`}
+function wireHold(){
+  const save2=(list)=>{const w=document.getElementById('hwatch').value.split(/[,\s]+/).map(t=>t.trim().toUpperCase()).filter(Boolean);
+    S.holdings={list:list||(S.holdings&&S.holdings.list)||[],watch:w,at:Date.now()};save();render();queueSync();toast('Holdings saved'+(tok()?' and syncing.':'. Turn on Sync so Claude can use them.'))};
+  document.getElementById('hfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const l=parseHoldings(String(rd.result));if(!l.length){toast('Couldn’t find positions in that file.');return}save2(l)};rd.readAsText(f)};
+  document.getElementById('hsave').onclick=()=>{const t=document.getElementById('htxt').value.trim();save2(t?parseHoldings(t):null)}}
 function news(){
   if(!NEWS)return `<h1 style="margin-bottom:6px">Market news</h1>${askBox()}<div class="empty"><h3>No briefing yet</h3><p class="sub">A new in-depth briefing lands here every morning.</p></div>`;
   const safe=u=>/^https?:\/\//.test(u||'')?u:'#';
-  return `<div class="top"><div><p class="sub">Briefing for ${esc(fmtDay(NEWS.date))}</p><h1>Market news</h1></div></div>${askBox()}
+  const tt=(NEWS.terms||[]);const mn=S.mynews&&S.mynews.items&&S.mynews.items.length?S.mynews:null;
+  return `<div class="top"><div><p class="sub">Briefing for ${esc(fmtDay(NEWS.date))}</p><h1>Market news</h1></div><button class="streak" data-hold="1">Holdings</button></div>${askBox()}
+${mn?`<h3 class="sh nsh">Your holdings · ${esc(fmtDay(mn.date))}</h3>${mn.items.map(i=>`<article class="na"><h3>${i.symbol?'<span class="pj">'+esc(i.symbol)+'</span> ':''}${esc(i.headline)}</h3>${String(i.body||'').split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}${i.why?`<p class="why"><b>What it means for you:</b> ${esc(i.why)}</p>`:''}${i.source?`<a href="${esc(safe(i.url))}" target="_blank" rel="noopener">${esc(i.source)} ↗</a>`:''}</article>`).join('')}`:''}
 ${NEWS.markets&&NEWS.markets.length?`<div class="mk wide">${NEWS.markets.map(mk).join('')}</div>`:''}
 ${NEWS.headline?`<h2 style="margin:18px 0 8px">${esc(NEWS.headline)}</h2>`:''}${NEWS.summary?`<p class="lead">${esc(NEWS.summary)}</p>`:''}
 ${(NEWS.sections||[]).map(sec=>`<h3 class="sh nsh">${esc(sec.title)}</h3>${(sec.items||[]).map(i=>`<article class="na"><h3>${esc(i.headline)}</h3>${String(i.body||'').split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}${i.why?`<p class="why"><b>Why it matters:</b> ${esc(i.why)}</p>`:''}${i.source?`<a href="${esc(safe(i.url))}" target="_blank" rel="noopener">${esc(i.source)} ↗</a>`:''}</article>`).join('')}`).join('')}
+${tt.length?`<h3 class="sh nsh">Terms from today</h3>${tt.map(t=>`<p style="margin:0 0 8px"><b>${esc(t.t)}:</b> ${esc(t.d)}</p>`).join('')}<div class="nav"><button class="btn" data-terms="1">Practice all ${S.terms.length} market terms</button></div>`:''}
 ${NEWS.watch&&NEWS.watch.length?`<h3 class="sh nsh">What to watch</h3><ul class="wl">${NEWS.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
 <p class="sub" style="margin-top:24px;font-size:13px">Written by Claude from public sources. Not financial advice.</p>`}
 
@@ -579,16 +615,27 @@ function merge(rem){
   const m={};for(const x of (rem.items||[]))m[x.id]=x;
   for(const x of S.items){const r=m[x.id];if(!r||(x.u||0)>=(r.u||0))m[x.id]=x}
   S.items=Object.values(m).filter(x=>!tomb[x.id]);S.tomb=tomb;
-  S.claude=rem.claude||S.claude;S.projects=rem.projects||S.projects||[];S.lastReview=rem.lastReview||S.lastReview||0}
+  S.claude=rem.claude||S.claude;S.projects=rem.projects||S.projects||[];S.lastReview=rem.lastReview||S.lastReview||0;
+  for(const k of ['plan','weekly','mynews'])if(rem[k])S[k]=rem[k];
+  if(rem.holdings&&(!S.holdings||(rem.holdings.at||0)>(S.holdings.at||0)))S.holdings=rem.holdings}
+
+async function ingestInbox(){
+  let r;try{r=await gh('inbox?ref=main',{cache:'no-store'})}catch(e){return}
+  if(r.status!==200)return;const files=(await r.json()).filter(f=>f.type==='file'&&/\.txt$/.test(f.name));
+  for(const f of files){try{const g=await gh('inbox/'+encodeURIComponent(f.name),{cache:'no-store'});if(g.status!==200)continue;const j=await g.json();
+    const text=b64d(j.content).trim();const id='sc'+f.name.replace(/\W/g,'').slice(0,24);
+    if(text&&!S.items.some(x=>x.id===id)&&!S.tomb[id]){const p=parse(text);S.items.push(Object.assign({id,text,done:false,rev:false,c:Date.now(),u:Date.now(),src:'button'},p))}
+    await gh('inbox/'+encodeURIComponent(f.name),{method:'DELETE',body:JSON.stringify({message:'Ingest capture',sha:j.sha,branch:'main'})})}catch(e){}}}
 async function sync(manual){
   if(!tok()||syncing)return;syncing=true;
   try{for(let attempt=0;attempt<2;attempt++){
     let sha=null,rem={};const g=await gh('data.json?ref=main',{cache:'no-store'});
     if(g.status===200){const j=await g.json();sha=j.sha;rem=JSON.parse(b64d(j.content))}
     else if(g.status!==404)throw new Error(g.status===401?'the access key was refused':g.status===403?'the key lacks permission':'GitHub error '+g.status);
+    await ingestInbox();
     merge(rem);
-    const doc={v:1,updated:Date.now(),items:S.items,tomb:S.tomb,claude:S.claude,projects:S.projects||[],lastReview:S.lastReview||0};
-    const canon=d=>JSON.stringify({i:[...(d.items||[])].sort((a,b)=>a.id<b.id?-1:1),t:Object.keys(d.tomb||{}).sort()});
+    const doc=Object.assign({},rem,{v:1,updated:Date.now(),items:S.items,tomb:S.tomb,claude:S.claude,projects:S.projects||[],lastReview:S.lastReview||0},S.holdings?{holdings:S.holdings}:{});
+    const canon=d=>JSON.stringify({i:[...(d.items||[])].sort((a,b)=>a.id<b.id?-1:1),t:Object.keys(d.tomb||{}).sort(),h:(d.holdings||{}).at||0});
     const same=sha&&canon(doc)===canon(rem);
     if(same)break;
     const p=await gh('data.json',{method:'PUT',body:JSON.stringify(Object.assign({message:'App sync',content:b64e(JSON.stringify(doc,null,1)),branch:'main'},sha?{sha}:{}))});
@@ -629,11 +676,30 @@ function wireDetail(x){if(!x)return;wirePlanner();
   const r=document.getElementById('rsend');if(r)r.onclick=()=>{const v=document.getElementById('rply').value.trim();if(!v)return;x.reply=v;x.ru=Date.now();x.u=Date.now();save();render();queueSync();toast('Answer saved. Claude will use it at the next review.')};
   const d=document.getElementById('dcopy');if(d)d.onclick=async()=>{try{await navigator.clipboard.writeText(CL(x).draft);toast('Draft copied.')}catch(e){toast('Press and hold the draft to copy it.')}}}
 
+function planCard(){
+  const pl=S.plan&&S.plan.date===day()?S.plan:null;let top=[];
+  if(pl)top=(pl.top||[]).map(t=>({text:t.text||((S.items.find(x=>x.id===t.id)||{}).text)||'',why:t.why||'',id:t.id})).filter(t=>t.text);
+  if(!top.length){top=S.items.filter(x=>x.kind==='task'&&!x.done&&(x.imp||(x.date&&x.date<=day()))).sort((a,b)=>(b.imp?1:0)-(a.imp?1:0)||byWhen(a,b)).slice(0,3).map(x=>({text:x.text,why:x.date&&x.date<day()?'Overdue':x.imp?'Important':'Due today',id:x.id}))}
+  const evs=S.items.filter(x=>x.kind==='event'&&!x.done&&x.date===day()).sort(byWhen);
+  if(!top.length&&!evs.length&&!pl)return '';
+  return `<div class="rv" style="border-left:3px solid var(--ac)"><div class="uh"><b>Today’s plan</b><span class="sub" style="font-size:12px">${pl?'By Claude':'Auto'}</span></div>
+${pl&&pl.note?`<p class="sub" style="margin:6px 0 4px">${esc(pl.note)}</p>`:''}
+${top.length?`<ol class="wl" style="margin:8px 0 4px">${top.map(t=>`<li ${t.id?`data-open="${esc(t.id)}"`:''}>${esc(t.text)}${t.why?` <span class="sub">· ${esc(t.why)}</span>`:''}</li>`).join('')}</ol>`:''}
+${evs.length?`<p class="sub" style="margin:6px 0 0">${evs.map(x=>esc((fmtTime(x.time)||'All day')+' '+x.text)).join(' · ')}</p>`:''}</div>`}
+function weeklyCard(){const w=S.weekly;if(!w||!w.date)return '';const age=(parseDay(day())-parseDay(w.date))/864e5;if(age<0||age>3)return '';
+  return `<button class="cont" data-go2="weekly"><div><span>Weekly review · ${esc(fmtDay(w.date))}</span><b>${(w.done||[]).length} done, ${(w.slipped||[]).length} slipped</b></div><span class="go">→</span></button>`}
+function weeklyView(){const w=S.weekly;if(!w)return `<button class="back" data-tab="plan">‹ Calendar</button><p class="sub">No weekly review yet. The first one arrives Sunday evening.</p>`;
+  const L=(h,a)=>a&&a.length?`<h3 class="sh">${h}</h3><ul class="wl">${a.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'';
+  return `<button class="back" data-tab="plan">‹ Calendar</button><p class="sub" style="margin:0">Week ending ${esc(fmtDay(w.date))}</p><h1>Weekly review</h1>${w.note?String(w.note).split(/\n+/).map(p=>`<p class="lead" style="margin-top:12px">${esc(p)}</p>`).join(''):''}
+${L('Priorities for this week',w.priorities)}${L('Done',w.done)}${L('Slipped',w.slipped)}${L('Learning',w.learning)}`}
+
 function render(){
   drawTabs();const c=V.c&&courseOf(V.c),u=c&&V.u&&unitOf(c,V.u);
   if(V.tab==='home'){app.innerHTML=home();wirePlanner();return}
+  if(V.tab==='news'&&V.v==='hold'){app.innerHTML=holdView();wireHold();return}
   if(V.tab==='news'){app.innerHTML=news();wireAsk();return}
   if(V.tab==='learn'&&V.v==='review'){app.innerHTML=review();const b=document.getElementById('rv');if(b)b.onclick=()=>{startFlash(due(),{v:'review'});go({v:'flash'})};return}
+  if(V.tab==='plan'&&V.v==='weekly'){app.innerHTML=weeklyView();return}
   if(V.tab==='plan'&&V.v==='settings'){app.innerHTML=settings();wireSettings();return}
   if(V.tab==='plan'&&V.v==='item'){const x=S.items.find(i=>i.id===V.id);app.innerHTML=detail(x);wireDetail(x);return}
   if(V.tab==='plan'){app.innerHTML=planner();wirePlanner();return}
@@ -646,6 +712,8 @@ function render(){
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t){V={tab:t.dataset.tab,v:'home'};render();window.scrollTo(0,0);return}
+  const hb=e.target.closest('[data-hold]');if(hb){V={tab:'news',v:'hold'};render();window.scrollTo(0,0);return}
+  const tb=e.target.closest('[data-terms]');if(tb){startFlash(TERMS.units[0].cards.map((k,i)=>({c:TERMS,u:TERMS.units[0],k,id:'terms-'+i})),{v:'review'});go({tab:'learn',v:'flash'});return}
   const op=e.target.closest('[data-open]');if(op){V={tab:'plan',v:'item',id:op.dataset.open};render();window.scrollTo(0,0);return}
   const g2=e.target.closest('[data-go2]');if(g2){V={tab:'plan',v:g2.dataset.go2};render();window.scrollTo(0,0);return}
   const pt=e.target.closest('[data-pt]');if(pt){S.pt=pt.dataset.pt;save();render();return}
@@ -659,6 +727,7 @@ document.addEventListener('click',e=>{
   if(v==='quiz')QZ={i:0,right:0,ans:null};
   go({tab:'learn',v,c:cid,u:uid})});
 render();
+if(location.hash==='#capture'){setTimeout(()=>{const c=document.getElementById('capt');if(c)c.focus()},300)}
 document.addEventListener('click',e=>{const h=e.target.closest('#hi');if(!h||h.querySelector('input'))return;h.innerHTML='<input class="ans" id="nm" placeholder="Your first name" value="'+esc(S.name||'')+'">';const i=document.getElementById('nm');i.focus();const done=()=>{S.name=i.value.trim().slice(0,30);save();render()};i.onblur=done;i.onkeydown=k=>{if(k.key==='Enter')i.blur()}});
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
