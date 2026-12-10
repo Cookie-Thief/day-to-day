@@ -136,6 +136,10 @@ input.ans{width:100%;font:inherit;font-size:17px;min-height:52px;border-radius:8
 .ex b{display:block;font-size:12px;color:var(--ac2);margin-bottom:4px;letter-spacing:.02em}
 .toc{display:flex;flex-direction:column;gap:2px;margin:10px 0 4px;border-left:2px solid var(--line);padding-left:12px}
 .toc a{color:var(--mute);font-size:14px;text-decoration:none;padding:3px 0}
+.pj{display:inline-block;font-size:11px;font-weight:600;color:var(--ac2);background:var(--acbg);border-radius:4px;padding:0 6px;margin-right:2px}
+.cb{display:inline-block;font-size:11px;font-weight:600;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:4px;padding:0 5px;margin-right:2px}
+.cb.ask{color:#f59e0b;border-color:color-mix(in srgb,#f59e0b 45%,transparent)}
+[data-open]{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.sweep,.gear1,.gear2{animation:none}.fi{transition:none}}
 </style>
 </head>
@@ -451,7 +455,7 @@ function itemRow(x,opts={}){
   const over=x.kind==='task'&&!x.done&&x.date&&x.date<day();
   return `<div class="it ${x.done?'dn':''}" data-id="${x.id}">
 ${x.kind==='task'?`<button class="ck" data-act="done" aria-label="Mark done">${x.done?'✓':''}</button>`:`<span class="kd" style="background:${KC[x.kind]}"></span>`}
-<div class="tx"><div>${x.imp?'<b style="color:var(--ac2)">★ </b>':''}${esc(x.text)}</div><div class="wh">${x.kind==='note'?'Note':esc(when(x)||'No date')}${over?' · <b style="color:var(--bad)">Overdue</b>':''}</div></div>
+<div class="tx" data-open="${x.id}"><div>${x.imp?'<b style="color:var(--ac2)">★ </b>':''}${esc(x.text)}</div><div class="wh">${x.project?'<span class="pj">'+esc(x.project)+'</span> ':''}${clBadge(x)}${x.kind==='note'?'Note':esc(when(x)||'No date')}${over?' · <b style="color:var(--bad)">Overdue</b>':''}</div></div>
 <button class="del" data-act="del" aria-label="Delete">×</button></div>`}
 function planner(){
   const tab=S.pt,ib=inbox(),late=new Date().getHours()>=17;
@@ -469,33 +473,37 @@ function planner(){
 <div class="seg sm">${['task','event','note'].map(k=>`<button data-kind="${k}" class="${x.kind===k?'on':''}">${KIND[k]}</button>`).join('')}</div>
 ${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.date||''}" aria-label="Date"><input type="time" data-f="time" value="${x.time||''}" aria-label="Time"></div>`:''}
 <div class="nav"><button class="btn" data-act="del">Delete</button><button class="btn pri" data-act="ok">Looks good</button></div></div>`).join('')+(ib.length>1?`<div class="nav"><button class="btn" id="allok">Accept all ${ib.length}</button></div>`:''):'<div class="empty"><h3>Inbox zero</h3><p class="sub">Everything you’ve captured has been reviewed.</p></div>'}
+  else if(tab==='proj'){const g={};S.items.filter(x=>!x.done).forEach(x=>{const k=x.project||'Unsorted';(g[k]=g[k]||[]).push(x)});const ks=Object.keys(g).sort((a,b)=>a==='Unsorted'?1:b==='Unsorted'?-1:a.localeCompare(b));
+    body=ks.length?ks.map(k=>`<h3 class="sh">${esc(k)} · ${g[k].length}</h3>${g[k].sort(byWhen).map(x=>itemRow(x)).join('')}`).join(''):'<p class="sub">Projects appear here once Claude sorts your captures.</p>'}
+  else if(tab==='needs'){const n=needsYou();body=n.length?'<p class="sub">Claude needs a bit more detail on these. Tap one to answer.</p>'+n.map(x=>`<div class="rv"><div class="tx" data-open="${x.id}"><b>${esc(x.text)}</b><p class="sub" style="margin:6px 0 0">${esc(CL(x).ask)}</p></div></div>`).join(''):'<div class="empty"><h3>Nothing needs you</h3><p class="sub">Questions from Claude about your captures show up here.</p></div>'}
   else{const ns=S.items.filter(x=>x.kind==='note').sort((a,b)=>b.c-a.c);body=ns.length?ns.map(x=>itemRow(x)).join(''):'<p class="sub">Notes you capture land here.</p>'}
-  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div>
-${captureBox()}
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div><div style="display:flex;gap:6px"><button class="streak" data-go2="settings" aria-label="Settings">Sync</button><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div></div>
+${captureBox()}<p class="sub" style="margin:-6px 0 12px;font-size:12px">${esc(syncLine())}</p>
 ${late&&ib.length&&tab!=='inbox'?`<button class="cont" data-pt="inbox"><div><span>End of day review</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
-<div class="seg">${[['today','Today'],['up','Upcoming'],['inbox','Inbox'+(ib.length?' ('+ib.length+')':'')],['notes','Notes']].map(([k,l])=>`<button data-pt="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
+<div class="seg">${[['today','Today'],['up','Upcoming'],['proj','Projects'],['needs','Needs you'+(needsYou().length?' ('+needsYou().length+')':'')],['inbox','Inbox'+(ib.length?' ('+ib.length+')':'')],['notes','Notes']].map(([k,l])=>`<button data-pt="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
 ${body}${undo?`<div class="toast">Deleted “${esc(undo.text.slice(0,28))}” <button id="undo">Undo</button></div>`:''}`}
 function captureBox(){return `<form id="cap" class="cap"><textarea id="capt" rows="3" placeholder="Jot anything: “dentist Fri 3pm”, “email Sam the quote by Tuesday”, “idea: …”"></textarea><div class="cpv" id="cpv"></div><button class="btn pri" id="capb">Add</button></form>`}
 function wireCapture(){
   const ta=document.getElementById('capt'),pv=document.getElementById('cpv');
+  if(!ta)return;
   const show=()=>{const v=ta.value.trim();if(!v){pv.innerHTML='';return}const p=parse(v);pv.innerHTML=`<span class="chip" style="background:${KC[p.kind]}">${KIND[p.kind]}</span> ${esc(when(p)||(p.kind==='note'?'Saved to notes':'No date yet'))}`};
   ta.addEventListener('input',show);
   ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('cap').requestSubmit()}});
   document.getElementById('cap').onsubmit=e=>{e.preventDefault();const v=ta.value.trim();if(!v)return;const p=parse(v);
-    S.items.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:v,done:false,rev:false,c:Date.now()},p));save();render();
+    S.items.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:v,done:false,rev:false,c:Date.now(),u:Date.now()},p));save();render();queueSync();
     const f=document.getElementById('capt');f.focus();const pv2=document.getElementById('cpv');pv2.innerHTML=`Added as <b>${KIND[p.kind].toLowerCase()}</b>${when(p)?' for '+esc(when(p)):''}. You can fix it in Inbox.`};
 }
 function wirePlanner(){
   wireCapture();
   const find=el=>S.items.find(x=>x.id===el.closest('[data-id]').dataset.id);
   app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const x=find(b),a=b.dataset.act;
-    if(a==='done'){x.done=!x.done;if(x.done)x.rev=true}
-    if(a==='del'){undo=x;S.items=S.items.filter(y=>y!==x);clearTimeout(window._ut);window._ut=setTimeout(()=>{undo=null;if(V.tab==='plan'||V.tab==='home')render()},6000)}
-    if(a==='ok')x.rev=true;save();render()});
-  app.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const x=find(b);x.kind=b.dataset.kind;save();render()});
-  app.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{const x=find(i);x[i.dataset.f]=i.value||null;save()});
-  const ao=document.getElementById('allok');if(ao)ao.onclick=()=>{inbox().forEach(x=>x.rev=true);save();render()};
-  const u=document.getElementById('undo');if(u)u.onclick=()=>{S.items.push(undo);undo=null;save();render()};
+    x.u=Date.now();if(a==='done'){x.done=!x.done;if(x.done)x.rev=true}
+    if(a==='del'){if(V.v==='item')V={tab:'plan',v:'home'};undo=x;S.items=S.items.filter(y=>y!==x);S.tomb[x.id]=Date.now();clearTimeout(window._ut);window._ut=setTimeout(()=>{undo=null;if(V.tab==='plan'||V.tab==='home')render()},6000)}
+    if(a==='ok')x.rev=true;save();render();queueSync()});
+  app.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const x=find(b);x.kind=b.dataset.kind;x.u=Date.now();save();render();queueSync()});
+  app.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{const x=find(i);x[i.dataset.f]=i.value||null;x.u=Date.now();save();queueSync()});
+  const ao=document.getElementById('allok');if(ao)ao.onclick=()=>{inbox().forEach(x=>{x.rev=true;x.u=Date.now()});save();render();queueSync()};
+  const u=document.getElementById('undo');if(u)u.onclick=()=>{S.items.push(undo);delete S.tomb[undo.id];undo.u=Date.now();undo=null;save();render();queueSync()};
   const nb=document.getElementById('notif');if(nb)nb.onclick=async()=>{
     if(typeof Notification==='undefined'){toast('Reminders need the app installed on your home screen. Until then they show inside the app.');return}
     try{const r=await Notification.requestPermission();toast(r==='granted'?'Reminders are on.':'Reminders were not allowed. They’ll show inside the app instead.')}catch(e){toast('Reminders show inside the app for now.')}render()}}
@@ -511,7 +519,7 @@ function tick(){
       const msg=(x.kind==='event'?'Coming up '+fmtTime(x.time)+': ':'Due now: ')+x.text;
       try{if(typeof Notification!=='undefined'&&Notification.permission==='granted'&&document.hidden){navigator.serviceWorker&&navigator.serviceWorker.ready?navigator.serviceWorker.ready.then(r=>r.showNotification('Day to day',{body:msg,tag:key,icon:'icon-192.png'})):new Notification('Day to day',{body:msg,tag:key})}}catch(e){}
       const t=toast(msg,x.kind==='task'?'<button data-r="done">Done</button><button data-r="snz">Snooze 1h</button>':'<button data-r="ok">OK</button>');
-      t.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='done')x.done=true;if(b.dataset.r==='snz'){const d=new Date(Date.now()+3600e3);x.date=day(d);x.time=pad(d.getHours())+':'+pad(d.getMinutes())}save();t.style.display='none';render()})}}}
+      t.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{x.u=Date.now();if(b.dataset.r==='done')x.done=true;if(b.dataset.r==='snz'){const d=new Date(Date.now()+3600e3);x.date=day(d);x.time=pad(d.getHours())+':'+pad(d.getMinutes())}save();queueSync();t.style.display='none';render()})}}}
 setInterval(tick,30000);setTimeout(tick,1500);
 
 
@@ -528,6 +536,7 @@ function home(){
   return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="hi" title="Tap to set your name">${g}${S.name?', '+esc(S.name):''}</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div>
 ${captureBox()}
 ${ib.length?`<button class="cont" data-tabgo="plan" data-pt2="inbox"><div><span>${h>=17?'End of day review':'Inbox'}</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
+${needsYou().length?`<button class="cont" data-tabgo="plan" data-pt2="needs"><div><span>Claude has questions</span><b>${needsYou().length} item${needsYou().length>1?'s':''} need${needsYou().length>1?'':'s'} you</b></div><span class="go">→</span></button>`:''}
 <div class="hs"><h2>Coming up</h2><button class="lk" data-tabgo="plan">Calendar ›</button></div>
 ${ev.length?ev.map(x=>`<div class="ev"><span class="tm">${esc(x.date===now?fmtTime(x.time)||'Today':fmtDay(x.date).replace(/,.*/,''))}</span>${itemRow(x)}</div>`).join(''):'<p class="sub">No events in the next 7 days.</p>'}
 <div class="hs"><h2>Tasks</h2></div>
@@ -553,11 +562,80 @@ ${(NEWS.sections||[]).map(sec=>`<h3 class="sh nsh">${esc(sec.title)}</h3>${(sec.
 ${NEWS.watch&&NEWS.watch.length?`<h3 class="sh nsh">What to watch</h3><ul class="wl">${NEWS.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
 <p class="sub" style="margin-top:24px;font-size:13px">Written by Claude from public sources. Not financial advice.</p>`}
 
+/* ---------- Sync with private GitHub repo + Claude review ---------- */
+S.tomb=S.tomb||{};S.claude=S.claude||{};S.sy=S.sy||{repo:'Cookie-Thief/day-to-day-data',last:0,err:''};
+const TK='dtd.tok';const tok=()=>{try{return localStorage.getItem(TK)||''}catch(e){return ''}};
+const CL=x=>S.claude[x.id]||{};
+const needsYou=()=>S.items.filter(x=>{const c=CL(x);return c.ask&&!x.done&&!(x.reply&&x.ru>(c.at||0))});
+function clBadge(x){const c=CL(x);if(c.ask&&!(x.reply&&x.ru>(c.at||0)))return '<span class="cb ask">Needs you</span> ';if(c.note||c.draft||(c.next&&c.next.length))return '<span class="cb">Head start</span> ';return ''}
+const syncLine=()=>!tok()?'Sync is off. Tap Sync to connect your private storage.':S.sy.err?'Sync problem: '+S.sy.err:S.sy.last?'Synced '+new Date(S.sy.last).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+(S.lastReview?' · Claude last reviewed '+new Date(S.lastReview).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}):''):'Not synced yet.';
+const b64e=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
+const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+let syncing=false,syncT=null;
+function queueSync(){if(!tok())return;clearTimeout(syncT);syncT=setTimeout(()=>sync(),1500)}
+async function gh(path,opt={}){const r=await fetch('https://api.github.com/repos/'+S.sy.repo+'/contents/'+path,Object.assign({headers:{Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}},opt));return r}
+function merge(rem){
+  const tomb=Object.assign({},rem.tomb||{});for(const [k,v] of Object.entries(S.tomb))tomb[k]=Math.max(v,tomb[k]||0);
+  const m={};for(const x of (rem.items||[]))m[x.id]=x;
+  for(const x of S.items){const r=m[x.id];if(!r||(x.u||0)>=(r.u||0))m[x.id]=x}
+  S.items=Object.values(m).filter(x=>!tomb[x.id]);S.tomb=tomb;
+  S.claude=rem.claude||S.claude;S.projects=rem.projects||S.projects||[];S.lastReview=rem.lastReview||S.lastReview||0}
+async function sync(manual){
+  if(!tok()||syncing)return;syncing=true;
+  try{for(let attempt=0;attempt<2;attempt++){
+    let sha=null,rem={};const g=await gh('data.json?ref=main',{cache:'no-store'});
+    if(g.status===200){const j=await g.json();sha=j.sha;rem=JSON.parse(b64d(j.content))}
+    else if(g.status!==404)throw new Error(g.status===401?'the access key was refused':g.status===403?'the key lacks permission':'GitHub error '+g.status);
+    merge(rem);
+    const doc={v:1,updated:Date.now(),items:S.items,tomb:S.tomb,claude:S.claude,projects:S.projects||[],lastReview:S.lastReview||0};
+    const canon=d=>JSON.stringify({i:[...(d.items||[])].sort((a,b)=>a.id<b.id?-1:1),t:Object.keys(d.tomb||{}).sort()});
+    const same=sha&&canon(doc)===canon(rem);
+    if(same)break;
+    const p=await gh('data.json',{method:'PUT',body:JSON.stringify(Object.assign({message:'App sync',content:b64e(JSON.stringify(doc,null,1)),branch:'main'},sha?{sha}:{}))});
+    if(p.status===409||p.status===422){continue}
+    if(!p.ok)throw new Error('could not save (GitHub '+p.status+')');break}
+    S.sy.last=Date.now();S.sy.err='';
+  }catch(e){S.sy.err=e.message||'offline'}
+  syncing=false;save();if(V.tab==='plan'||V.tab==='home')render();if(manual)toast(S.sy.err?'Sync failed: '+S.sy.err:'Synced.')}
+setInterval(()=>{if(!document.hidden)sync()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setTimeout(()=>sync(),800);
+function settings(){
+  return `<button class="back" data-tab="plan">‹ Calendar</button><h1>Sync</h1>
+<p class="sub" style="margin:6px 0 16px">Your captures sync to a private GitHub repository so Claude can sort them, start on them, and ask you questions. The key stays on this phone.</p>
+<div class="rv"><label class="sub" for="srepo">Private repository</label><input class="ans" id="srepo" value="${esc(S.sy.repo)}" autocapitalize="off" autocomplete="off" style="margin:6px 0 12px">
+<label class="sub" for="stok">Access key ${tok()?'(saved)':''}</label><input class="ans" id="stok" type="password" placeholder="${tok()?'••••••••  paste a new key to replace':'Paste your access key'}" autocomplete="off" autocapitalize="off" style="margin-top:6px">
+<div class="nav"><button class="btn pri" id="ssave">Save and sync</button></div>
+${tok()?'<div class="nav"><button class="btn" id="snow">Sync now</button><button class="btn warn" id="soff">Remove key</button></div>':''}
+<p class="sub" style="margin:12px 0 0">${esc(syncLine())}</p></div>`}
+function wireSettings(){
+  document.getElementById('ssave').onclick=()=>{const r=document.getElementById('srepo').value.trim(),k=document.getElementById('stok').value.trim();if(r)S.sy.repo=r;try{if(k)localStorage.setItem(TK,k)}catch(e){}S.sy.err='';save();render();sync(true)};
+  const n=document.getElementById('snow');if(n)n.onclick=()=>sync(true);
+  const o=document.getElementById('soff');if(o)o.onclick=()=>{try{localStorage.removeItem(TK)}catch(e){}S.sy.last=0;save();render()}}
+function detail(x){
+  if(!x)return `<button class="back" data-tab="plan">‹ Calendar</button><p class="sub">That item no longer exists.</p>`;
+  const c=CL(x);const answered=x.reply&&x.ru>(c.at||0);
+  return `<button class="back" data-tab="plan">‹ Calendar</button><p class="sub" style="margin:0">${KIND[x.kind]}${x.project?' · '+esc(x.project):''}${when(x)?' · '+esc(when(x)):''}</p><h1 style="font-size:24px;margin-bottom:12px">${esc(x.text)}</h1>
+<div class="rv" data-id="${x.id}"><div class="seg sm" style="margin-top:0">${['task','event','note'].map(k=>`<button data-kind="${k}" class="${x.kind===k?'on':''}">${KIND[k]}</button>`).join('')}</div>
+${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.date||''}" aria-label="Date"><input type="time" data-f="time" value="${x.time||''}" aria-label="Time"></div>`:''}
+<input class="ans" data-f="project" value="${esc(x.project||'')}" placeholder="Project (optional)" style="margin-top:8px;min-height:44px;font-size:16px"></div>
+${c.ask?`<div class="rv" style="border-left:3px solid var(--ac)"><b>Claude asks</b><p style="margin:6px 0 10px">${esc(c.ask)}</p>${answered?`<p class="sub">You replied: ${esc(x.reply)}. Claude will pick it up at the next review.</p>`:''}<textarea class="ans" id="rply" rows="3" style="padding:10px 14px;min-height:80px" placeholder="Your answer">${answered?esc(x.reply):''}</textarea><div class="nav"><button class="btn pri" id="rsend">${answered?'Update answer':'Send answer'}</button></div></div>`:''}
+${c.note||c.next||c.draft?`<h2 style="margin:20px 0 8px">Claude’s head start</h2>${c.status?`<span class="st now">${esc(c.status)}</span>`:''}
+${c.note?String(c.note).split(/\n+/).map(p=>`<p style="margin:10px 0">${esc(p)}</p>`).join(''):''}
+${c.next&&c.next.length?`<h3 class="sh">Next steps</h3><ol class="wl">${c.next.map(n=>`<li>${esc(n)}</li>`).join('')}</ol>`:''}
+${c.draft?`<h3 class="sh">Draft</h3><div class="ex" style="white-space:pre-wrap" id="drft">${esc(c.draft)}</div><div class="nav"><button class="btn" id="dcopy">Copy draft</button></div>`:''}
+${c.links&&c.links.length?`<h3 class="sh">Links</h3>${c.links.map(l=>/^https?:\/\//.test(l.url||'')?`<p style="margin:4px 0"><a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title||l.url)} ↗</a></p>`:'').join('')}`:''}
+${c.at?`<p class="sub" style="font-size:12px">Reviewed ${esc(new Date(c.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</p>`:''}`:`<p class="sub" style="margin-top:16px">${tok()?'Claude hasn’t reviewed this yet. Reviews run around noon and 6 PM.':'Turn on Sync so Claude can review this.'}</p>`}
+<div class="nav" style="margin-top:20px"><button class="btn warn" data-act="del" data-id="${x.id}">Delete</button>${x.kind==='task'?`<button class="btn pri" data-act="done" data-id="${x.id}">${x.done?'Mark not done':'Mark done'}</button>`:''}</div>`}
+function wireDetail(x){if(!x)return;wirePlanner();
+  const r=document.getElementById('rsend');if(r)r.onclick=()=>{const v=document.getElementById('rply').value.trim();if(!v)return;x.reply=v;x.ru=Date.now();x.u=Date.now();save();render();queueSync();toast('Answer saved. Claude will use it at the next review.')};
+  const d=document.getElementById('dcopy');if(d)d.onclick=async()=>{try{await navigator.clipboard.writeText(CL(x).draft);toast('Draft copied.')}catch(e){toast('Press and hold the draft to copy it.')}}}
+
 function render(){
   drawTabs();const c=V.c&&courseOf(V.c),u=c&&V.u&&unitOf(c,V.u);
   if(V.tab==='home'){app.innerHTML=home();wirePlanner();return}
   if(V.tab==='news'){app.innerHTML=news();wireAsk();return}
   if(V.tab==='learn'&&V.v==='review'){app.innerHTML=review();const b=document.getElementById('rv');if(b)b.onclick=()=>{startFlash(due(),{v:'review'});go({v:'flash'})};return}
+  if(V.tab==='plan'&&V.v==='settings'){app.innerHTML=settings();wireSettings();return}
+  if(V.tab==='plan'&&V.v==='item'){const x=S.items.find(i=>i.id===V.id);app.innerHTML=detail(x);wireDetail(x);return}
   if(V.tab==='plan'){app.innerHTML=planner();wirePlanner();return}
   if(V.v==='course')app.innerHTML=course(c);
   else if(V.v==='lesson'){app.innerHTML=lesson(c,u);wireLesson(c,u)}
@@ -568,6 +646,8 @@ function render(){
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t){V={tab:t.dataset.tab,v:'home'};render();window.scrollTo(0,0);return}
+  const op=e.target.closest('[data-open]');if(op){V={tab:'plan',v:'item',id:op.dataset.open};render();window.scrollTo(0,0);return}
+  const g2=e.target.closest('[data-go2]');if(g2){V={tab:'plan',v:g2.dataset.go2};render();window.scrollTo(0,0);return}
   const pt=e.target.closest('[data-pt]');if(pt){S.pt=pt.dataset.pt;save();render();return}
   const dy=e.target.closest('[data-day]');if(dy){V.pd=dy.dataset.day;render();return}
   const tg=e.target.closest('[data-tabgo]');if(tg){if(tg.dataset.pt2){S.pt=tg.dataset.pt2;save()}V={tab:tg.dataset.tabgo,v:'home'};render();window.scrollTo(0,0);return}
