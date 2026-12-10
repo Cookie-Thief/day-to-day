@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Day to day</title>
-<meta name="claude:search" content="A personal phone learning app with short courses on radar and manufacturing. You swipe through bite-sized lesson cards, flip flashcards, and take quizzes with multiple choice and typed answers. A planner tab sorts quick notes into tasks, events and notes, with a day view, an inbox for end-of-day review and reminders. It looks like a clean iPhone app with a bottom tab bar and illustrated course cards, similar to Duolingo or Brilliant.">
+<meta name="claude:search" content="A personal phone learning app with short courses on radar and manufacturing. You swipe through bite-sized lesson cards, flip flashcards, and take quizzes with multiple choice and typed answers. A planner tab sorts quick notes into tasks, events and notes, with a day view, an inbox for end-of-day review and reminders. A home screen puts a quick-capture box first, then upcoming events, key tasks, a market news snippet and a recommended lesson, with a full market news tab. It looks like a clean iPhone app with a bottom tab bar and illustrated course cards, similar to Duolingo or Brilliant.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Day to day">
@@ -109,6 +109,20 @@ input.ans{width:100%;font:inherit;font-size:18px;min-height:54px;border-radius:1
 .dt{display:flex;gap:8px}.dt input{flex:1;font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
 .toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 70px);max-width:536px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .toast button{font-weight:700;color:var(--bg);text-decoration:underline;min-height:36px;padding:0 6px}
+.hs{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 6px}.hs h2{font-size:20px}
+.lk{font-weight:600;font-size:14px;color:var(--mute);min-height:44px;padding:0 4px}
+.nwc{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:var(--card);border-radius:20px;padding:16px 18px}
+.nwc b{font-family:Sora;font-size:17px;line-height:1.3}.nwc span{font-size:14px;color:var(--mute)}
+.mk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.mk.wide{margin:4px -18px 0;padding:0 18px}
+.mkc{flex:none;display:flex;flex-direction:column;background:var(--bg);border-radius:12px;padding:8px 12px;min-width:96px}
+.mk.wide .mkc{background:var(--card)}
+.mkc small{font-size:12px;color:var(--mute)}.mkc b{font-size:15px;white-space:nowrap}.mkc i{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
+.lead{font-size:17px;line-height:1.6;margin:0 0 6px}
+.nsh{font-size:13px;text-transform:none;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+.na{padding:4px 0 16px}.na h3{font-size:18px;margin-bottom:6px;line-height:1.3}.na p{margin:0 0 8px;font-size:16px}
+.na .why{background:var(--card);border-radius:12px;padding:10px 12px;font-size:15px}
+.na a{font-size:14px;font-weight:600;color:var(--mute)}
+.wl{padding-left:20px;margin:6px 0}.wl li{margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){.sweep,.gear1,.gear2{animation:none}.fi{transition:none}}
 </style>
 </head>
@@ -230,20 +244,20 @@ ${[30,82,134].map(x=>`<rect x="${x}" y="114" width="26" height="18" rx="3" fill=
 ${[20,60,100,140,180].map(x=>`<circle cx="${x}" cy="137" r="3" fill="${c.dark}"/>`).join('')}</svg>`}
 const art=c=>c.id==='radar'?radarArt(c):mfgArt(c);
 
-let V={tab:'learn',v:'home'};
+let V={tab:'home',v:'home'};
 const app=document.getElementById('app'),tabs=document.getElementById('tabs');
-const ICON={learn:'<path d="M4 6l8-3 8 3-8 3-8-3zm3 2v5c0 2 2.5 3.5 5 3.5s5-1.5 5-3.5V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',review:'<rect x="4" y="6" width="13" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3h10a2 2 0 012 2v12" fill="none" stroke="currentColor" stroke-width="2"/>',plan:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/>'};
-function drawTabs(){const n=due().length;tabs.innerHTML=[['learn','Learn'],['review','Review'+(n?' ('+n+')':'')],['plan','Planner']].map(([k,l])=>`<button data-tab="${k}" class="${V.tab===k?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}</button>`).join('')}
+const ICON={home:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',news:'<rect x="3" y="5" width="18" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 15l3-4 3 2 4-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',learn:'<path d="M4 6l8-3 8 3-8 3-8-3zm3 2v5c0 2 2.5 3.5 5 3.5s5-1.5 5-3.5V8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',review:'<rect x="4" y="6" width="13" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3h10a2 2 0 012 2v12" fill="none" stroke="currentColor" stroke-width="2"/>',plan:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/>'};
+function drawTabs(){const n=due().length;tabs.innerHTML=[['home','Home'],['plan','Calendar'],['learn','Courses'+(n?' ('+n+')':'')],['news','News']].map(([k,l])=>`<button data-tab="${k}" class="${V.tab===k?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}</button>`).join('')}
 function go(v){V=Object.assign({tab:V.tab},v);render();window.scrollTo(0,0)}
 
-function home(){
-  const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+const nextStep=()=>{for(const c of COURSES){for(const u of c.units){const s=S.u[u.id]||{};if(!s.lesson)return {c,u,m:'lesson'};if(s.best==null||s.best<.7)return {c,u,m:'quiz'}}}return null};
+function courses(){
   let next=null;for(const c of COURSES){for(const u of c.units){const s=S.u[u.id]||{};if(!s.lesson){next={c,u,m:'lesson'};break}if(s.best==null||s.best<.7){next={c,u,m:'quiz'};break}}if(next)break}
   const n=due().length;
-  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="hi" title="Tap to set your name">${g}${S.name?', '+esc(S.name):''}</h1></div><span class="streak">🔥 ${streak()} day${streak()===1?'':'s'}</span></div>
+  return `<div class="top"><h1>Courses</h1><span class="streak">🔥 ${streak()} day${streak()===1?'':'s'}</span></div>
 ${next?`<button class="cont" data-go="${next.m}" data-c="${next.c.id}" data-u="${next.u.id}"><div><span>${next.m==='lesson'?'Up next':'Ready for the quiz'}</span><b>${esc(next.c.name)}: ${esc(next.u.title)}</b></div><span class="go">→</span></button>`:''}
-${n?`<button class="cont" style="background:var(--card);color:var(--ink)" data-tabgo="review"><div><span>Flashcards due today</span><b>${n} card${n>1?'s':''} to review</b></div><span class="go">→</span></button>`:''}
-<h2 style="margin:6px 0 14px">Your courses</h2>
+${n?`<button class="cont" style="background:var(--card);color:var(--ink)" data-go="review"><div><span>Flashcards due today</span><b>${n} card${n>1?'s':''} to review</b></div><span class="go">→</span></button>`:''}
+${n?'':'<button class="cont" style="background:var(--card);color:var(--ink)" data-go="review"><div><span>Flashcards</span><b>Review and practice</b></div><span class="go">→</span></button>'}<h2 style="margin:6px 0 14px">Your courses</h2>
 ${COURSES.map(c=>`<button class="course" data-go="course" data-c="${c.id}">${art(c)}<div class="info"><h3>${esc(c.name)}</h3><div class="sub">${esc(c.tag)} · ${c.units.length} units</div><div class="bar"><i style="width:${pct(c)}%;background:${c.color}"></i></div></div></button>`).join('')}`}
 
 function course(c){
@@ -319,7 +333,7 @@ function wireQuiz(c,u){
 
 function review(){
   const d=due(),seen=Object.keys(S.fc).length;
-  return `<h1 style="margin-bottom:6px">Review</h1><p class="sub" style="margin:0 0 18px">Flashcards come back on a schedule: tomorrow, then 3, 7, 14 and 30 days as you get them right.</p>
+  return `<button class="back" data-go="home">‹ Courses</button><h1 style="margin-bottom:6px">Review</h1><p class="sub" style="margin:0 0 18px">Flashcards come back on a schedule: tomorrow, then 3, 7, 14 and 30 days as you get them right.</p>
 ${d.length?`<div class="empty"><h2>${d.length} due today</h2><p class="sub">Mixed from every course you’ve started.</p><div class="nav"><button class="btn pri" id="rv">Start review</button></div></div>`:`<div class="empty"><h3>All caught up</h3><p class="sub">${seen?'Nothing due today. '+seen+' cards in rotation.':'Open any unit’s flashcards to start building your review deck.'}</p></div>`}
 <h2 style="margin:24px 0 12px">Practice a whole course</h2>
 ${COURSES.map(c=>`<button class="cont" style="background:linear-gradient(160deg,${c.color},${c.dark});color:#fff" data-allc="${c.id}"><div><span>All flashcards</span><b>${esc(c.name)}</b></div><span class="go">→</span></button>`).join('')}`}
@@ -352,7 +366,8 @@ function parse(raw){
   let kind='note';
   if(ev&&(date||time))kind='event';else if(task||(date&&!time))kind='task';else if(time&&date)kind='event';
   if(/\bby\b/.test(t)&&kind==='event'&&!ev)kind='task';
-  return {kind,date,time}}
+  const imp=/\b(urgent|important|asap|priority)\b|!/.test(t);if(imp&&kind==='note')kind='task';
+  return {kind,date,time,imp}}
 const KIND={task:'Task',event:'Event',note:'Note'};
 const KC={task:'#2f6bff',event:'#e8621a',note:'#8a6d2f'};
 const fmtDay=d=>{if(!d)return '';if(d===day())return 'Today';if(d===addDays(1))return 'Tomorrow';if(d===addDays(-1))return 'Yesterday';return parseDay(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
@@ -365,7 +380,7 @@ function itemRow(x,opts={}){
   const over=x.kind==='task'&&!x.done&&x.date&&x.date<day();
   return `<div class="it ${x.done?'dn':''}" data-id="${x.id}">
 ${x.kind==='task'?`<button class="ck" data-act="done" aria-label="Mark done">${x.done?'✓':''}</button>`:`<span class="kd" style="background:${KC[x.kind]}"></span>`}
-<div class="tx"><div>${esc(x.text)}</div><div class="wh">${x.kind==='note'?'Note':esc(when(x)||'No date')}${over?' · <b style="color:var(--bad)">Overdue</b>':''}</div></div>
+<div class="tx"><div>${x.imp?'<b style="color:#e8621a">★ </b>':''}${esc(x.text)}</div><div class="wh">${x.kind==='note'?'Note':esc(when(x)||'No date')}${over?' · <b style="color:var(--bad)">Overdue</b>':''}</div></div>
 <button class="del" data-act="del" aria-label="Delete">×</button></div>`}
 function planner(){
   const tab=S.pt,ib=inbox(),late=new Date().getHours()>=17;
@@ -384,12 +399,13 @@ function planner(){
 ${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.date||''}" aria-label="Date"><input type="time" data-f="time" value="${x.time||''}" aria-label="Time"></div>`:''}
 <div class="nav"><button class="btn" data-act="del">Delete</button><button class="btn pri" data-act="ok">Looks good</button></div></div>`).join('')+(ib.length>1?`<div class="nav"><button class="btn" id="allok">Accept all ${ib.length}</button></div>`:''):'<div class="empty"><h3>Inbox zero</h3><p class="sub">Everything you’ve captured has been reviewed.</p></div>'}
   else{const ns=S.items.filter(x=>x.kind==='note').sort((a,b)=>b.c-a.c);body=ns.length?ns.map(x=>itemRow(x)).join(''):'<p class="sub">Notes you capture land here.</p>'}
-  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Planner</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'🔔 On':'🔔 Reminders'}</button></div>
-<form id="cap" class="cap"><textarea id="capt" rows="2" placeholder="Jot anything: “dentist Fri 3pm”, “email Sam the quote by Tuesday”, “idea: …”"></textarea><div class="cpv" id="cpv"></div><button class="btn pri" id="capb">Add</button></form>
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'🔔 On':'🔔 Reminders'}</button></div>
+${captureBox()}
 ${late&&ib.length&&tab!=='inbox'?`<button class="cont" data-pt="inbox"><div><span>End of day review</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
 <div class="seg">${[['today','Today'],['up','Upcoming'],['inbox','Inbox'+(ib.length?' ('+ib.length+')':'')],['notes','Notes']].map(([k,l])=>`<button data-pt="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
 ${body}${undo?`<div class="toast">Deleted “${esc(undo.text.slice(0,28))}” <button id="undo">Undo</button></div>`:''}`}
-function wirePlanner(){
+function captureBox(){return `<form id="cap" class="cap"><textarea id="capt" rows="3" placeholder="Jot anything: “dentist Fri 3pm”, “email Sam the quote by Tuesday”, “idea: …”"></textarea><div class="cpv" id="cpv"></div><button class="btn pri" id="capb">Add</button></form>`}
+function wireCapture(){
   const ta=document.getElementById('capt'),pv=document.getElementById('cpv');
   const show=()=>{const v=ta.value.trim();if(!v){pv.innerHTML='';return}const p=parse(v);pv.innerHTML=`<span class="chip" style="background:${KC[p.kind]}">${KIND[p.kind]}</span> ${esc(when(p)||(p.kind==='note'?'Saved to notes':'No date yet'))}`};
   ta.addEventListener('input',show);
@@ -397,16 +413,19 @@ function wirePlanner(){
   document.getElementById('cap').onsubmit=e=>{e.preventDefault();const v=ta.value.trim();if(!v)return;const p=parse(v);
     S.items.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:v,done:false,rev:false,c:Date.now()},p));save();render();
     const f=document.getElementById('capt');f.focus();const pv2=document.getElementById('cpv');pv2.innerHTML=`Added as <b>${KIND[p.kind].toLowerCase()}</b>${when(p)?' for '+esc(when(p)):''}. You can fix it in Inbox.`};
+}
+function wirePlanner(){
+  wireCapture();
   const find=el=>S.items.find(x=>x.id===el.closest('[data-id]').dataset.id);
   app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const x=find(b),a=b.dataset.act;
     if(a==='done'){x.done=!x.done;if(x.done)x.rev=true}
-    if(a==='del'){undo=x;S.items=S.items.filter(y=>y!==x);clearTimeout(window._ut);window._ut=setTimeout(()=>{undo=null;if(V.tab==='plan')render()},6000)}
+    if(a==='del'){undo=x;S.items=S.items.filter(y=>y!==x);clearTimeout(window._ut);window._ut=setTimeout(()=>{undo=null;if(V.tab==='plan'||V.tab==='home')render()},6000)}
     if(a==='ok')x.rev=true;save();render()});
   app.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const x=find(b);x.kind=b.dataset.kind;save();render()});
   app.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{const x=find(i);x[i.dataset.f]=i.value||null;save()});
   const ao=document.getElementById('allok');if(ao)ao.onclick=()=>{inbox().forEach(x=>x.rev=true);save();render()};
   const u=document.getElementById('undo');if(u)u.onclick=()=>{S.items.push(undo);undo=null;save();render()};
-  document.getElementById('notif').onclick=async()=>{
+  const nb=document.getElementById('notif');if(nb)nb.onclick=async()=>{
     if(typeof Notification==='undefined'){toast('Reminders need the app installed on your home screen. Until then they show inside the app.');return}
     try{const r=await Notification.requestPermission();toast(r==='granted'?'Reminders are on.':'Reminders were not allowed. They’ll show inside the app instead.')}catch(e){toast('Reminders show inside the app for now.')}render()}}
 function toast(msg,actions=''){let t=document.getElementById('tt');if(!t){t=document.createElement('div');t.id='tt';t.className='toast';document.body.appendChild(t)}t.innerHTML=esc(msg)+actions;t.style.display='flex';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',actions?15000:5000);return t}
@@ -424,25 +443,61 @@ function tick(){
       t.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(b.dataset.r==='done')x.done=true;if(b.dataset.r==='snz'){const d=new Date(Date.now()+3600e3);x.date=day(d);x.time=pad(d.getHours())+':'+pad(d.getMinutes())}save();t.style.display='none';render()})}}}
 setInterval(tick,30000);setTimeout(tick,1500);
 
+
+/* ---------- Home ---------- */
+let NEWS=null;try{NEWS=S.news||null}catch(e){}
+fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date){NEWS=j;S.news=j;save();if(V.tab==='home'||V.tab==='news')render()}}).catch(()=>{});
+function home(){
+  const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const now=day(),wk=addDays(7),soon=addDays(1);
+  const ev=S.items.filter(x=>x.kind==='event'&&!x.done&&x.date&&x.date>=now&&x.date<=wk).sort(byWhen).slice(0,5);
+  const tk=S.items.filter(x=>x.kind==='task'&&!x.done&&(x.imp||(x.date&&x.date<=soon))).sort((a,b)=>(b.imp?1:0)-(a.imp?1:0)||byWhen(a,b)).slice(0,6);
+  const ib=inbox(),nx=nextStep(),n=due().length;
+  const nw=NEWS&&NEWS.sections?NEWS.sections.flatMap(s=>s.items||[]).slice(0,3):[];
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="hi" title="Tap to set your name">${g}${S.name?', '+esc(S.name):''}</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'🔔 On':'🔔 Reminders'}</button></div>
+${captureBox()}
+${ib.length?`<button class="cont" style="background:var(--card);color:var(--ink)" data-tabgo="plan" data-pt2="inbox"><div><span>${h>=17?'End of day review':'Inbox'}</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
+<div class="hs"><h2>Coming up</h2><button class="lk" data-tabgo="plan">Calendar ›</button></div>
+${ev.length?ev.map(x=>`<div class="ev"><span class="tm">${esc(x.date===now?fmtTime(x.time)||'Today':fmtDay(x.date).replace(/,.*/,''))}</span>${itemRow(x)}</div>`).join(''):'<p class="sub">No events in the next 7 days.</p>'}
+<div class="hs"><h2>Tasks</h2></div>
+${tk.length?tk.map(x=>itemRow(x)).join(''):'<p class="sub">Nothing urgent. Add “!” or “urgent” to flag a task as important.</p>'}
+<div class="hs"><h2>Markets today</h2><button class="lk" data-tabgo="news">All news ›</button></div>
+${NEWS?`<button class="nwc" data-tabgo="news"><div class="mk">${(NEWS.markets||[]).slice(0,3).map(mk).join('')}</div><b>${esc(NEWS.headline||'Today’s briefing')}</b>${nw.map(i=>`<span>• ${esc(i.headline)}</span>`).join('')}</button>`:'<div class="empty"><p class="sub" style="margin:0">Your first market briefing will show up here.</p></div>'}
+<div class="hs"><h2>Keep learning</h2><button class="lk" data-tabgo="learn">Courses ›</button></div>
+${nx?`<button class="cont" style="background:linear-gradient(160deg,${nx.c.color},${nx.c.dark});color:#fff" data-go="${nx.m}" data-c="${nx.c.id}" data-u="${nx.u.id}"><div><span>${nx.m==='lesson'?'Recommended lesson':'Ready for the quiz'}</span><b>${esc(nx.c.name)}: ${esc(nx.u.title)}</b></div><span class="go">→</span></button>`:''}
+${n?`<button class="cont" style="background:var(--card);color:var(--ink)" data-go="review"><div><span>Flashcards due</span><b>${n} card${n>1?'s':''} to review</b></div><span class="go">→</span></button>`:''}
+${undo?`<div class="toast">Deleted “${esc(undo.text.slice(0,28))}” <button id="undo">Undo</button></div>`:''}`}
+const mk=m=>{const ch=String(m.change||''),up=!ch.startsWith('-');return `<span class="mkc"><small>${esc(m.name)}</small><b>${esc(m.value||'')}</b><i style="color:${ch?(up?'var(--ok)':'var(--bad)'):'var(--mute)'}">${esc(ch)}</i></span>`};
+function news(){
+  if(!NEWS)return `<h1 style="margin-bottom:6px">Market news</h1><div class="empty"><h3>No briefing yet</h3><p class="sub">A new in-depth briefing lands here every morning.</p></div>`;
+  const safe=u=>/^https?:\/\//.test(u||'')?u:'#';
+  return `<div class="top"><div><p class="sub">Briefing for ${esc(fmtDay(NEWS.date))}</p><h1>Market news</h1></div></div>
+${NEWS.markets&&NEWS.markets.length?`<div class="mk wide">${NEWS.markets.map(mk).join('')}</div>`:''}
+${NEWS.headline?`<h2 style="margin:18px 0 8px">${esc(NEWS.headline)}</h2>`:''}${NEWS.summary?`<p class="lead">${esc(NEWS.summary)}</p>`:''}
+${(NEWS.sections||[]).map(sec=>`<h3 class="sh nsh">${esc(sec.title)}</h3>${(sec.items||[]).map(i=>`<article class="na"><h3>${esc(i.headline)}</h3>${String(i.body||'').split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}${i.why?`<p class="why"><b>Why it matters:</b> ${esc(i.why)}</p>`:''}${i.source?`<a href="${esc(safe(i.url))}" target="_blank" rel="noopener">${esc(i.source)} ↗</a>`:''}</article>`).join('')}`).join('')}
+${NEWS.watch&&NEWS.watch.length?`<h3 class="sh nsh">What to watch</h3><ul class="wl">${NEWS.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+<p class="sub" style="margin-top:24px;font-size:13px">Written by Claude from public sources. Not financial advice.</p>`}
+
 function render(){
   drawTabs();const c=V.c&&courseOf(V.c),u=c&&V.u&&unitOf(c,V.u);
-  if(V.tab==='review'&&V.v!=='flash'){app.innerHTML=review();const b=document.getElementById('rv');if(b)b.onclick=()=>{startFlash(due(),{v:'review'});go({v:'flash'})};return}
+  if(V.tab==='home'){app.innerHTML=home();wirePlanner();return}
+  if(V.tab==='news'){app.innerHTML=news();return}
+  if(V.tab==='learn'&&V.v==='review'){app.innerHTML=review();const b=document.getElementById('rv');if(b)b.onclick=()=>{startFlash(due(),{v:'review'});go({v:'flash'})};return}
   if(V.tab==='plan'){app.innerHTML=planner();wirePlanner();return}
   if(V.v==='course')app.innerHTML=course(c);
   else if(V.v==='lesson'){app.innerHTML=lesson(c,u);wireLesson(c,u)}
   else if(V.v==='flash'){app.innerHTML=flash();wireFlash()}
   else if(V.v==='quiz'){app.innerHTML=quiz(c,u);wireQuiz(c,u)}
-  else app.innerHTML=home()}
+  else app.innerHTML=courses()}
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab]');if(t){V={tab:t.dataset.tab,v:'home'};render();window.scrollTo(0,0);return}
   const pt=e.target.closest('[data-pt]');if(pt){S.pt=pt.dataset.pt;save();render();return}
   const dy=e.target.closest('[data-day]');if(dy){V.pd=dy.dataset.day;render();return}
-  const tg=e.target.closest('[data-tabgo]');if(tg){V={tab:tg.dataset.tabgo,v:'home'};render();return}
-  const ac=e.target.closest('[data-allc]');if(ac){const id=ac.dataset.allc;startFlash(allCards().filter(x=>x.c.id===id),{v:'review'});go({v:'flash'});return}
+  const tg=e.target.closest('[data-tabgo]');if(tg){if(tg.dataset.pt2){S.pt=tg.dataset.pt2;save()}V={tab:tg.dataset.tabgo,v:'home'};render();window.scrollTo(0,0);return}
+  const ac=e.target.closest('[data-allc]');if(ac){const id=ac.dataset.allc;startFlash(allCards().filter(x=>x.c.id===id),{v:'review'});go({tab:'learn',v:'flash'});return}
   const b=e.target.closest('[data-go]');if(!b)return;
   const v=b.dataset.go,cid=b.dataset.c,uid=b.dataset.u;
-  if(V.tab==='review'&&v==='review'){V={tab:'review',v:'home'};render();return}
   if(v==='flash'&&uid){const c=courseOf(cid),u=unitOf(c,uid);startFlash(u.cards.map((k,i)=>({c,u,k,id:u.id+'-'+i})),{v:'course',c:cid})}
   if(v==='quiz')QZ={i:0,right:0,ans:null};
   go({tab:'learn',v,c:cid,u:uid})});
