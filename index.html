@@ -140,6 +140,14 @@ input.ans{width:100%;font:inherit;font-size:17px;min-height:52px;border-radius:8
 .cb{display:inline-block;font-size:11px;font-weight:600;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);border-radius:4px;padding:0 5px;margin-right:2px}
 .cb.ask{color:#f59e0b;border-color:color-mix(in srgb,#f59e0b 45%,transparent)}
 [data-open]{cursor:pointer}
+.top{flex-wrap:wrap}
+.tb{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px}
+.seg.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+.seg button{overflow:hidden;text-overflow:ellipsis}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;width:100%;text-align:left;display:block}
+.pf .big2{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pf .chg{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.mv>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;font-variant-numeric:tabular-nums}.mv:last-child{border-bottom:0}
 @media(prefers-reduced-motion:reduce){.sweep,.gear1,.gear2{animation:none}.fi{transition:none}}
 </style>
 </head>
@@ -478,10 +486,10 @@ ${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.d
     body=ks.length?ks.map(k=>`<h3 class="sh">${esc(k)} · ${g[k].length}</h3>${g[k].sort(byWhen).map(x=>itemRow(x)).join('')}`).join(''):'<p class="sub">Projects appear here once Claude sorts your captures.</p>'}
   else if(tab==='needs'){const n=needsYou();body=n.length?'<p class="sub">Claude needs a bit more detail on these. Tap one to answer.</p>'+n.map(x=>`<div class="rv"><div class="tx" data-open="${x.id}"><b>${esc(x.text)}</b><p class="sub" style="margin:6px 0 0">${esc(CL(x).ask)}</p></div></div>`).join(''):'<div class="empty"><h3>Nothing needs you</h3><p class="sub">Questions from Claude about your captures show up here.</p></div>'}
   else{const ns=S.items.filter(x=>x.kind==='note').sort((a,b)=>b.c-a.c);body=ns.length?ns.map(x=>itemRow(x)).join(''):'<p class="sub">Notes you capture land here.</p>'}
-  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div><div style="display:flex;gap:6px"><button class="streak" id="icsall">To Calendar</button><button class="streak" data-go2="weekly">Week</button><button class="streak" data-go2="settings" aria-label="Settings">Sync</button><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div></div>
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div></div><div class="tb"><button class="streak" id="icsall">Add to iPhone Calendar</button><button class="streak" data-go2="weekly">Week</button><button class="streak" data-go2="settings">Sync &amp; profile</button><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div>
 ${captureBox()}<p class="sub" style="margin:-6px 0 12px;font-size:12px">${esc(syncLine())}</p>
 ${late&&ib.length&&tab!=='inbox'?`<button class="cont" data-pt="inbox"><div><span>End of day review</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
-<div class="seg">${[['today','Today'],['up','Upcoming'],['proj','Projects'],['needs','Needs you'+(needsYou().length?' ('+needsYou().length+')':'')],['inbox','Inbox'+(ib.length?' ('+ib.length+')':'')],['notes','Notes']].map(([k,l])=>`<button data-pt="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
+<div class="seg g3">${[['today','Today'],['up','Upcoming'],['proj','Projects'],['needs','Needs you'+(needsYou().length?' ('+needsYou().length+')':'')],['inbox','Inbox'+(ib.length?' ('+ib.length+')':'')],['notes','Notes']].map(([k,l])=>`<button data-pt="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
 ${body}${undo?`<div class="toast">Deleted “${esc(undo.text.slice(0,28))}” <button id="undo">Undo</button></div>`:''}`}
 function captureBox(){return `<form id="cap" class="cap"><textarea id="capt" rows="3" placeholder="Jot anything: “dentist Fri 3pm”, “email Sam the quote by Tuesday”, “idea: …”"></textarea><div class="cpv" id="cpv"></div><button class="btn pri" id="capb">Add</button></form>`}
 function wireCapture(){
@@ -490,7 +498,7 @@ function wireCapture(){
   const show=()=>{const v=ta.value.trim();if(!v){pv.innerHTML='';return}const p=parse(v);pv.innerHTML=`<span class="chip" style="background:${KC[p.kind]}">${KIND[p.kind]}</span> ${esc(when(p)||(p.kind==='note'?'Saved to notes':'No date yet'))}`};
   ta.addEventListener('input',show);
   ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('cap').requestSubmit()}});
-  document.getElementById('cap').onsubmit=e=>{e.preventDefault();const v=ta.value.trim();if(!v)return;const p=parse(v);
+  document.getElementById('cap').onsubmit=e=>{e.preventDefault();const v=ta.value.trim();if(!v)return;clearDraft('capt');const p=parse(v);
     S.items.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text:v,done:false,rev:false,c:Date.now(),u:Date.now()},p));save();render();queueSync();
     const f=document.getElementById('capt');f.focus();const pv2=document.getElementById('cpv');pv2.innerHTML=`Added as <b>${KIND[p.kind].toLowerCase()}</b>${when(p)?' for '+esc(when(p)):''}. You can fix it in Inbox.`};
 }
@@ -499,7 +507,7 @@ function wirePlanner(){
   const find=el=>S.items.find(x=>x.id===el.closest('[data-id]').dataset.id);
   app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const x=find(b),a=b.dataset.act;
     x.u=Date.now();if(a==='done'){x.done=!x.done;if(x.done)x.rev=true}
-    if(a==='del'){if(V.v==='item')V={tab:'plan',v:'home'};undo=x;S.items=S.items.filter(y=>y!==x);S.tomb[x.id]=Date.now();clearTimeout(window._ut);window._ut=setTimeout(()=>{undo=null;if(V.tab==='plan'||V.tab==='home')render()},6000)}
+    if(a==='del'){if(V.v==='item')V={tab:'plan',v:'home'};undo=x;S.items=S.items.filter(y=>y!==x);S.tomb[x.id]=Date.now();clearTimeout(window._ut);window._ut=setTimeout(()=>{undo=null;if(V.tab==='plan'||V.tab==='home')softRender()},6000)}
     if(a==='ok')x.rev=true;save();render();queueSync()});
   app.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const x=find(b);x.kind=b.dataset.kind;x.u=Date.now();save();render();queueSync()});
   app.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{const x=find(i);x[i.dataset.f]=i.value||null;x.u=Date.now();save();queueSync()});
@@ -541,12 +549,12 @@ setInterval(tick,30000);setTimeout(tick,1500);
 S.terms=S.terms||[];TERMS.units[0].cards=S.terms.map(t=>[t.t,t.d]);
 function addExtra(ex){if(!ex)return;for(const c of COURSES){for(const u of (ex[c.id]||[])){if(u&&u.id&&!c.units.some(x=>x.id===u.id)&&u.lesson&&u.quiz&&u.cards){u.deep=u.deep||[];c.units.push(u)}}}}
 addExtra(S.extra);
-fetch('courses-extra.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){S.extra=j;addExtra(j);save();if(V.tab==='learn'||V.tab==='home')render()}}).catch(()=>{});
+fetch('courses-extra.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){S.extra=j;addExtra(j);save();if(V.tab==='learn'||V.tab==='home')softRender()}}).catch(()=>{});
 function addTerms(n){if(!n||!n.terms)return;let added=0;for(const t of n.terms){if(t&&t.t&&t.d&&!S.terms.some(x=>x.t.toLowerCase()===t.t.toLowerCase())){S.terms.push({t:t.t,d:t.d,date:n.date});added++}}if(added){TERMS.units[0].cards=S.terms.map(t=>[t.t,t.d]);save()}}
 
 /* ---------- Home ---------- */
 let NEWS=null;try{NEWS=S.news||null;addTerms(NEWS)}catch(e){}
-fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date){NEWS=j;S.news=j;addTerms(j);save();if(V.tab==='home'||V.tab==='news')render()}}).catch(()=>{});
+fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.date){NEWS=j;S.news=j;addTerms(j);save();if(V.tab==='home'||V.tab==='news')softRender()}}).catch(()=>{});
 function home(){
   const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const now=day(),wk=addDays(7),soon=addDays(1);
@@ -557,7 +565,7 @@ function home(){
   return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="hi" title="Tap to set your name">${g}${S.name?', '+esc(S.name):''}</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div>
 ${captureBox()}
 ${ib.length?`<button class="cont" data-tabgo="plan" data-pt2="inbox"><div><span>${h>=17?'End of day review':'Inbox'}</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
-${planCard()}${weeklyCard()}
+${planCard()}${pfCard(false)}${weeklyCard()}
 ${needsYou().length?`<button class="cont" data-tabgo="plan" data-pt2="needs"><div><span>Claude has questions</span><b>${needsYou().length} item${needsYou().length>1?'s':''} need${needsYou().length>1?'':'s'} you</b></div><span class="go">→</span></button>`:''}
 <div class="hs"><h2>Coming up</h2><button class="lk" data-tabgo="plan">Calendar ›</button></div>
 ${ev.length?ev.map(x=>`<div class="ev"><span class="tm">${esc(x.date===now?fmtTime(x.time)||'Today':fmtDay(x.date).replace(/,.*/,''))}</span>${itemRow(x)}</div>`).join(''):'<p class="sub">No events in the next 7 days.</p>'}
@@ -571,7 +579,7 @@ ${n?`<button class="cont" data-go="review"><div><span>Flashcards due</span><b>${
 ${undo?`<div class="toast">Deleted “${esc(undo.text.slice(0,28))}” <button id="undo">Undo</button></div>`:''}`}
 const mk=m=>{const ch=String(m.change||''),up=!ch.startsWith('-');return `<span class="mkc"><small>${esc(m.name)}</small><b>${esc(m.value||'')}</b><i style="color:${ch?(up?'var(--ok)':'var(--bad)'):'var(--mute)'}">${esc(ch)}</i></span>`};
 const askBox=()=>`<form class="ask" id="ask"><input class="ans" id="askq" placeholder="Ask Claude about the markets…" autocomplete="off" enterkeyhint="send"><button class="btn pri">Ask</button></form><p class="sub" style="margin:0 0 6px;font-size:12px">Opens in Claude with today's briefing attached.</p>`;
-function wireAsk(){const f=document.getElementById('ask');if(!f)return;f.onsubmit=e=>{e.preventDefault();const q=document.getElementById('askq').value.trim();if(!q)return;
+function wireAsk(){const f=document.getElementById('ask');if(!f)return;f.onsubmit=e=>{e.preventDefault();const q=document.getElementById('askq').value.trim();if(!q)return;clearDraft('askq');
   let ctx='';if(NEWS){ctx='\n\nContext: my market briefing for '+NEWS.date+'.\nHeadline: '+(NEWS.headline||'')+'\nSummary: '+(NEWS.summary||'')+'\nStories: '+(NEWS.sections||[]).flatMap(s=>(s.items||[]).map(i=>i.headline)).join('; ')+'\nPrices: '+(NEWS.markets||[]).map(m=>m.name+' '+m.value+' '+m.change).join(', ')}
   const url='https://claude.ai/new?q='+encodeURIComponent((q+ctx).slice(0,1800));const w=window.open(url,'_blank');if(!w)location.href=url}}
 
@@ -589,7 +597,7 @@ function holdView(){
 <p class="sub" style="margin:6px 0 14px">Saved only in your private storage. Each morning's briefing adds a “Your holdings” section about what you own or watch.</p>
 ${!tok()?'<div class="empty"><p class="sub" style="margin:0">Turn on Sync (Calendar → Sync) first so Claude can see your holdings.</p></div>':''}
 <div class="rv"><b>Import from Schwab</b><p class="sub" style="margin:6px 0 10px">On schwab.com: Accounts → Positions → Export (top right). Then pick that file here.</p><input type="file" id="hfile" accept=".csv,text/csv" class="ans" style="padding:10px"></div>
-<div class="rv"><b>Or type them</b><p class="sub" style="margin:6px 0 10px">One per line or comma separated, quantity optional: “LMT 10, RTX, NVDA 5”.</p><textarea class="ans" id="htxt" rows="3" style="padding:10px 14px;min-height:80px"></textarea>
+<div class="rv"><b>Or type them</b><p class="sub" style="margin:6px 0 10px">One per line or comma separated, quantity optional: “LMT 10, RTX, NVDA 5”.</p><textarea class="ans" id="htxt" rows="4" style="padding:12px 14px;min-height:110px"></textarea>
 <label class="sub" for="hwatch" style="display:block;margin-top:10px">Watchlist (stocks you don’t own yet)</label><input class="ans" id="hwatch" value="${esc((h.watch||[]).join(', '))}" placeholder="e.g. PLTR, AVAV" style="margin-top:6px">
 <div class="nav"><button class="btn pri" id="hsave">Save</button></div></div>
 <h3 class="sh">${h.list&&h.list.length?h.list.length+' holdings'+(h.at?' · updated '+esc(new Date(h.at).toLocaleDateString()):''):'No holdings yet'}</h3>
@@ -598,13 +606,28 @@ function wireHold(){
   const save2=(list)=>{const w=document.getElementById('hwatch').value.split(/[,\s]+/).map(t=>t.trim().toUpperCase()).filter(Boolean);
     S.holdings={list:list||(S.holdings&&S.holdings.list)||[],watch:w,at:Date.now()};save();render();queueSync();toast('Holdings saved'+(tok()?' and syncing.':'. Turn on Sync so Claude can use them.'))};
   document.getElementById('hfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const l=parseHoldings(String(rd.result));if(!l.length){toast('Couldn’t find positions in that file.');return}save2(l)};rd.readAsText(f)};
-  document.getElementById('hsave').onclick=()=>{const t=document.getElementById('htxt').value.trim();save2(t?parseHoldings(t):null)}}
+  document.getElementById('hsave').onclick=()=>{const t=document.getElementById('htxt').value.trim();clearDraft('htxt');clearDraft('hwatch');save2(t?parseHoldings(t):null)}}
+
+const money=(n,sign)=>{if(n==null||isNaN(n))return '';const a=Math.abs(n).toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:Math.abs(n)>=1000?0:2});return (sign?(n>0?'+':n<0?'−':''):(n<0?'−':''))+a};
+const pctS=n=>n==null||isNaN(n)?'':(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(2)+'%';
+const col=n=>n>0?'var(--ok)':n<0?'var(--bad)':'var(--mute)';
+function pfData(){const h=S.holdings;if(!h||!h.list||!h.list.length)return null;return {h,pf:h.perf||{},mn:S.mynews&&S.mynews.date?S.mynews:null}}
+function pfCard(full){const d=pfData();if(!d)return '';const {h,pf,mn}=d;
+  const movers=(pf.movers||[]).slice(0,full?6:3);
+  const head=`<div class="uh"><div><span class="sub">Holdings${pf.prevDate?' · vs '+esc(fmtDay(pf.prevDate)):''}</span><div class="big2">${esc(money(pf.total))}</div></div>${pf.chg!=null?`<div style="text-align:right"><div class="chg" style="color:${col(pf.chg)}">${esc(money(pf.chg,1))}</div><div class="chg" style="color:${col(pf.pct)};font-size:13px">${esc(pctS(pf.pct))}</div></div>`:'<span class="sub" style="font-size:12px">Day change starts tomorrow</span>'}</div>`;
+  const mv=movers.length?`<div style="margin-top:8px">${movers.map(m=>`<div class="mv"><span><b>${esc(m.s)}</b> <span class="sub">${esc(String(m.n||'').slice(0,26))}</span></span><span style="color:${col(m.pct)};white-space:nowrap">${esc(pctS(m.pct))} · ${esc(money(m.chg,1))}</span></div>`).join('')}</div>`:'';
+  const sum=mn&&mn.summary?`<p style="margin:10px 0 0;font-size:15px">${esc(mn.summary)}</p>`:'';
+  if(!full)return `<button class="pf" data-tabgo="news">${head}${mv}${sum}</button>`;
+  const safe=u=>/^https?:\/\//.test(u||'')?u:'#';
+  return `<div class="pf">${head}${mv}${sum}</div>
+${mn&&mn.items&&mn.items.length?mn.items.map(i=>`<article class="na"><h3>${i.symbol?'<span class="pj">'+esc(i.symbol)+'</span> ':''}${esc(i.headline)}</h3>${String(i.body||'').split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}${i.why?`<p class="why"><b>What it means for you:</b> ${esc(i.why)}</p>`:''}${i.source?`<a href="${esc(safe(i.url))}" target="_blank" rel="noopener">${esc(i.source)} ↗</a>`:''}</article>`).join(''):''}
+${mn&&mn.consider&&mn.consider.length?`<h3 class="sh">Worth considering</h3><ul class="wl">${mn.consider.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><p class="sub" style="font-size:12px">Observations from Claude, not financial advice.</p>`:''}`}
 function news(){
   if(!NEWS)return `<h1 style="margin-bottom:6px">Market news</h1>${askBox()}<div class="empty"><h3>No briefing yet</h3><p class="sub">A new in-depth briefing lands here every morning.</p></div>`;
   const safe=u=>/^https?:\/\//.test(u||'')?u:'#';
   const tt=(NEWS.terms||[]);const mn=S.mynews&&S.mynews.items&&S.mynews.items.length?S.mynews:null;
   return `<div class="top"><div><p class="sub">Briefing for ${esc(fmtDay(NEWS.date))}</p><h1>Market news</h1></div><button class="streak" data-hold="1">Holdings</button></div>${askBox()}
-${mn?`<h3 class="sh nsh">Your holdings · ${esc(fmtDay(mn.date))}</h3>${mn.items.map(i=>`<article class="na"><h3>${i.symbol?'<span class="pj">'+esc(i.symbol)+'</span> ':''}${esc(i.headline)}</h3>${String(i.body||'').split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}${i.why?`<p class="why"><b>What it means for you:</b> ${esc(i.why)}</p>`:''}${i.source?`<a href="${esc(safe(i.url))}" target="_blank" rel="noopener">${esc(i.source)} ↗</a>`:''}</article>`).join('')}`:''}
+${pfData()?`<h3 class="sh nsh">Your holdings</h3>${pfCard(true)}`:''}
 ${NEWS.markets&&NEWS.markets.length?`<div class="mk wide">${NEWS.markets.map(mk).join('')}</div>`:''}
 ${NEWS.headline?`<h2 style="margin:18px 0 8px">${esc(NEWS.headline)}</h2>`:''}${NEWS.summary?`<p class="lead">${esc(NEWS.summary)}</p>`:''}
 ${(NEWS.sections||[]).map(sec=>`<h3 class="sh nsh">${esc(sec.title)}</h3>${(sec.items||[]).map(i=>`<article class="na"><h3>${esc(i.headline)}</h3>${String(i.body||'').split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}${i.why?`<p class="why"><b>Why it matters:</b> ${esc(i.why)}</p>`:''}${i.source?`<a href="${esc(safe(i.url))}" target="_blank" rel="noopener">${esc(i.source)} ↗</a>`:''}</article>`).join('')}`).join('')}
@@ -618,7 +641,7 @@ const TK='dtd.tok';const tok=()=>{try{return localStorage.getItem(TK)||''}catch(
 const CL=x=>S.claude[x.id]||{};
 const needsYou=()=>S.items.filter(x=>{const c=CL(x);return c.ask&&!x.done&&!(x.reply&&x.ru>(c.at||0))});
 function clBadge(x){const c=CL(x);if(c.ask&&!(x.reply&&x.ru>(c.at||0)))return '<span class="cb ask">Needs you</span> ';if(c.note||c.draft||(c.next&&c.next.length))return '<span class="cb">Head start</span> ';return ''}
-const syncLine=()=>!tok()?'Sync is off. Tap Sync to connect your private storage.':S.sy.err?'Sync problem: '+S.sy.err:S.sy.last?'Synced '+new Date(S.sy.last).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+(S.lastReview?' · Claude last reviewed '+new Date(S.lastReview).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}):''):'Not synced yet.';
+const syncLine=()=>!tok()?'Sync is off. Tap “Sync & profile” to connect your private storage.':S.sy.err?'Sync problem: '+S.sy.err:S.sy.last?'Synced '+new Date(S.sy.last).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+(S.lastReview?' · Claude last reviewed '+new Date(S.lastReview).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}):''):'Not synced yet.';
 const b64e=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)};
 const b64d=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 let syncing=false,syncT=null;
@@ -658,7 +681,7 @@ async function sync(manual){
     if(!p.ok)throw new Error('could not save (GitHub '+p.status+')');break}
     S.sy.last=Date.now();S.sy.err='';
   }catch(e){S.sy.err=e.message||'offline'}
-  syncing=false;save();if(V.tab==='plan'||V.tab==='home')render();if(manual)toast(S.sy.err?'Sync failed: '+S.sy.err:'Synced.')}
+  syncing=false;save();if(V.tab==='plan'||V.tab==='home'||V.tab==='news')softRender();if(manual)toast(S.sy.err?'Sync failed: '+S.sy.err:'Synced.')}
 setInterval(()=>{if(!document.hidden)sync()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});setTimeout(()=>sync(),800);
 function settings(){
   return `<button class="back" data-tab="plan">‹ Calendar</button><h1>Sync</h1>
@@ -676,7 +699,7 @@ ${tok()?'<div class="nav"><button class="btn" id="snow">Sync now</button><button
 function wireSettings(){
   document.getElementById('ssave').onclick=()=>{const r=document.getElementById('srepo').value.trim(),k=document.getElementById('stok').value.trim();if(r)S.sy.repo=r;try{if(k)localStorage.setItem(TK,k)}catch(e){}S.sy.err='';save();render();sync(true)};
   const n=document.getElementById('snow');if(n)n.onclick=()=>sync(true);
-  document.getElementById('psave').onclick=()=>{S.profile={home:document.getElementById('phome').value.trim(),work:document.getElementById('pwork').value.trim(),mode:document.getElementById('pmode').value.trim(),at:Date.now()};save();queueSync();toast('Saved.')};
+  document.getElementById('psave').onclick=()=>{['phome','pwork','pmode'].forEach(clearDraft);S.profile={home:document.getElementById('phome').value.trim(),work:document.getElementById('pwork').value.trim(),mode:document.getElementById('pmode').value.trim(),at:Date.now()};save();queueSync();toast('Saved.')};
   const o=document.getElementById('soff');if(o)o.onclick=()=>{try{localStorage.removeItem(TK)}catch(e){}S.sy.last=0;save();render()}}
 function detail(x){
   if(!x)return `<button class="back" data-tab="plan">‹ Calendar</button><p class="sub">That item no longer exists.</p>`;
@@ -686,7 +709,7 @@ function detail(x){
 ${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.date||''}" aria-label="Date"><input type="time" data-f="time" value="${x.time||''}" aria-label="Time"></div>`:''}
 <input class="ans" data-f="project" value="${esc(x.project||'')}" placeholder="Project (optional)" style="margin-top:8px;min-height:44px;font-size:16px"></div>
 ${x.kind!=='note'&&x.date?`<div class="rv"><div class="uh"><b>Reminders</b><span class="sub" style="font-size:12px">${x.remind&&x.remind.length?'Set by Claude':'Default'}</span></div>${remList(x).map(r=>`<p style="margin:6px 0 0"><span class="tm" style="display:inline-block;width:auto;margin-right:8px">${esc(new Date(r.at).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}))}</span>${esc(r.msg)}</p>`).join('')}${x.loc?`<p class="sub" style="margin:8px 0 0">Location: ${esc(x.loc)}</p>`:''}<div class="nav"><button class="btn" id="ics1">Add to iPhone Calendar</button></div></div>`:''}
-${c.ask?`<div class="rv" style="border-left:3px solid var(--ac)"><b>Claude asks</b><p style="margin:6px 0 10px">${esc(c.ask)}</p>${answered?`<p class="sub">You replied: ${esc(x.reply)}. Claude will pick it up at the next review.</p>`:''}<textarea class="ans" id="rply" rows="3" style="padding:10px 14px;min-height:80px" placeholder="Your answer">${answered?esc(x.reply):''}</textarea><div class="nav"><button class="btn pri" id="rsend">${answered?'Update answer':'Send answer'}</button></div></div>`:''}
+${c.ask?`<div class="rv" style="border-left:3px solid var(--ac)"><b>Claude asks</b><p style="margin:6px 0 10px">${esc(c.ask)}</p>${answered?`<p class="sub">You replied: ${esc(x.reply)}. Claude will pick it up at the next review.</p>`:''}<textarea class="ans" id="rply" rows="6" style="padding:12px 14px;min-height:150px;line-height:1.5" placeholder="Your answer">${answered?esc(x.reply):''}</textarea><div class="nav"><button class="btn pri" id="rsend">${answered?'Update answer':'Send answer'}</button></div></div>`:''}
 ${c.note||c.next||c.draft?`<h2 style="margin:20px 0 8px">Claude’s head start</h2>${c.status?`<span class="st now">${esc(c.status)}</span>`:''}
 ${c.note?String(c.note).split(/\n+/).map(p=>`<p style="margin:10px 0">${esc(p)}</p>`).join(''):''}
 ${c.next&&c.next.length?`<h3 class="sh">Next steps</h3><ol class="wl">${c.next.map(n=>`<li>${esc(n)}</li>`).join('')}</ol>`:''}
@@ -695,7 +718,7 @@ ${c.links&&c.links.length?`<h3 class="sh">Links</h3>${c.links.map(l=>/^https?:\/
 ${c.at?`<p class="sub" style="font-size:12px">Reviewed ${esc(new Date(c.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</p>`:''}`:`<p class="sub" style="margin-top:16px">${tok()?'Claude hasn’t reviewed this yet. Reviews run around noon and 6 PM.':'Turn on Sync so Claude can review this.'}</p>`}
 <div class="nav" style="margin-top:20px"><button class="btn warn" data-act="del" data-id="${x.id}">Delete</button>${x.kind==='task'?`<button class="btn pri" data-act="done" data-id="${x.id}">${x.done?'Mark not done':'Mark done'}</button>`:''}</div>`}
 function wireDetail(x){if(!x)return;wirePlanner();
-  const r=document.getElementById('rsend');if(r)r.onclick=()=>{const v=document.getElementById('rply').value.trim();if(!v)return;x.reply=v;x.ru=Date.now();x.u=Date.now();save();render();queueSync();toast('Answer saved. Claude will use it at the next review.')};
+  const r=document.getElementById('rsend');if(r)r.onclick=()=>{const v=document.getElementById('rply').value.trim();if(!v)return;clearDraft('rply');x.reply=v;x.ru=Date.now();x.u=Date.now();save();render();queueSync();toast('Answer saved. Claude will use it at the next review.')};
   const i1=document.getElementById('ics1');if(i1)i1.onclick=()=>downloadIcs([x],'day-to-day-item');
   const d=document.getElementById('dcopy');if(d)d.onclick=async()=>{try{await navigator.clipboard.writeText(CL(x).draft);toast('Draft copied.')}catch(e){toast('Press and hold the draft to copy it.')}}}
 
@@ -716,7 +739,20 @@ function weeklyView(){const w=S.weekly;if(!w)return `<button class="back" data-t
   return `<button class="back" data-tab="plan">‹ Calendar</button><p class="sub" style="margin:0">Week ending ${esc(fmtDay(w.date))}</p><h1>Weekly review</h1>${w.note?String(w.note).split(/\n+/).map(p=>`<p class="lead" style="margin-top:12px">${esc(p)}</p>`).join(''):''}
 ${L('Priorities for this week',w.priorities)}${L('Done',w.done)}${L('Slipped',w.slipped)}${L('Learning',w.learning)}`}
 
-function render(){
+/* ---------- keep typing safe across re-renders ---------- */
+const DKEYS=/^(capt|rply|htxt|hwatch|askq|phome|pwork|pmode|srepo)$/;
+let DR={};try{DR=JSON.parse(localStorage.getItem('dtd.drafts'))||{}}catch(e){}
+const dk=id=>id+(id==='rply'?':'+(V.id||''):'');
+const saveDR=()=>{try{localStorage.setItem('dtd.drafts',JSON.stringify(DR))}catch(e){}};
+function clearDraft(id){delete DR[dk(id)];saveDR()}
+document.addEventListener('input',e=>{const el=e.target;if(el&&el.id&&DKEYS.test(el.id)){DR[dk(el.id)]=el.value;saveDR()}});
+function restoreDrafts(){for(const k of Object.keys(DR)){const id=k.split(':')[0];if(dk(id)!==k)continue;const el=document.getElementById(id);if(el&&!el.value&&DR[k]){el.value=DR[k];if(id==='capt')el.dispatchEvent(new Event('input'))}}}
+const typing=()=>{const a=document.activeElement;return a&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&a.type!=='file'))};
+let pend=false;function softRender(){if(typing()){pend=true;return}render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!typing()){pend=false;render()}},400));
+
+function render(){const fa=document.activeElement&&document.activeElement.id;renderInner();restoreDrafts();if(fa&&DKEYS.test(fa)){const el=document.getElementById(fa);if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}}
+function renderInner(){
   drawTabs();const c=V.c&&courseOf(V.c),u=c&&V.u&&unitOf(c,V.u);
   if(V.tab==='home'){app.innerHTML=home();wirePlanner();return}
   if(V.tab==='news'&&V.v==='hold'){app.innerHTML=holdView();wireHold();return}
