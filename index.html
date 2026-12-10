@@ -10,119 +10,132 @@
 <meta name="apple-mobile-web-app-title" content="Day to day">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#121417">
+<meta name="theme-color" content="#0a0d12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, confident study companion; short bites, no clutter
-   IDEA: a pocket field notebook where each course is an instrument (radar scope, machine shop)
-   PICTURE: each course card carries its own drawn instrument: a sweeping radar scope, meshing gears
-   COLOUR/TYPE: white or near-black ground; phosphor green for radar, safety orange for manufacturing; Sora titles, Inter body
-   LAYOUT: one phone column, large iOS-style title, bottom tab bar, swipe decks for lessons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f12);--ink:light-dark(#121417,#eef0f2);--mute:light-dark(#5d636b,#9aa1aa);--card:light-dark(#f2f3f0,#181b20);--line:light-dark(#e2e4df,#2a2e35);--ok:#18a058;--bad:#d64545;--ac:#121417}
+/* VOICE: calm, serious, instrument-grade; a tool for a working engineer, not a toy
+   IDEA: a cockpit display / trading terminal: dark glass panels, thin rules, one blue signal colour
+   PICTURE: course instruments (radar scope, machine gears) drawn in cool blues; data in tabular figures
+   COLOUR/TYPE: near-black graphite, slate panels, blue #3b82f6 accent; Inter with tight tracking, tabular numerals
+   LAYOUT: single phone column, compact cards with 10px corners and hairline borders, bottom tab bar */
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f8,#0a0d12);--card:light-dark(#ffffff,#121722);--card2:light-dark(#eef1f5,#18202d);--ink:light-dark(#0f172a,#e5e9f0);--mute:light-dark(#5b6575,#8a94a6);--line:light-dark(#e1e5eb,#222b3a);--ac:#3b82f6;--ac2:light-dark(#1d4ed8,#60a5fa);--acbg:light-dark(#e8f0fe,#13233f);--ok:#22c55e;--bad:#ef4444}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
-h1{font-size:34px}h2{font-size:24px}h3{font-size:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;font-feature-settings:"cv11","ss01"}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;font-weight:700}
+h1{font-size:30px}h2{font-size:21px}h3{font-size:17px;font-weight:650}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 96px)}
-.sub{color:var(--mute);font-size:15px}
-.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:18px}
-.streak{background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
-.cont{display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);border-radius:20px;padding:16px 18px;margin-bottom:22px;width:100%;text-align:left}
-.cont b{display:block;font-family:Sora;font-size:17px}.cont span{opacity:.75;font-size:14px}
-.cont .go{margin-left:auto;font-size:22px}
-.course{display:block;width:100%;text-align:left;border-radius:24px;overflow:hidden;background:var(--card);margin-bottom:16px}
-.art{height:170px;display:block;width:100%}
-.course .info{padding:14px 18px 18px}
-.bar{height:6px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px}
-.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--mute);margin:-6px 0 6px -4px;padding:0 4px}
-.hero{border-radius:24px;overflow:hidden;margin-bottom:18px}
-.unit{background:var(--card);border-radius:20px;padding:16px 18px;margin-bottom:14px}
-.unit .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.pill{min-height:64px;border-radius:14px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:14px;gap:2px;padding:6px}
-.pill small{font-weight:500;color:var(--mute);font-size:12px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+main{max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 92px)}
+.sub{color:var(--mute);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px}
+.streak{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;font-weight:600;font-size:13px;white-space:nowrap;color:var(--mute);display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.streak b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cont{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:10px;padding:14px 16px;margin-bottom:12px;width:100%;text-align:left}
+.cont b{display:block;font-size:16px;font-weight:650;letter-spacing:-.01em}.cont span{color:var(--mute);font-size:13px}
+.cont .go{margin-left:auto;font-size:18px;color:var(--ac2)}
+.course{display:block;width:100%;text-align:left;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+.art{height:150px;display:block;width:100%}
+.course .info{padding:14px 16px 16px}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;font-size:15px;color:var(--ac2);margin:-6px 0 4px}
+.hero{border-radius:12px;overflow:hidden;margin-bottom:16px;border:1px solid var(--line)}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.unit.lock{opacity:.55}
+.uh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.st{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--card2);color:var(--mute);white-space:nowrap}
+.st.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.st.now{background:var(--acbg);color:var(--ac2)}
+.unit .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+.pill{min-height:58px;border-radius:8px;background:var(--card2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:13px;gap:2px;padding:6px 4px;text-align:center}
+.pill small{font-weight:500;color:var(--mute);font-size:11px}
 .pill.done small{color:var(--ok)}
-.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -18px;padding:4px 18px 8px;scrollbar-width:none}
+.pill:disabled{opacity:.45;cursor:default}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.lc{flex:0 0 100%;scroll-snap-align:center;border-radius:24px;padding:24px 22px;min-height:360px;display:flex;flex-direction:column;color:#fff}
-.lc .n{font-size:13px;opacity:.8;font-weight:600}
-.lc h2{margin:12px 0 14px;font-size:26px}
-.lc p{margin:0;font-size:17px;line-height:1.6}
-.lc .k{margin-top:auto;padding-top:18px;font-size:15px;background:rgba(0,0,0,.18);border-radius:14px;padding:12px 14px}
-.nav{display:flex;gap:10px;margin-top:14px}
-.btn{min-height:50px;border-radius:14px;padding:0 18px;font-weight:600;background:var(--card);flex:1}
-.btn.pri{background:var(--ink);color:var(--bg)}
-.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}.dots i{width:7px;height:7px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--ink)}
-.flip{perspective:1200px;height:300px;margin:8px 0 16px;width:100%;display:block}
+.lc{flex:0 0 100%;scroll-snap-align:center;border-radius:12px;padding:22px 20px;min-height:340px;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ac)}
+.lc .n{font-size:12px;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
+.lc h2{margin:10px 0 12px;font-size:23px}
+.lc p{margin:0;font-size:16.5px;line-height:1.6}
+.lc .k{margin-top:auto;padding:12px 14px;font-size:14.5px;background:var(--acbg);color:var(--ac2);border-radius:8px;font-weight:500}
+.nav{display:flex;gap:8px;margin-top:14px}
+.btn{min-height:48px;border-radius:8px;padding:0 16px;font-weight:600;background:var(--card2);border:1px solid var(--line);flex:1}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.warn{color:var(--bad)}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:12px}.dots i{width:18px;height:3px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--ac)}
+.flip{perspective:1200px;height:280px;margin:8px 0 16px;width:100%;display:block}
 .fi{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
 .flip.on .fi{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:21px;font-family:Sora;font-weight:600}
-.face small{font-family:Inter;font-weight:500;font-size:13px;opacity:.7;position:absolute;top:18px}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:20px;font-weight:650;letter-spacing:-.01em;border:1px solid var(--line)}
+.face small{font-weight:500;font-size:12px;color:var(--mute);position:absolute;top:16px;letter-spacing:0}
 .face.f{background:var(--card)}
-.face.b{transform:rotateY(180deg);color:#fff;font-size:19px;line-height:1.4}
-.q{font-family:Sora;font-size:21px;font-weight:600;line-height:1.3;margin:10px 0 18px}
-.opt{display:block;width:100%;text-align:left;min-height:54px;border-radius:14px;background:var(--card);padding:14px 16px;margin-bottom:10px;border:2px solid transparent;font-weight:500}
-.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
-.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
-input.ans{width:100%;font:inherit;font-size:18px;min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px}
-.fb{border-radius:16px;padding:14px 16px;margin:14px 0;font-size:15px}
-.fb.ok{background:color-mix(in srgb,var(--ok) 15%,transparent)}.fb.bad{background:color-mix(in srgb,var(--bad) 13%,transparent)}
-.fb b{display:block;font-size:16px;margin-bottom:4px}
-.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;font-weight:600}
-.big{font-family:Sora;font-size:64px;font-weight:700;line-height:1;margin:24px 0 8px}
-.empty{background:var(--card);border-radius:20px;padding:22px;margin-top:8px}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{flex:1;max-width:160px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--mute);gap:3px}
-.tabs button.on{color:var(--ink)}
-.tabs svg{width:24px;height:24px}
+.face.b{transform:rotateY(180deg);background:var(--acbg);border-color:color-mix(in srgb,var(--ac) 40%,transparent);color:var(--ink);font-size:18px;line-height:1.45;font-weight:600}
+.q{font-size:20px;font-weight:650;line-height:1.35;letter-spacing:-.01em;margin:10px 0 16px}
+.opt{display:block;width:100%;text-align:left;min-height:52px;border-radius:8px;background:var(--card);border:1px solid var(--line);padding:13px 15px;margin-bottom:8px;font-weight:500}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+input.ans{width:100%;font:inherit;font-size:17px;min-height:52px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+.fb{border-radius:8px;padding:12px 14px;margin:12px 0;font-size:15px;border:1px solid transparent}
+.fb.ok{background:color-mix(in srgb,var(--ok) 12%,transparent);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}.fb.bad{background:color-mix(in srgb,var(--bad) 10%,transparent);border-color:color-mix(in srgb,var(--bad) 35%,transparent)}
+.fb b{display:block;font-size:15px;margin-bottom:4px}
+.prog{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;font-weight:600}
+.big{font-size:60px;font-weight:700;letter-spacing:-.03em;line-height:1;margin:24px 0 8px;font-variant-numeric:tabular-nums;color:var(--ac2)}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:8px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;max-width:150px;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--mute);gap:3px}
+.tabs button.on{color:var(--ac2)}
+.tabs svg{width:22px;height:22px}
 .sweep{transform-origin:100px 85px;animation:spin 4s linear infinite}
 .gear1{transform-origin:78px 80px;animation:spin 9s linear infinite}.gear2{transform-origin:138px 64px;animation:spin 6.4s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.cap{background:var(--card);border-radius:20px;padding:12px;margin-bottom:16px}
-.cap textarea{width:100%;font:inherit;font-size:17px;border:0;background:transparent;color:var(--ink);resize:none;padding:6px}
-.cap textarea:focus{outline:none}.cap:focus-within{outline:3px solid var(--ink);outline-offset:1px}
+.cap{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:14px}
+.cap textarea{width:100%;font:inherit;font-size:16px;border:0;background:transparent;color:var(--ink);resize:none;padding:6px}
+.cap textarea:focus{outline:none}.cap:focus-within{border-color:var(--ac)}
 .cap .btn{width:100%;margin-top:6px}
-.cpv{font-size:14px;color:var(--mute);min-height:22px;padding:2px 6px}
-.chip{color:#fff;border-radius:999px;padding:2px 10px;font-weight:600;font-size:13px;margin-right:4px}
-.seg{display:flex;background:var(--card);border-radius:14px;padding:4px;gap:4px;margin-bottom:16px;overflow-x:auto}
-.seg button{flex:1;min-height:40px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mute);white-space:nowrap;padding:0 10px}
-.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cpv{font-size:13px;color:var(--mute);min-height:20px;padding:2px 6px}
+.chip{color:#fff;border-radius:5px;padding:2px 8px;font-weight:600;font-size:12px;margin-right:4px}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px;margin-bottom:14px;overflow-x:auto}
+.seg button{flex:1;min-height:38px;border-radius:6px;font-weight:600;font-size:13px;color:var(--mute);white-space:nowrap;padding:0 10px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.2)}
 .seg.sm{margin:10px 0}
-.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:8px}
-.dy{border-radius:14px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);gap:2px}
-.dy small{font-size:12px;color:var(--mute)}.dy b{font-family:Sora;font-size:18px}.dy i{width:5px;height:5px;border-radius:9px;background:#e8621a}
-.dy.on{background:var(--ink);color:var(--bg)}.dy.on small{color:inherit;opacity:.7}
-.sh{margin:20px 0 8px;font-size:16px}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-bottom:8px}
+.dy{border-radius:8px;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);gap:2px}
+.dy small{font-size:11px;color:var(--mute)}.dy b{font-size:17px;font-variant-numeric:tabular-nums}.dy i{width:4px;height:4px;border-radius:2px;background:var(--ac)}
+.dy.on{background:var(--ac);border-color:var(--ac);color:#fff}.dy.on small{color:inherit;opacity:.8}.dy.on i{background:#fff}
+.sh{margin:20px 0 6px;font-size:12px;font-weight:650;color:var(--mute);letter-spacing:.02em}
 .it{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);flex:1}
 .it .tx{flex:1}.it .wh{font-size:13px;color:var(--mute)}
 .it.dn .tx>div:first-child{text-decoration:line-through;color:var(--mute)}
-.ck{width:28px;height:28px;border-radius:50%;border:2px solid var(--mute);flex:none;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ck{width:24px;height:24px;border-radius:6px;border:2px solid var(--mute);flex:none;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .it.dn .ck{background:var(--ok);border-color:var(--ok);color:#fff}
-.kd{width:12px;height:12px;border-radius:4px;flex:none;margin:0 8px}
-.del{width:44px;height:44px;font-size:22px;color:var(--mute);flex:none}
-.ev{display:flex;align-items:center;gap:6px}.tm{width:64px;flex:none;font-weight:600;font-size:14px;white-space:nowrap}
-.rv{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px}
-.rv .tx{font-weight:500}.rv .seg{background:var(--bg)}.rv .seg button.on{background:var(--card)}.rv .btn:not(.pri){background:var(--bg)}
-.dt{display:flex;gap:8px}.dt input{flex:1;font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
-.toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 70px);max-width:536px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.25)}
-.toast button{font-weight:700;color:var(--bg);text-decoration:underline;min-height:36px;padding:0 6px}
-.hs{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 6px}.hs h2{font-size:20px}
-.lk{font-weight:600;font-size:14px;color:var(--mute);min-height:44px;padding:0 4px}
-.nwc{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:var(--card);border-radius:20px;padding:16px 18px}
-.nwc b{font-family:Sora;font-size:17px;line-height:1.3}.nwc span{font-size:14px;color:var(--mute)}
-.mk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.mk.wide{margin:4px -18px 0;padding:0 18px}
-.mkc{flex:none;display:flex;flex-direction:column;background:var(--bg);border-radius:12px;padding:8px 12px;min-width:96px}
-.mk.wide .mkc{background:var(--card)}
-.mkc small{font-size:12px;color:var(--mute)}.mkc b{font-size:15px;white-space:nowrap}.mkc i{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
-.lead{font-size:17px;line-height:1.6;margin:0 0 6px}
-.nsh{font-size:13px;text-transform:none;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
-.na{padding:4px 0 16px}.na h3{font-size:18px;margin-bottom:6px;line-height:1.3}.na p{margin:0 0 8px;font-size:16px}
-.na .why{background:var(--card);border-radius:12px;padding:10px 12px;font-size:15px}
-.na a{font-size:14px;font-weight:600;color:var(--mute)}
+.kd{width:10px;height:10px;border-radius:3px;flex:none;margin:0 7px}
+.del{width:44px;height:44px;font-size:20px;color:var(--mute);flex:none}
+.ev{display:flex;align-items:center;gap:6px}.tm{width:64px;flex:none;font-weight:600;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ac2)}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+.rv .tx{font-weight:500}.rv .seg{background:var(--bg)}.rv .seg button.on{background:var(--card2)}.rv .btn:not(.pri){background:var(--bg)}
+.dt{display:flex;gap:8px}.dt input{flex:1;font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 68px);max-width:576px;margin:0 auto;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.toast button{font-weight:700;color:var(--ac2);min-height:36px;padding:0 6px}
+.hs{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 6px}.hs h2{font-size:18px}
+.lk{font-weight:600;font-size:13px;color:var(--ac2);min-height:44px;padding:0 4px}
+.nwc{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.nwc b{font-size:16px;font-weight:650;line-height:1.35}.nwc span{font-size:13.5px;color:var(--mute)}
+.mk{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.mk.wide{margin:4px -16px 0;padding:0 16px}
+.mkc{flex:none;display:flex;flex-direction:column;background:var(--card2);border-radius:8px;padding:7px 11px;min-width:92px}
+.mk.wide .mkc{background:var(--card);border:1px solid var(--line)}
+.mkc small{font-size:11px;color:var(--mute)}.mkc b{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}.mkc i{font-style:normal;font-size:12px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lead{font-size:16.5px;line-height:1.6;margin:0 0 6px}
+.nsh{border-top:1px solid var(--line);padding-top:16px}
+.na{padding:4px 0 16px}.na h3{font-size:17px;margin-bottom:6px;line-height:1.35}.na p{margin:0 0 8px;font-size:15.5px}
+.na .why{background:var(--acbg);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.na a{font-size:13px;font-weight:600;color:var(--ac2);text-decoration:none}
 .wl{padding-left:20px;margin:6px 0}.wl li{margin-bottom:6px}
+.ask{display:flex;gap:8px;margin:14px 0 4px}.ask input{flex:1}.ask .btn{flex:none}
+.dp h2{font-size:19px;margin:26px 0 8px}.dp p{margin:0 0 12px;font-size:16px;line-height:1.65}
+.ex{border:1px solid var(--line);border-left:3px solid var(--ac);background:var(--card);border-radius:8px;padding:12px 14px;margin:4px 0 8px;font-size:15px;font-variant-numeric:tabular-nums}
+.ex b{display:block;font-size:12px;color:var(--ac2);margin-bottom:4px;letter-spacing:.02em}
+.toc{display:flex;flex-direction:column;gap:2px;margin:10px 0 4px;border-left:2px solid var(--line);padding-left:12px}
+.toc a{color:var(--mute);font-size:14px;text-decoration:none;padding:3px 0}
 @media(prefers-reduced-motion:reduce){.sweep,.gear1,.gear2{animation:none}.fi{transition:none}}
 </style>
 </head>
@@ -132,7 +145,7 @@ input.ans{width:100%;font:inherit;font-size:18px;min-height:54px;border-radius:1
 <script>
 {
 const COURSES=[
-{id:'radar',name:'Radar',tag:'Range, Doppler and antennas',color:'#0f9a68',dark:'#0b3d2c',units:[
+{id:'radar',name:'Radar',tag:'Range, Doppler and antennas',color:'#38bdf8',dark:'#071a26',units:[
 {id:'r1',title:'Pulses and range',lesson:[
 ['A radar is a stopwatch','It sends a short burst of radio energy and times the echo. The signal goes out and comes back, so range = c × t ÷ 2.','Every microsecond of round trip ≈ 150 m.'],
 ['PRF sets how far you see cleanly','Pulse repetition frequency (PRF) is pulses per second. If an echo arrives after the next pulse has left, the radar can’t tell which pulse it belongs to.','Max unambiguous range = c ÷ (2 × PRF). At 1 kHz that’s 150 km.'],
@@ -168,7 +181,7 @@ quiz:[
 {t:'mc',q:'A long-range weather radar that must see through heavy rain would favor…',o:['S-band','Ku-band','Ka-band','W-band'],a:0,w:'Longer wavelengths are attenuated far less by rain.'},
 {t:'num',q:'A target has an RCS of 10 dBsm. What is that in m²?',v:10,tol:0.1,w:'10 dB = a factor of 10 over 1 m².'},
 {t:'mc',q:'Antenna gain comes from…',o:['Amplifying the signal','Focusing energy into a direction','Raising the frequency','Lowering the noise floor'],a:1,w:'An antenna is passive: gain is directivity, not added power.'}]}]},
-{id:'mfg',name:'Manufacturing',tag:'Lean, quality and processes',color:'#e8621a',dark:'#5a2208',units:[
+{id:'mfg',name:'Manufacturing',tag:'Lean, quality and processes',color:'#6d8cff',dark:'#0e1530',units:[
 {id:'m1',title:'Lean basics',lesson:[
 ['Waste is what the customer won’t pay for','Lean names seven wastes: Transport, Inventory, Motion, Waiting, Overproduction, Overprocessing, Defects. Many add an eighth: unused skills.','Remember it as TIMWOOD.'],
 ['Takt time is the heartbeat','Takt = available production time ÷ customer demand. A 7.5 h shift (27,000 s) making 450 parts needs one part every 60 s.','Any step slower than takt is a bottleneck.'],
@@ -204,6 +217,49 @@ quiz:[
 {t:'txt',q:'What is added to molded walls so the part releases from the mold?',acc:['draft','draft angle','taper'],w:'Draft: usually 1–2° on walls parallel to the pull direction.'},
 {t:'mc',q:'Why can’t a milled pocket have perfectly sharp inside corners?',o:['The cutter is round','The metal springs back','Coolant gets in the way','It’s a drawing convention'],a:0,w:'A spinning end mill leaves a radius equal to its own radius.'}]}]}
 ];
+const DEEP={
+r1:[
+{h:'How a pulsed radar measures range',p:['A pulsed radar has four main parts: a transmitter that makes short, powerful bursts of radio energy; an antenna that focuses them; a duplexer (transmit/receive switch) that protects the sensitive receiver while the transmitter fires; and a receiver that listens for echoes between pulses.','Because radio waves travel at the speed of light (c ≈ 3×10⁸ m/s) and the energy makes a round trip, range is R = c·t/2. That works out to about 150 m of range for every microsecond of delay. Navy and aviation radar people often use the “radar mile”: 12.36 µs is the round-trip time for one nautical mile.'],ex:'An echo arrives 0.5 ms after the pulse leaves. R = (3×10⁸ × 0.5×10⁻³) ÷ 2 = 75,000 m = 75 km.'},
+{h:'PRF, PRI and range ambiguity',p:['The pulse repetition interval (PRI) is the time between pulses, and PRF = 1/PRI. The radar can only listen cleanly until the next pulse goes out, so the maximum unambiguous range is Ru = c·PRI/2 = c/(2·PRF).','An echo from beyond Ru arrives after the next pulse has left and gets mistaken for a close target. These are called second-time-around echoes. Radars fix this by switching between several PRFs (PRF stagger or jitter): real targets stay at the same range, while ambiguous ones jump around and can be rejected or resolved.'],ex:'A long-range surveillance radar at 300 Hz PRF has Ru = 3×10⁸ ÷ (2 × 300) = 500 km. At 10 kHz it drops to just 15 km.'},
+{h:'Pulse width: resolution, energy and blind range',p:['Pulse width τ sets range resolution, ΔR = c·τ/2. Two targets closer together than that return overlapping echoes and look like one.','But a longer pulse carries more energy, and detection depends on energy, not just peak power. There is also a minimum range: the receiver is switched off while transmitting, so targets closer than about c·τ/2 (plus switch recovery time) are invisible.','Average power is P_avg = P_peak × τ × PRF, and τ × PRF is the duty cycle.'],ex:'1 MW peak, 1 µs pulse, 1 kHz PRF: duty cycle = 10⁻⁶ × 10³ = 0.1%, so P_avg = 1 kW. Range resolution = 150 m, blind zone ≈ 150 m.'},
+{h:'Pulse compression: long pulse, sharp picture',p:['Pulse compression gets the energy of a long pulse with the resolution of a short one. The radar sweeps frequency across the pulse (a linear FM “chirp”) or codes its phase. A matched filter in the receiver squeezes the echo back into a narrow spike.','Resolution then depends on bandwidth B, not pulse length: ΔR = c/(2B). The compression ratio is τ × B. The cost is “range sidelobes”, small false echoes beside big targets, which are reduced with weighting (windowing) at a slight loss of resolution.'],ex:'A 100 µs pulse chirped over 10 MHz: ΔR = 3×10⁸ ÷ (2 × 10⁷) = 15 m, versus 15 km uncompressed. Compression ratio = 100×10⁻⁶ × 10⁷ = 1,000 (30 dB).'},
+{h:'The radar range equation',p:['Received echo power: Pr = Pt·G²·λ²·σ / ((4π)³·R⁴·L), where Pt is transmit power, G antenna gain, λ wavelength, σ target radar cross section, R range, and L system losses.','Solving for the range where the echo just reaches the minimum detectable signal shows that maximum range grows only with the fourth root of power. So engineers pull other levers: bigger antennas (G appears squared), lower-noise receivers, and integrating many pulses. Coherently adding N pulses improves signal-to-noise by about N.'],ex:'Want 41% more range (×1.41)? You need 1.41⁴ ≈ 4× the power, or 2× the antenna gain, or about 4× as many coherently integrated pulses.'}],
+r2:[
+{h:'Where the Doppler shift comes from',p:['A target moving toward the radar meets each wave crest a little early and then re-radiates it while still moving closer, so the echo is compressed twice. That is why the shift is fd = 2·v_r/λ, where v_r is the radial (line-of-sight) speed.','By convention, closing targets have positive Doppler and opening (receding) targets negative. Only the radial part counts: v_r = v·cos(θ), where θ is the angle between the target’s path and the line of sight.'],ex:'A jet at 250 m/s flying 60° off the line of sight has v_r = 250 × cos 60° = 125 m/s.'},
+{h:'Feel the numbers across bands',p:['Doppler per m/s is 2/λ, so higher frequencies give bigger shifts and finer velocity measurement.','S-band (3 GHz, λ = 10 cm): 20 Hz per m/s. X-band (10 GHz, λ = 3 cm): about 67 Hz per m/s. Ka-band (35 GHz, λ ≈ 8.6 mm): about 233 Hz per m/s. Automotive radar at 77 GHz: about 513 Hz per m/s.'],ex:'A car at 30 m/s seen by a 77 GHz automotive radar: fd = 2 × 30 ÷ 0.0039 ≈ 15.4 kHz.'},
+{h:'Pulse-Doppler processing',p:['A pulse-Doppler radar sorts echoes in two time scales. “Fast time” is within one pulse interval and gives range (each slice is a range bin). “Slow time” is pulse to pulse: the phase of the echo in a given range bin rotates from pulse to pulse at the Doppler rate.','Collecting N pulses (a coherent processing interval, CPI) and running an FFT across them splits each range bin into Doppler bins. Velocity resolution is Δv = λ/(2·T_CPI): longer looks give finer velocity.'],ex:'X-band (λ = 3 cm) with a 10 ms CPI: Δv = 0.03 ÷ (2 × 0.01) = 1.5 m/s.'},
+{h:'Ambiguity and the range–velocity trade',p:['Doppler is sampled once per pulse, so by the Nyquist rule the radar can only measure shifts within ±PRF/2. That gives a maximum unambiguous velocity of ±λ·PRF/4. Faster targets “fold over” and appear at the wrong speed.','Multiply the unambiguous range c/(2·PRF) by the unambiguous velocity λ·PRF/4 and PRF cancels: Ru × vu = c·λ/8. For a given wavelength you cannot make both large at once. This is why airborne fire-control radars use medium PRF with several PRFs per look, solving both ambiguities with a bit of math (Chinese remainder–style resolution).'],ex:'X-band at 1 kHz PRF: vu = 0.03 × 1000 ÷ 4 = ±7.5 m/s, useless for aircraft. At 100 kHz: ±750 m/s, but Ru shrinks to 1.5 km.'},
+{h:'Clutter, MTI and the Doppler notch',p:['Ground, sea and rain return echoes too, often far stronger than aircraft. For a ground radar, the ground sits at zero Doppler, so a moving target indication (MTI) filter that rejects zero Doppler removes most of it. MTI has blind speeds where targets move exactly one wavelength-half per pulse: v_blind = n·λ·PRF/2.','From an airborne radar, ground clutter is spread across many Doppler bins because the platform itself is moving. Targets flying perpendicular to the beam (“beaming” or “notching”) have the same Doppler as the ground below and can slip into the clutter notch.'],ex:'S-band MTI at 1 kHz PRF: first blind speed = 0.1 × 1000 ÷ 2 = 50 m/s (about 97 knots). Staggering PRFs moves the blind speeds so they don’t line up.'}],
+r3:[
+{h:'Aperture, beamwidth and angular resolution',p:['An antenna’s beamwidth shrinks as its size grows relative to wavelength. For a dish, the half-power (3 dB) beamwidth is roughly θ ≈ 70·λ/D degrees.','Beamwidth sets angular resolution: two targets at the same range closer than about R·θ (in radians) apart blur together. That cross-range resolution gets worse with distance, unlike range resolution.'],ex:'A 1° beam at 50 km covers about 50,000 × 0.01745 ≈ 870 m across. Two aircraft 500 m apart side by side would merge.'},
+{h:'Gain and effective aperture',p:['Gain measures how strongly the antenna concentrates power in its main direction compared with radiating equally in all directions (dBi). G = 4π·Ae/λ², where the effective aperture Ae = η·A and the efficiency η is typically 0.5–0.7.','Gain appears squared in the radar range equation because the same antenna focuses on transmit and collects on receive.'],ex:'1 m dish at X-band (λ = 3 cm), η = 0.6: A = 0.785 m², Ae ≈ 0.47 m², G = 4π × 0.47 ÷ 0.0009 ≈ 6,600, or about 38 dBi.'},
+{h:'Phased arrays and AESA',p:['A phased array is a flat panel of many small antenna elements. Shifting the phase of each element tilts the combined wavefront, steering the beam electronically in microseconds with no moving parts.','In an AESA (active electronically scanned array) every element has its own transmit/receive module. That allows multiple beams at once, very fast scheduling of search and track, and graceful degradation: losing a few modules barely matters.','Elements are spaced about λ/2 apart to avoid grating lobes (unwanted copies of the main beam). Steering away from broadside widens the beam and reduces gain roughly by cos(θ), so arrays rarely scan beyond about ±60°, and ship and ground systems often use 3 or 4 faces for full coverage.'],ex:'At 60° off broadside, effective aperture drops to cos 60° = 50%: about 3 dB of gain lost and the beam is twice as wide.'},
+{h:'Sidelobes and tapering',p:['Not all energy goes into the main beam. A uniformly illuminated aperture has its first sidelobe only about 13 dB below the peak. Strong clutter or a jammer in a sidelobe can then swamp a weak target in the main beam.','Tapering (weighting the edges of the aperture less than the center) drops sidelobes to −30 dB or lower, at the cost of a slightly wider main beam and a little less gain. Fire-control and AEW radars put a lot of effort into ultra-low sidelobes.'],ex:'A jammer sitting in a −13 dB sidelobe is 20× weaker than if it were in the main beam. At −40 dB it is 10,000× weaker.'},
+{h:'Choosing a band',p:['Lower frequencies (VHF, UHF, L-band) travel far, suffer little rain loss and need large antennas; they suit long-range air surveillance and are less affected by some stealth shaping. S-band balances range and accuracy; US NEXRAD weather radars operate around 2.7–3.0 GHz.','X-band gives sharp beams from compact antennas, which suits fire control, marine navigation and imaging (SAR). Ku/Ka-band and above serve missile seekers and short-range high-resolution sensors, and automotive radar sits at 76–81 GHz, where atmospheric and rain attenuation is high but range is short anyway.'],ex:'Rain at 25 mm/h costs roughly 0.01 dB/km at S-band but about 1 dB/km at X-band (two-way, about 2 dB/km), so a 50 km path through heavy rain can lose 100 dB at X-band.'},
+{h:'Radar cross section in practice',p:['RCS (σ) is the area of a perfect reflector that would return the same echo as the target. It depends heavily on shape, viewing angle and frequency, not just physical size.','A large sphere has σ = πr². A flat plate facing the radar has σ = 4π·A²/λ², which can be enormous; corner reflectors are just as strong over a wide angle. Stealth design avoids flat faces and right angles toward threats, aligns edges, and uses radar-absorbent materials.'],ex:'A 1 m × 1 m flat plate at X-band (λ = 3 cm) faced head-on: σ = 4π × 1 ÷ 0.0009 ≈ 14,000 m² (about 41 dBsm). Tilt it a few degrees and the return collapses.'}],
+m1:[
+{h:'Where lean comes from',p:['Lean grew out of the Toyota Production System, developed after World War II by Taiichi Ohno and Eiji Toyoda when Toyota could not afford the huge inventories of American mass production. The word “lean” was popularized by MIT researchers in the 1990 book The Machine That Changed the World.','TPS rests on two pillars. Just-in-time: make only what is needed, when it is needed, in the amount needed. Jidoka: “automation with a human touch,” where machines and people stop immediately when something goes wrong so defects never travel downstream.']},
+{h:'Value stream mapping',p:['A value stream map follows one product family from raw material to customer on a single page. Each process box records cycle time, changeover time, uptime and operators; inventory triangles between them show how much material waits.','A timeline at the bottom compares value-added time (work the customer would pay for) against total lead time. In typical factories the value-added share is under 5%, and the waiting between steps dominates. The future-state map then targets flow, pull and leveled scheduling.'],ex:'Machining 4 min + welding 6 min + painting 10 min = 20 min of value-added time. With 3 days of queues between steps, value-added share is 20 min ÷ 4,320 min ≈ 0.5%.'},
+{h:'Takt, cycle time and lead time',p:['Takt time is the demand rate (available time ÷ customer demand). Cycle time is how often a process actually completes a part. Lead time is how long one unit takes to get through the entire system.','Little’s Law ties them together: lead time = work in process ÷ throughput. You can’t cut lead time without cutting WIP or speeding up throughput, which is why lean attacks inventory.'],ex:'300 units of WIP on a line making 60 units per hour: lead time = 300 ÷ 60 = 5 hours. Cut WIP to 60 and lead time drops to 1 hour with the same output.'},
+{h:'Line balancing',p:['To meet takt, divide the total work content among stations so each station’s work is at or just under takt. The theoretical minimum number of operators is total work content ÷ takt, rounded up.','Balance efficiency = total work content ÷ (number of stations × takt). Imbalance shows up as waiting at fast stations and overtime at the bottleneck. Fixes include moving tasks between stations, kaizen on the bottleneck, and SMED to recover changeover time.'],ex:'Total work content 270 s, takt 60 s: 270 ÷ 60 = 4.5, so at least 5 operators. Balance efficiency = 270 ÷ (5 × 60) = 90%.'},
+{h:'Sizing a kanban loop',p:['A kanban card or bin authorizes making or moving a fixed quantity. Too many cards means excess inventory; too few means starvation.','A common sizing formula is: number of kanbans = (daily demand × replenishment lead time in days × (1 + safety factor)) ÷ container quantity. Over time, teams remove cards deliberately to expose the next problem.'],ex:'Demand 400 parts/day, replenishment lead time 0.5 day, 20% safety, 50 parts per bin: 400 × 0.5 × 1.2 ÷ 50 = 4.8, so 5 kanbans.'},
+{h:'Standard work and continuous improvement',p:['Standard work documents the current best method: takt time, the work sequence, and the standard in-process inventory. It isn’t a fixed rule. It is the baseline that makes problems visible and improvements measurable.','Improvement runs in PDCA cycles (Plan, Do, Check, Act). Kaizen events are focused 3–5 day team sprints on one area. Gemba walks put leaders on the floor to see the work directly, and 5S keeps the workplace organized so abnormalities stand out.']}],
+m2:[
+{h:'Variation and the normal curve',p:['Every process varies. When only common-cause variation is present, measurements usually follow a bell-shaped normal distribution described by its mean (μ) and standard deviation (σ).','Rules of thumb: about 68.3% of parts fall within ±1σ, 95.4% within ±2σ, and 99.73% within ±3σ. That last figure is why control limits sit at ±3σ: a point beyond them happens only about 3 times in 1,000 by chance.']},
+{h:'X-bar and R charts',p:['For measurements taken in small subgroups (often 5 parts every hour), the X-bar chart tracks subgroup averages and the R chart tracks subgroup ranges (max − min).','Limits use tabled constants. For n = 5: A2 = 0.577, D3 = 0, D4 = 2.114. X-bar limits = X̿ ± A2·R̄; R chart upper limit = D4·R̄.','Typical out-of-control signals (Western Electric rules): one point beyond 3σ; 2 of 3 consecutive points beyond 2σ on the same side; 4 of 5 beyond 1σ on the same side; 8 in a row on one side of the center line.'],ex:'Grand average X̿ = 10.000 mm, average range R̄ = 0.050 mm: UCL = 10.000 + 0.577 × 0.050 = 10.029 mm, LCL = 9.971 mm. R chart UCL = 2.114 × 0.050 = 0.106 mm.'},
+{h:'Capability in parts per million',p:['Capability compares process spread with the tolerance. With a centered normal process, Cp = Cpk and each value maps to a defect rate:','Cpk 1.00 (±3σ fits the tolerance) ≈ 2,700 ppm out of spec. Cpk 1.33 (±4σ) ≈ 63 ppm. Cpk 1.67 (±5σ) ≈ 0.6 ppm. Cpk 2.00 (±6σ) ≈ 0.002 ppm.','“Six Sigma quality” of 3.4 defects per million assumes the mean drifts by 1.5σ over time, leaving 4.5σ to the nearest limit. Capability is only meaningful for a process that is in statistical control.'],ex:'Spec 25.00 ± 0.05 mm, σ = 0.0125 mm, mean 25.01: Cp = 0.10 ÷ 0.075 = 1.33; Cpk = (25.05 − 25.01) ÷ 0.0375 = 1.07. Re-centering alone would lift Cpk to 1.33.'},
+{h:'Trust the gauge first',p:['Before charting a process, check the measurement system. A Gage R&R study has several operators measure the same parts repeatedly to separate repeatability (equipment variation) from reproducibility (operator variation).','Common guidance: gauge variation under 10% of the tolerance is good, 10–30% may be acceptable depending on the application, and over 30% is unacceptable. A noisy gauge makes good parts look bad and hides real process shifts.']},
+{h:'Finding root causes',p:['Pareto charts rank problems so effort goes to the vital few (often about 80% of defects come from about 20% of causes). Fishbone (Ishikawa) diagrams organize possible causes under categories such as Man, Machine, Method, Material, Measurement and Environment. The 5 Whys keeps asking “why” until you reach a cause you can actually fix.','Structured methods like 8D (used heavily in automotive and aerospace) add containment, verified root cause, permanent corrective action and prevention of recurrence.']},
+{h:'OEE worked through',p:['OEE multiplies three losses. Availability = run time ÷ planned production time (downtime losses). Performance = (ideal cycle time × total count) ÷ run time (slow cycles and small stops). Quality = good count ÷ total count (scrap and rework).'],ex:'Planned 480 min, 60 min down → Availability = 420/480 = 87.5%. Ideal cycle 1 min, 380 parts made → Performance = 380/420 = 90.5%. 361 good → Quality = 95.0%. OEE = 0.875 × 0.905 × 0.95 ≈ 75.2%.'}],
+m3:[
+{h:'Machining fundamentals',p:['Cutting speed (surface speed) is set by the tool and workpiece materials; spindle speed follows from the diameter. Metric: RPM = 1000·Vc ÷ (π·D), with Vc in m/min and D in mm. Inch: RPM ≈ 3.82 × SFM ÷ D.','Feed rate = RPM × number of teeth × feed per tooth. Material removal rate (MRR) = width of cut × depth of cut × feed rate. Carbide tools run several times faster than high-speed steel; aluminum allows much higher speeds than steel or titanium.'],ex:'Vc = 200 m/min, 10 mm end mill: RPM = 200,000 ÷ (π × 10) ≈ 6,370. With 3 flutes at 0.05 mm/tooth, feed = 6,370 × 3 × 0.05 ≈ 955 mm/min.'},
+{h:'Tolerances and GD&T basics',p:['Every dimension needs a tolerance, and cost rises steeply as tolerances tighten. Typical CNC machining holds about ±0.13 mm (±0.005 in) without special effort; ±0.025 mm takes more care, and below that often needs grinding or lapping.','Geometric dimensioning and tolerancing (GD&T, ASME Y14.5) controls form, orientation and location relative to datums, the reference surfaces the part is fixtured and measured from. Common callouts: flatness, perpendicularity, position and profile. Maximum material condition (MMC) bonuses let tolerance grow as a feature departs from its tightest size, which makes parts assemble while reducing scrap.']},
+{h:'Inside injection molding',p:['A molding cycle runs: clamp the mold, inject the melt, pack and hold to compensate shrinkage, cool, then eject. Cooling is usually the longest step and grows roughly with the square of wall thickness.','Design rules: keep walls uniform (often 1–4 mm), add 1–2° of draft, make ribs no more than about 60% of the wall they support, and round internal corners. Typical defects: sink marks (thick sections), warp (uneven cooling), short shots (incomplete fill) and flash (melt escaping at the parting line).'],ex:'Doubling wall thickness from 2 mm to 4 mm roughly quadruples cooling time, for example from 10 s to 40 s, cutting output per mold by more than half.'},
+{h:'Sheet metal and casting',p:['Sheet metal parts are cut (laser, punch) and bent on press brakes. Keep the inside bend radius at least equal to the material thickness and keep holes a few thicknesses away from bends to avoid distortion.','Casting pours molten metal into a cavity. Sand casting has low tooling cost and suits large or low-volume parts. Die casting injects aluminum, zinc or magnesium into steel dies at high pressure; it needs expensive tooling but makes precise parts quickly at high volume.']},
+{h:'Additive manufacturing options',p:['FDM extrudes plastic filament: cheap and fast for prototypes, but layer lines and weak bonding between layers (anisotropy). SLA cures resin with light for fine detail and smooth surfaces. SLS sinters nylon powder and needs no support structures, so it suits functional parts. Metal laser powder bed fusion (LPBF) builds dense metal parts such as aerospace brackets and fuel nozzles.','Additive shines for complex internal channels, lightweight lattice structures, part consolidation and spare parts on demand. Parts often need post-processing such as support removal, heat treatment or machining of critical surfaces.']},
+{h:'Picking a process by cost and volume',p:['Each process has a fixed cost (tooling, setup) and a variable cost per part. Total cost = fixed + variable × quantity. The break-even quantity between two processes is Q* = (F₂ − F₁) ÷ (v₁ − v₂).','Below break-even, the low-tooling process wins; above it, the high-tooling process wins. Lead time matters too: a production mold can take 6–12 weeks, while printed or machined parts can ship in days.'],ex:'3D printing: $0 tooling, $12 per part. Injection molding: $30,000 mold, $0.80 per part. Q* = 30,000 ÷ (12 − 0.80) ≈ 2,680 parts.'}]
+};
+COURSES.forEach(c=>c.units.forEach(u=>u.deep=DEEP[u.id]||[]));
 
 const KEY='dtd.v1';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
@@ -214,32 +270,36 @@ const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return day(d)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const touch=()=>{const t=day(),y=addDays(-1);if(S.st.last===t)return;S.st.n=S.st.last===y?S.st.n+1:1;S.st.last=t;save()};
 const streak=()=>(S.st.last===day()||S.st.last===addDays(-1))?S.st.n:0;
+S.mig=S.mig||{};if(!S.mig.mfg1){['m1','m2','m3'].forEach(id=>delete S.u[id]);Object.keys(S.fc).forEach(k=>{if(/^m[123]-/.test(k))delete S.fc[k]});S.mig.mfg1=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const unitState=id=>S.u[id]||(S.u[id]={lesson:false,best:null});
 const courseOf=id=>COURSES.find(c=>c.id===id);
 const unitOf=(c,id)=>c.units.find(u=>u.id===id);
-const pct=c=>{let d=0;c.units.forEach(u=>{const s=S.u[u.id]||{};if(s.lesson)d++;if(s.best!=null&&s.best>=.7)d++});return Math.round(d/(c.units.length*2)*100)};
+const pct=c=>{let d=0;c.units.forEach(u=>{const s=S.u[u.id]||{};if(s.lesson)d++;if(s.deep)d++;if(s.best!=null&&s.best>=.7)d++});return Math.round(d/(c.units.length*3)*100)};
+const unitDone=u=>{const s=S.u[u.id]||{};return !!(s.lesson&&s.deep&&s.best>=.7)};
+const unlocked=(c,u)=>{const i=c.units.indexOf(u);return i<=0||unitDone(c.units[i-1])};
+const stepLabel=m=>m==='lesson'?'Up next: lesson':m==='deep'?'Up next: in-depth reading':'Ready for the quiz';
 const INT=[0,1,3,7,14,30];
 const allCards=()=>COURSES.flatMap(c=>c.units.flatMap(u=>u.cards.map((k,i)=>({c,u,k,id:u.id+'-'+i}))));
 const due=()=>allCards().filter(x=>{const f=S.fc[x.id];return f&&f.due<=day()});
 
 function radarArt(c){
-  const blips=[[132,58],[74,112],[148,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#7dffc4"/><circle cx="${x}" cy="${y}" r="8" fill="#7dffc4" opacity=".18"/>`).join('');
+  const blips=[[132,58],[74,112],[148,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#9be3ff"/><circle cx="${x}" cy="${y}" r="8" fill="#9be3ff" opacity=".18"/>`).join('');
   return `<svg class="art" viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs><radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${c.color}"/><stop offset="1" stop-color="${c.dark}"/></radialGradient>
-<linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7dffc4" stop-opacity="0"/><stop offset="1" stop-color="#7dffc4" stop-opacity=".55"/></linearGradient></defs>
+<linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9be3ff" stop-opacity="0"/><stop offset="1" stop-color="#9be3ff" stop-opacity=".55"/></linearGradient></defs>
 <rect width="200" height="170" fill="${c.dark}"/>
 <circle cx="100" cy="85" r="74" fill="url(#rg)" opacity=".55"/>
-${[24,48,72].map(r=>`<circle cx="100" cy="85" r="${r}" fill="none" stroke="#7dffc4" stroke-opacity=".35" stroke-width="1"/>`).join('')}
-<path d="M100 11V159M26 85H174" stroke="#7dffc4" stroke-opacity=".25"/>
-<g class="sweep"><path d="M100 85L172 85A72 72 0 0 0 151 34Z" fill="url(#sw)"/><path d="M100 85H172" stroke="#b8ffe0" stroke-width="1.5"/></g>${blips}</svg>`}
+${[24,48,72].map(r=>`<circle cx="100" cy="85" r="${r}" fill="none" stroke="#9be3ff" stroke-opacity=".35" stroke-width="1"/>`).join('')}
+<path d="M100 11V159M26 85H174" stroke="#9be3ff" stroke-opacity=".25"/>
+<g class="sweep"><path d="M100 85L172 85A72 72 0 0 0 151 34Z" fill="url(#sw)"/><path d="M100 85H172" stroke="#d6f3ff" stroke-width="1.5"/></g>${blips}</svg>`}
 function gear(cx,cy,r,n){let p='';for(let i=0;i<n*2;i++){const a1=Math.PI*i/n,a2=Math.PI*(i+1)/n,R=i%2?r:r+7;p+=(i?'L':'M')+(cx+R*Math.cos(a1)).toFixed(1)+' '+(cy+R*Math.sin(a1)).toFixed(1)+'L'+(cx+R*Math.cos(a2)).toFixed(1)+' '+(cy+R*Math.sin(a2)).toFixed(1)}return p+'Z'}
 function mfgArt(c){
   return `<svg class="art" viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <rect width="200" height="170" fill="${c.dark}"/>
 <rect y="118" width="200" height="52" fill="#000" opacity=".25"/>
 <g class="gear1"><path d="${gear(78,80,30,12)}" fill="${c.color}"/><circle cx="78" cy="80" r="11" fill="${c.dark}"/></g>
-<g class="gear2"><path d="${gear(138,64,20,8)}" fill="#ffb27a"/><circle cx="138" cy="64" r="7" fill="${c.dark}"/></g>
-<rect x="10" y="132" width="180" height="10" rx="5" fill="#ffb27a" opacity=".5"/>
+<g class="gear2"><path d="${gear(138,64,20,8)}" fill="#a9bbff"/><circle cx="138" cy="64" r="7" fill="${c.dark}"/></g>
+<rect x="10" y="132" width="180" height="10" rx="5" fill="#a9bbff" opacity=".5"/>
 ${[30,82,134].map(x=>`<rect x="${x}" y="114" width="26" height="18" rx="3" fill="${c.color}" opacity=".9"/><rect x="${x}" y="114" width="26" height="5" rx="2" fill="#fff" opacity=".25"/>`).join('')}
 ${[20,60,100,140,180].map(x=>`<circle cx="${x}" cy="137" r="3" fill="${c.dark}"/>`).join('')}</svg>`}
 const art=c=>c.id==='radar'?radarArt(c):mfgArt(c);
@@ -250,27 +310,38 @@ const ICON={home:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6h-6v6H5a1 1 0 01-1-
 function drawTabs(){const n=due().length;tabs.innerHTML=[['home','Home'],['plan','Calendar'],['learn','Courses'+(n?' ('+n+')':'')],['news','News']].map(([k,l])=>`<button data-tab="${k}" class="${V.tab===k?'on':''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg>${l}</button>`).join('')}
 function go(v){V=Object.assign({tab:V.tab},v);render();window.scrollTo(0,0)}
 
-const nextStep=()=>{for(const c of COURSES){for(const u of c.units){const s=S.u[u.id]||{};if(!s.lesson)return {c,u,m:'lesson'};if(s.best==null||s.best<.7)return {c,u,m:'quiz'}}}return null};
+const nextStep=()=>{for(const c of COURSES){for(const u of c.units){const s=S.u[u.id]||{};if(!s.lesson)return {c,u,m:'lesson'};if(!s.deep)return {c,u,m:'deep'};if(s.best==null||s.best<.7)return {c,u,m:'quiz'}}}return null};
 function courses(){
-  let next=null;for(const c of COURSES){for(const u of c.units){const s=S.u[u.id]||{};if(!s.lesson){next={c,u,m:'lesson'};break}if(s.best==null||s.best<.7){next={c,u,m:'quiz'};break}}if(next)break}
+  let next=nextStep();
   const n=due().length;
-  return `<div class="top"><h1>Courses</h1><span class="streak">🔥 ${streak()} day${streak()===1?'':'s'}</span></div>
-${next?`<button class="cont" data-go="${next.m}" data-c="${next.c.id}" data-u="${next.u.id}"><div><span>${next.m==='lesson'?'Up next':'Ready for the quiz'}</span><b>${esc(next.c.name)}: ${esc(next.u.title)}</b></div><span class="go">→</span></button>`:''}
-${n?`<button class="cont" style="background:var(--card);color:var(--ink)" data-go="review"><div><span>Flashcards due today</span><b>${n} card${n>1?'s':''} to review</b></div><span class="go">→</span></button>`:''}
-${n?'':'<button class="cont" style="background:var(--card);color:var(--ink)" data-go="review"><div><span>Flashcards</span><b>Review and practice</b></div><span class="go">→</span></button>'}<h2 style="margin:6px 0 14px">Your courses</h2>
+  return `<div class="top"><h1>Courses</h1><span class="streak"><b>${streak()}</b> day streak</span></div>
+${next?`<button class="cont" data-go="${next.m}" data-c="${next.c.id}" data-u="${next.u.id}"><div><span>${stepLabel(next.m)}</span><b>${esc(next.c.name)}: ${esc(next.u.title)}</b></div><span class="go">→</span></button>`:''}
+${n?`<button class="cont" data-go="review"><div><span>Flashcards due today</span><b>${n} card${n>1?'s':''} to review</b></div><span class="go">→</span></button>`:''}
+${n?'':'<button class="cont" data-go="review"><div><span>Flashcards</span><b>Review and practice</b></div><span class="go">→</span></button>'}<h2 style="margin:6px 0 14px">Your courses</h2>
 ${COURSES.map(c=>`<button class="course" data-go="course" data-c="${c.id}">${art(c)}<div class="info"><h3>${esc(c.name)}</h3><div class="sub">${esc(c.tag)} · ${c.units.length} units</div><div class="bar"><i style="width:${pct(c)}%;background:${c.color}"></i></div></div></button>`).join('')}`}
 
 function course(c){
   return `<button class="back" data-go="home">‹ Courses</button><div class="hero">${art(c)}</div>
-<h1>${esc(c.name)}</h1><p class="sub" style="margin:6px 0 18px">${esc(c.tag)} · ${pct(c)}% complete</p>
-${c.units.map((u,i)=>{const s=S.u[u.id]||{};return `<div class="unit"><div class="sub">Unit ${i+1}</div><h3>${esc(u.title)}</h3><div class="row">
-<button class="pill ${s.lesson?'done':''}" data-go="lesson" data-c="${c.id}" data-u="${u.id}">Lesson<small>${s.lesson?'Done ✓':u.lesson.length+' cards'}</small></button>
-<button class="pill" data-go="flash" data-c="${c.id}" data-u="${u.id}">Flashcards<small>${u.cards.length} cards</small></button>
-<button class="pill ${s.best>=.7?'done':''}" data-go="quiz" data-c="${c.id}" data-u="${u.id}">Quiz<small>${s.best==null?u.quiz.length+' questions':'Best '+Math.round(s.best*100)+'%'}</small></button></div></div>`}).join('')}`}
-
+<h1>${esc(c.name)}</h1><p class="sub" style="margin:6px 0 16px">${esc(c.tag)} · ${pct(c)}% complete · finish each unit to unlock the next</p>
+${c.units.map((u,i)=>{const s=S.u[u.id]||{},open=unlocked(c,u),done=unitDone(u),qOk=open&&s.lesson&&s.deep;
+const st=done?'<span class="st ok">Complete</span>':open?'<span class="st now">In progress</span>':'<span class="st">Locked</span>';
+const dis=open?'':'disabled';
+return `<div class="unit ${open?'':'lock'}"><div class="uh"><div><div class="sub">Unit ${i+1}</div><h3>${esc(u.title)}</h3></div>${st}</div>
+${open?'':`<p class="sub" style="margin:8px 0 0">Complete Unit ${i} to unlock.</p>`}<div class="row">
+<button class="pill ${s.lesson?'done':''}" data-go="lesson" data-c="${c.id}" data-u="${u.id}" ${dis}>Lesson<small>${s.lesson?'Done ✓':u.lesson.length+' cards'}</small></button>
+<button class="pill ${s.deep?'done':''}" data-go="deep" data-c="${c.id}" data-u="${u.id}" ${dis}>In depth<small>${s.deep?'Read ✓':'~'+Math.max(3,Math.round(u.deep.reduce((n,d)=>n+(d.p.join(' ')+(d.ex||'')).split(' ').length,0)/150))+' min'}</small></button>
+<button class="pill" data-go="flash" data-c="${c.id}" data-u="${u.id}" ${dis}>Cards<small>${u.cards.length} cards</small></button>
+<button class="pill ${s.best>=.7?'done':''}" data-go="quiz" data-c="${c.id}" data-u="${u.id}" ${qOk?'':'disabled'}>Quiz<small>${s.best==null?(qOk?u.quiz.length+' Qs':'After reading'):'Best '+Math.round(s.best*100)+'%'}</small></button></div></div>`}).join('')}
+<div class="nav" style="margin-top:22px"><button class="btn warn" data-restart="${c.id}">${V.rs===c.id?'Tap again to erase progress':'Restart this course'}</button></div>`}
+function deepView(c,u){
+  const s=S.u[u.id]||{};
+  return `<button class="back" data-go="course" data-c="${c.id}">‹ ${esc(c.name)}</button><p class="sub" style="margin:0">In depth</p><h1>${esc(u.title)}</h1>
+<nav class="toc">${u.deep.map((d,i)=>`<a href="#d${i}">${esc(d.h)}</a>`).join('')}</nav>
+<div class="dp">${u.deep.map((d,i)=>`<h2 id="d${i}">${esc(d.h)}</h2>${d.p.map(p=>`<p>${esc(p)}</p>`).join('')}${d.ex?`<div class="ex"><b>Worked example</b>${esc(d.ex)}</div>`:''}`).join('')}</div>
+<div class="nav" style="margin-top:20px"><button class="btn" data-go="flash" data-c="${c.id}" data-u="${u.id}">Flashcards</button><button class="btn pri" id="dread">${s.deep?'Take the quiz':'Finish and take the quiz'}</button></div>`}
 function lesson(c,u){
   return `<button class="back" data-go="course" data-c="${c.id}">‹ ${esc(c.name)}</button><h2 style="margin-bottom:14px">${esc(u.title)}</h2>
-<div class="deck" id="deck">${u.lesson.map(([h,p,k],i)=>`<article class="lc" style="background:linear-gradient(160deg,${c.color},${c.dark})"><span class="n">${i+1} of ${u.lesson.length}</span><h2>${esc(h)}</h2><p>${esc(p)}</p><div class="k">${esc(k)}</div></article>`).join('')}</div>
+<div class="deck" id="deck">${u.lesson.map(([h,p,k],i)=>`<article class="lc"><span class="n">${i+1} of ${u.lesson.length}</span><h2>${esc(h)}</h2><p>${esc(p)}</p><div class="k">${esc(k)}</div></article>`).join('')}</div>
 <div class="dots" id="dots">${u.lesson.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
 <div class="nav" id="lnav"><button class="btn" id="prev">Back</button><button class="btn pri" id="next">Next</button></div>`}
 function wireLesson(c,u){
@@ -279,7 +350,7 @@ function wireLesson(c,u){
   const sync=()=>{const i=idx();dots.forEach((x,j)=>x.classList.toggle('on',j===i));
     const nav=document.getElementById('lnav');
     if(i===n-1){if(!unitState(u.id).lesson){unitState(u.id).lesson=true;touch();save()}
-      nav.innerHTML=`<button class="btn" data-go="flash" data-c="${c.id}" data-u="${u.id}">Flashcards</button><button class="btn pri" data-go="quiz" data-c="${c.id}" data-u="${u.id}">Take the quiz</button>`}
+      nav.innerHTML=`<button class="btn" data-go="flash" data-c="${c.id}" data-u="${u.id}">Flashcards</button><button class="btn pri" data-go="deep" data-c="${c.id}" data-u="${u.id}">Read in depth</button>`}
     else if(!document.getElementById('next')){nav.innerHTML='<button class="btn" id="prev">Back</button><button class="btn pri" id="next">Next</button>';bind()}};
   const to=i=>d.children[Math.max(0,Math.min(n-1,i))].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
   const bind=()=>{document.getElementById('prev').onclick=()=>to(idx()-1);document.getElementById('next').onclick=()=>to(idx()+1)};
@@ -294,7 +365,7 @@ function flash(){
   const x=FQ.q[0];
   return `<button class="back" data-go="${back.v}" data-c="${back.c||''}">‹ Back</button>
 <div class="prog"><span>${esc(x.c.name)} · ${esc(x.u.title)}</span><span>${FQ.done}/${FQ.total}</span></div>
-<button class="flip" id="flip" aria-label="Flip card"><div class="fi"><div class="face f"><small>Tap to flip</small>${esc(x.k[0])}</div><div class="face b" style="background:linear-gradient(160deg,${x.c.color},${x.c.dark})">${esc(x.k[1])}</div></div></button>
+<button class="flip" id="flip" aria-label="Flip card"><div class="fi"><div class="face f"><small>Tap to flip</small>${esc(x.k[0])}</div><div class="face b">${esc(x.k[1])}</div></div></button>
 <div class="nav"><button class="btn" id="again">Again</button><button class="btn pri" id="got">Got it</button></div>`}
 function wireFlash(){
   const f=document.getElementById('flip');if(!f)return;
@@ -336,7 +407,7 @@ function review(){
   return `<button class="back" data-go="home">‹ Courses</button><h1 style="margin-bottom:6px">Review</h1><p class="sub" style="margin:0 0 18px">Flashcards come back on a schedule: tomorrow, then 3, 7, 14 and 30 days as you get them right.</p>
 ${d.length?`<div class="empty"><h2>${d.length} due today</h2><p class="sub">Mixed from every course you’ve started.</p><div class="nav"><button class="btn pri" id="rv">Start review</button></div></div>`:`<div class="empty"><h3>All caught up</h3><p class="sub">${seen?'Nothing due today. '+seen+' cards in rotation.':'Open any unit’s flashcards to start building your review deck.'}</p></div>`}
 <h2 style="margin:24px 0 12px">Practice a whole course</h2>
-${COURSES.map(c=>`<button class="cont" style="background:linear-gradient(160deg,${c.color},${c.dark});color:#fff" data-allc="${c.id}"><div><span>All flashcards</span><b>${esc(c.name)}</b></div><span class="go">→</span></button>`).join('')}`}
+${COURSES.map(c=>`<button class="cont" data-allc="${c.id}"><div><span>All flashcards</span><b>${esc(c.name)}</b></div><span class="go">→</span></button>`).join('')}`}
 /* ---------- Planner ---------- */
 S.items=S.items||[];S.pt=S.pt||'today';
 const WD=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
@@ -369,7 +440,7 @@ function parse(raw){
   const imp=/\b(urgent|important|asap|priority)\b|!/.test(t);if(imp&&kind==='note')kind='task';
   return {kind,date,time,imp}}
 const KIND={task:'Task',event:'Event',note:'Note'};
-const KC={task:'#2f6bff',event:'#e8621a',note:'#8a6d2f'};
+const KC={task:'#3b82f6',event:'#0ea5e9',note:'#64748b'};
 const fmtDay=d=>{if(!d)return '';if(d===day())return 'Today';if(d===addDays(1))return 'Tomorrow';if(d===addDays(-1))return 'Yesterday';return parseDay(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
 const fmtTime=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+pad(m):'')+(h<12?' AM':' PM')};
 const when=x=>[fmtDay(x.date),fmtTime(x.time)].filter(Boolean).join(', ');
@@ -380,7 +451,7 @@ function itemRow(x,opts={}){
   const over=x.kind==='task'&&!x.done&&x.date&&x.date<day();
   return `<div class="it ${x.done?'dn':''}" data-id="${x.id}">
 ${x.kind==='task'?`<button class="ck" data-act="done" aria-label="Mark done">${x.done?'✓':''}</button>`:`<span class="kd" style="background:${KC[x.kind]}"></span>`}
-<div class="tx"><div>${x.imp?'<b style="color:#e8621a">★ </b>':''}${esc(x.text)}</div><div class="wh">${x.kind==='note'?'Note':esc(when(x)||'No date')}${over?' · <b style="color:var(--bad)">Overdue</b>':''}</div></div>
+<div class="tx"><div>${x.imp?'<b style="color:var(--ac2)">★ </b>':''}${esc(x.text)}</div><div class="wh">${x.kind==='note'?'Note':esc(when(x)||'No date')}${over?' · <b style="color:var(--bad)">Overdue</b>':''}</div></div>
 <button class="del" data-act="del" aria-label="Delete">×</button></div>`}
 function planner(){
   const tab=S.pt,ib=inbox(),late=new Date().getHours()>=17;
@@ -399,7 +470,7 @@ function planner(){
 ${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.date||''}" aria-label="Date"><input type="time" data-f="time" value="${x.time||''}" aria-label="Time"></div>`:''}
 <div class="nav"><button class="btn" data-act="del">Delete</button><button class="btn pri" data-act="ok">Looks good</button></div></div>`).join('')+(ib.length>1?`<div class="nav"><button class="btn" id="allok">Accept all ${ib.length}</button></div>`:''):'<div class="empty"><h3>Inbox zero</h3><p class="sub">Everything you’ve captured has been reviewed.</p></div>'}
   else{const ns=S.items.filter(x=>x.kind==='note').sort((a,b)=>b.c-a.c);body=ns.length?ns.map(x=>itemRow(x)).join(''):'<p class="sub">Notes you capture land here.</p>'}
-  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'🔔 On':'🔔 Reminders'}</button></div>
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div>
 ${captureBox()}
 ${late&&ib.length&&tab!=='inbox'?`<button class="cont" data-pt="inbox"><div><span>End of day review</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
 <div class="seg">${[['today','Today'],['up','Upcoming'],['inbox','Inbox'+(ib.length?' ('+ib.length+')':'')],['notes','Notes']].map(([k,l])=>`<button data-pt="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
@@ -454,9 +525,9 @@ function home(){
   const tk=S.items.filter(x=>x.kind==='task'&&!x.done&&(x.imp||(x.date&&x.date<=soon))).sort((a,b)=>(b.imp?1:0)-(a.imp?1:0)||byWhen(a,b)).slice(0,6);
   const ib=inbox(),nx=nextStep(),n=due().length;
   const nw=NEWS&&NEWS.sections?NEWS.sections.flatMap(s=>s.items||[]).slice(0,3):[];
-  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="hi" title="Tap to set your name">${g}${S.name?', '+esc(S.name):''}</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'🔔 On':'🔔 Reminders'}</button></div>
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="hi" title="Tap to set your name">${g}${S.name?', '+esc(S.name):''}</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div>
 ${captureBox()}
-${ib.length?`<button class="cont" style="background:var(--card);color:var(--ink)" data-tabgo="plan" data-pt2="inbox"><div><span>${h>=17?'End of day review':'Inbox'}</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
+${ib.length?`<button class="cont" data-tabgo="plan" data-pt2="inbox"><div><span>${h>=17?'End of day review':'Inbox'}</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
 <div class="hs"><h2>Coming up</h2><button class="lk" data-tabgo="plan">Calendar ›</button></div>
 ${ev.length?ev.map(x=>`<div class="ev"><span class="tm">${esc(x.date===now?fmtTime(x.time)||'Today':fmtDay(x.date).replace(/,.*/,''))}</span>${itemRow(x)}</div>`).join(''):'<p class="sub">No events in the next 7 days.</p>'}
 <div class="hs"><h2>Tasks</h2></div>
@@ -464,14 +535,18 @@ ${tk.length?tk.map(x=>itemRow(x)).join(''):'<p class="sub">Nothing urgent. Add �
 <div class="hs"><h2>Markets today</h2><button class="lk" data-tabgo="news">All news ›</button></div>
 ${NEWS?`<button class="nwc" data-tabgo="news"><div class="mk">${(NEWS.markets||[]).slice(0,3).map(mk).join('')}</div><b>${esc(NEWS.headline||'Today’s briefing')}</b>${nw.map(i=>`<span>• ${esc(i.headline)}</span>`).join('')}</button>`:'<div class="empty"><p class="sub" style="margin:0">Your first market briefing will show up here.</p></div>'}
 <div class="hs"><h2>Keep learning</h2><button class="lk" data-tabgo="learn">Courses ›</button></div>
-${nx?`<button class="cont" style="background:linear-gradient(160deg,${nx.c.color},${nx.c.dark});color:#fff" data-go="${nx.m}" data-c="${nx.c.id}" data-u="${nx.u.id}"><div><span>${nx.m==='lesson'?'Recommended lesson':'Ready for the quiz'}</span><b>${esc(nx.c.name)}: ${esc(nx.u.title)}</b></div><span class="go">→</span></button>`:''}
-${n?`<button class="cont" style="background:var(--card);color:var(--ink)" data-go="review"><div><span>Flashcards due</span><b>${n} card${n>1?'s':''} to review</b></div><span class="go">→</span></button>`:''}
+${nx?`<button class="cont" data-go="${nx.m}" data-c="${nx.c.id}" data-u="${nx.u.id}"><div><span>${stepLabel(nx.m)}</span><b>${esc(nx.c.name)}: ${esc(nx.u.title)}</b></div><span class="go">→</span></button>`:''}
+${n?`<button class="cont" data-go="review"><div><span>Flashcards due</span><b>${n} card${n>1?'s':''} to review</b></div><span class="go">→</span></button>`:''}
 ${undo?`<div class="toast">Deleted “${esc(undo.text.slice(0,28))}” <button id="undo">Undo</button></div>`:''}`}
 const mk=m=>{const ch=String(m.change||''),up=!ch.startsWith('-');return `<span class="mkc"><small>${esc(m.name)}</small><b>${esc(m.value||'')}</b><i style="color:${ch?(up?'var(--ok)':'var(--bad)'):'var(--mute)'}">${esc(ch)}</i></span>`};
+const askBox=()=>`<form class="ask" id="ask"><input class="ans" id="askq" placeholder="Ask Claude about the markets…" autocomplete="off" enterkeyhint="send"><button class="btn pri">Ask</button></form><p class="sub" style="margin:0 0 6px;font-size:12px">Opens in Claude with today's briefing attached.</p>`;
+function wireAsk(){const f=document.getElementById('ask');if(!f)return;f.onsubmit=e=>{e.preventDefault();const q=document.getElementById('askq').value.trim();if(!q)return;
+  let ctx='';if(NEWS){ctx='\n\nContext: my market briefing for '+NEWS.date+'.\nHeadline: '+(NEWS.headline||'')+'\nSummary: '+(NEWS.summary||'')+'\nStories: '+(NEWS.sections||[]).flatMap(s=>(s.items||[]).map(i=>i.headline)).join('; ')+'\nPrices: '+(NEWS.markets||[]).map(m=>m.name+' '+m.value+' '+m.change).join(', ')}
+  const url='https://claude.ai/new?q='+encodeURIComponent((q+ctx).slice(0,1800));const w=window.open(url,'_blank');if(!w)location.href=url}}
 function news(){
-  if(!NEWS)return `<h1 style="margin-bottom:6px">Market news</h1><div class="empty"><h3>No briefing yet</h3><p class="sub">A new in-depth briefing lands here every morning.</p></div>`;
+  if(!NEWS)return `<h1 style="margin-bottom:6px">Market news</h1>${askBox()}<div class="empty"><h3>No briefing yet</h3><p class="sub">A new in-depth briefing lands here every morning.</p></div>`;
   const safe=u=>/^https?:\/\//.test(u||'')?u:'#';
-  return `<div class="top"><div><p class="sub">Briefing for ${esc(fmtDay(NEWS.date))}</p><h1>Market news</h1></div></div>
+  return `<div class="top"><div><p class="sub">Briefing for ${esc(fmtDay(NEWS.date))}</p><h1>Market news</h1></div></div>${askBox()}
 ${NEWS.markets&&NEWS.markets.length?`<div class="mk wide">${NEWS.markets.map(mk).join('')}</div>`:''}
 ${NEWS.headline?`<h2 style="margin:18px 0 8px">${esc(NEWS.headline)}</h2>`:''}${NEWS.summary?`<p class="lead">${esc(NEWS.summary)}</p>`:''}
 ${(NEWS.sections||[]).map(sec=>`<h3 class="sh nsh">${esc(sec.title)}</h3>${(sec.items||[]).map(i=>`<article class="na"><h3>${esc(i.headline)}</h3>${String(i.body||'').split(/\n+/).map(p=>`<p>${esc(p)}</p>`).join('')}${i.why?`<p class="why"><b>Why it matters:</b> ${esc(i.why)}</p>`:''}${i.source?`<a href="${esc(safe(i.url))}" target="_blank" rel="noopener">${esc(i.source)} ↗</a>`:''}</article>`).join('')}`).join('')}
@@ -481,11 +556,12 @@ ${NEWS.watch&&NEWS.watch.length?`<h3 class="sh nsh">What to watch</h3><ul class=
 function render(){
   drawTabs();const c=V.c&&courseOf(V.c),u=c&&V.u&&unitOf(c,V.u);
   if(V.tab==='home'){app.innerHTML=home();wirePlanner();return}
-  if(V.tab==='news'){app.innerHTML=news();return}
+  if(V.tab==='news'){app.innerHTML=news();wireAsk();return}
   if(V.tab==='learn'&&V.v==='review'){app.innerHTML=review();const b=document.getElementById('rv');if(b)b.onclick=()=>{startFlash(due(),{v:'review'});go({v:'flash'})};return}
   if(V.tab==='plan'){app.innerHTML=planner();wirePlanner();return}
   if(V.v==='course')app.innerHTML=course(c);
   else if(V.v==='lesson'){app.innerHTML=lesson(c,u);wireLesson(c,u)}
+  else if(V.v==='deep'){app.innerHTML=deepView(c,u);document.getElementById('dread').onclick=()=>{const st=unitState(u.id);if(!st.deep){st.deep=true;touch();save()}QZ={i:0,right:0,ans:null};go({tab:'learn',v:'quiz',c:c.id,u:u.id})};app.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})})}
   else if(V.v==='flash'){app.innerHTML=flash();wireFlash()}
   else if(V.v==='quiz'){app.innerHTML=quiz(c,u);wireQuiz(c,u)}
   else app.innerHTML=courses()}
@@ -496,7 +572,8 @@ document.addEventListener('click',e=>{
   const dy=e.target.closest('[data-day]');if(dy){V.pd=dy.dataset.day;render();return}
   const tg=e.target.closest('[data-tabgo]');if(tg){if(tg.dataset.pt2){S.pt=tg.dataset.pt2;save()}V={tab:tg.dataset.tabgo,v:'home'};render();window.scrollTo(0,0);return}
   const ac=e.target.closest('[data-allc]');if(ac){const id=ac.dataset.allc;startFlash(allCards().filter(x=>x.c.id===id),{v:'review'});go({tab:'learn',v:'flash'});return}
-  const b=e.target.closest('[data-go]');if(!b)return;
+  const rs=e.target.closest('[data-restart]');if(rs){const id=rs.dataset.restart;if(V.rs!==id){V.rs=id;render();return}const c=courseOf(id);c.units.forEach(u=>{delete S.u[u.id];u.cards.forEach((_,i)=>delete S.fc[u.id+'-'+i])});V.rs=null;save();render();toast(c.name+' restarted from Unit 1.');return}
+  const b=e.target.closest('[data-go]');if(!b||b.disabled)return;if(V.rs){V.rs=null}
   const v=b.dataset.go,cid=b.dataset.c,uid=b.dataset.u;
   if(v==='flash'&&uid){const c=courseOf(cid),u=unitOf(c,uid);startFlash(u.cards.map((k,i)=>({c,u,k,id:u.id+'-'+i})),{v:'course',c:cid})}
   if(v==='quiz')QZ={i:0,right:0,ans:null};
