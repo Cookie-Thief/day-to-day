@@ -509,8 +509,8 @@ function wirePlanner(){
     x.u=Date.now();if(a==='done'){x.done=!x.done;if(x.done)x.rev=true}
     if(a==='del'){if(V.v==='item')V={tab:'plan',v:'home'};undo=x;S.items=S.items.filter(y=>y!==x);S.tomb[x.id]=Date.now();clearTimeout(window._ut);window._ut=setTimeout(()=>{undo=null;if(V.tab==='plan'||V.tab==='home')softRender()},6000)}
     if(a==='ok')x.rev=true;save();render();queueSync()});
-  app.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const x=find(b);x.kind=b.dataset.kind;x.u=Date.now();save();render();queueSync()});
-  app.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{const x=find(i);x[i.dataset.f]=i.value||null;x.u=Date.now();save();queueSync()});
+  app.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const x=find(b);x.kind=b.dataset.kind;x.u=Date.now();x.man=Object.assign({},x.man,{kind:x.u});save();render();queueSync()});
+  app.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>{const x=find(i);x[i.dataset.f]=i.value||null;x.u=Date.now();x.man=Object.assign({},x.man,{[i.dataset.f]:x.u});save();queueSync()});
   const ao=document.getElementById('allok');if(ao)ao.onclick=()=>{inbox().forEach(x=>{x.rev=true;x.u=Date.now()});save();render();queueSync()};
   const u=document.getElementById('undo');if(u)u.onclick=()=>{S.items.push(undo);delete S.tomb[undo.id];undo.u=Date.now();undo=null;save();render();queueSync()};
   const ia=document.getElementById('icsall');if(ia)ia.onclick=()=>{const l=S.items.filter(x=>!x.done&&x.kind!=='note'&&x.date&&x.date>=day());if(!l.length){toast('No upcoming dated items.');return}downloadIcs(l,'day-to-day');toast('Opening '+l.length+' item'+(l.length>1?'s':'')+' for your calendar. Tap Add All.')};
