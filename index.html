@@ -107,7 +107,7 @@ input.ans{width:100%;font:inherit;font-size:17px;min-height:52px;border-radius:8
 .it .tx{flex:1}.it .wh{font-size:13px;color:var(--mute)}
 .it.dn .tx>div:first-child{text-decoration:line-through;color:var(--mute)}
 .ck{width:24px;height:24px;border-radius:6px;border:2px solid var(--mute);flex:none;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.it.dn .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.it.dn .ck,.shi.on .ck{background:var(--ok);border-color:var(--ok);color:#fff}
 .kd{width:10px;height:10px;border-radius:3px;flex:none;margin:0 7px}
 .del{width:44px;height:44px;font-size:20px;color:var(--mute);flex:none}
 .ev{display:flex;align-items:center;gap:6px}.tm{width:64px;flex:none;font-weight:600;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ac2)}
@@ -142,6 +142,8 @@ input.ans{width:100%;font:inherit;font-size:17px;min-height:52px;border-radius:8
 [data-open]{cursor:pointer}
 .top{flex-wrap:wrap}
 .tb{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 14px}
+.ml{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.ml[data-recipe]{cursor:pointer}.mlk{width:56px;flex:none;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.mlt{flex:1;min-width:0}
+.shi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit}.shi.on .mlt{text-decoration:line-through;opacity:.5}
 .seg.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
 .seg button{overflow:hidden;text-overflow:ellipsis}
 .pf{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;width:100%;text-align:left;display:block}
@@ -491,7 +493,7 @@ ${x.kind!=='note'?`<div class="dt"><input type="date" data-f="date" value="${x.d
     body=ks.length?ks.map(k=>`<h3 class="sh">${esc(k)} · ${g[k].length}</h3>${g[k].sort(byWhen).map(x=>itemRow(x)).join('')}`).join(''):'<p class="sub">Projects appear here once Claude sorts your captures.</p>'}
   else if(tab==='needs'){const n=needsYou();body=n.length?'<p class="sub">Claude needs a bit more detail on these. Tap one to answer.</p>'+n.map(x=>`<div class="rv"><div class="tx" data-open="${x.id}"><b>${esc(x.text)}</b><p class="sub" style="margin:6px 0 0">${esc(CL(x).ask)}</p></div></div>`).join(''):'<div class="empty"><h3>Nothing needs you</h3><p class="sub">Questions from Claude about your captures show up here.</p></div>'}
   else{const ns=S.items.filter(x=>x.kind==='note').sort((a,b)=>b.c-a.c);body=ns.length?ns.map(x=>itemRow(x)).join(''):'<p class="sub">Notes you capture land here.</p>'}
-  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div></div><div class="tb"><button class="streak" id="icsall">Add to iPhone Calendar</button><button class="streak" data-go2="weekly">Week</button><button class="streak" data-go2="settings">Sync &amp; profile</button><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div>
+  return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1>Calendar</h1></div></div><div class="tb"><button class="streak" id="icsall">Add to iPhone Calendar</button><button class="streak" data-go2="meals">Meals</button><button class="streak" data-go2="weekly">Week</button><button class="streak" data-go2="settings">Sync &amp; profile</button><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div>
 ${captureBox()}<p class="sub" style="margin:-6px 0 12px;font-size:12px">${esc(syncLine())}</p>
 ${late&&ib.length&&tab!=='inbox'?`<button class="cont" data-pt="inbox"><div><span>End of day review</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
 <div class="seg g3">${[['today','Today'],['up','Upcoming'],['proj','Projects'],['needs','Needs you'+(needsYou().length?' ('+needsYou().length+')':'')],['inbox','Inbox'+(ib.length?' ('+ib.length+')':'')],['notes','Notes']].map(([k,l])=>`<button data-pt="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div>
@@ -570,7 +572,7 @@ function home(){
   return `<div class="top"><div><p class="sub">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p><h1 id="hi" title="Tap to set your name">${g}${S.name?', '+esc(S.name):''}</h1></div><button class="streak" id="notif">${typeof Notification!=='undefined'&&Notification.permission==='granted'?'Reminders on':'Reminders'}</button></div>
 ${captureBox()}
 ${ib.length?`<button class="cont" data-tabgo="plan" data-pt2="inbox"><div><span>${h>=17?'End of day review':'Inbox'}</span><b>${ib.length} capture${ib.length>1?'s':''} to check</b></div><span class="go">→</span></button>`:''}
-${planCard()}${pfCard(false)}${weeklyCard()}
+${planCard()}${mealCard()}${pfCard(false)}${weeklyCard()}
 ${needsYou().length?`<button class="cont" data-tabgo="plan" data-pt2="needs"><div><span>Claude has questions</span><b>${needsYou().length} item${needsYou().length>1?'s':''} need${needsYou().length>1?'':'s'} you</b></div><span class="go">→</span></button>`:''}
 <div class="hs"><h2>Coming up</h2><button class="lk" data-tabgo="plan">Calendar ›</button></div>
 ${shiftsOn(now).map(shiftRow).join('')}${remsOn(now).filter(r=>r.t>=pad(new Date().getHours())+':'+pad(new Date().getMinutes())).map(remRow).join('')}${ev.length?ev.map(x=>`<div class="ev"><span class="tm">${esc(x.date===now?fmtTime(x.time)||'Today':fmtDay(x.date).replace(/,.*/,''))}</span>${itemRow(x)}</div>`).join(''):'<p class="sub">No events in the next 7 days.</p>'}
@@ -658,7 +660,7 @@ function merge(rem){
   for(const x of S.items){const r=m[x.id];if(!r||(x.u||0)>=(r.u||0))m[x.id]=x}
   S.items=Object.values(m).filter(x=>!tomb[x.id]);S.tomb=tomb;
   S.claude=rem.claude||S.claude;S.projects=rem.projects||S.projects||[];S.lastReview=rem.lastReview||S.lastReview||0;
-  for(const k of ['plan','weekly','mynews','shifts'])if(rem[k])S[k]=rem[k];
+  for(const k of ['plan','weekly','mynews','shifts','meals'])if(rem[k])S[k]=rem[k];
   if(rem.holdings&&(!S.holdings||(rem.holdings.at||0)>(S.holdings.at||0)))S.holdings=rem.holdings;
   if(rem.profile&&(!S.profile||(rem.profile.at||0)>(S.profile.at||0)))S.profile=rem.profile}
 
@@ -744,6 +746,37 @@ function weeklyView(){const w=S.weekly;if(!w)return `<button class="back" data-t
   return `<button class="back" data-tab="plan">‹ Calendar</button><p class="sub" style="margin:0">Week ending ${esc(fmtDay(w.date))}</p><h1>Weekly review</h1>${w.note?String(w.note).split(/\n+/).map(p=>`<p class="lead" style="margin-top:12px">${esc(p)}</p>`).join(''):''}
 ${L('Priorities for this week',w.priorities)}${L('Done',w.done)}${L('Slipped',w.slipped)}${L('Learning',w.learning)}`}
 
+/* ---------- Meals ---------- */
+const ML=()=>S.meals&&S.meals.days?S.meals:null;
+const recipeOf=id=>((ML()||{}).recipes||[]).find(r=>r.id===id);
+const mealTxt=m=>!m?'':(m.text||((recipeOf(m.rid)||{}).name)||'');
+function mealLine(lbl,m){if(!m||!mealTxt(m))return '';const r=m.rid&&recipeOf(m.rid);
+  return `<div class="ml" ${r?`data-recipe="${esc(r.id)}"`:''}><span class="mlk">${lbl}</span><span class="mlt">${esc(mealTxt(m))}${r&&r.mins&&!m.left?` <span class="sub">· ${r.mins} min</span>`:''}${m.left?' <span class="sub">· leftovers</span>':''}</span>${r?'<span class="go">›</span>':''}</div>`}
+function mealCard(){const m=ML();if(!m)return '';const d=m.days.find(x=>x.date===day());
+  if(!d)return '';
+  return `<div class="rv" style="border-left:3px solid #10b981"><div class="uh"><b>Today’s meals</b><button class="lk" data-go2="meals">Meal plan ›</button></div>
+${mealLine('Lunch',d.lunch)}${mealLine('Dinner',d.dinner)}${d.cook?`<p class="sub" style="margin:8px 0 0">${esc(d.cook)}</p>`:''}</div>`}
+function mealsView(){const m=ML();const back=`<button class="back" data-tab="plan">‹ Calendar</button>`;
+  if(!m)return back+`<h1>Meals</h1><p class="sub" style="margin-top:10px">Your first weekly meal plan is on its way. A new one arrives every Saturday with a shopping list and recipes that fit your free time.</p>`;
+  const seg=V.ms||'week';const got=S.got||{};
+  const segs=`<div class="seg g3" style="margin:14px 0">${[['week','Week'],['shop','Shopping'],['rec','Recipes']].map(([k,l])=>`<button data-ms="${k}" class="${seg===k?'on':''}">${l}</button>`).join('')}</div>`;
+  let body='';
+  if(seg==='week')body=m.days.map(d=>`<h3 class="sh">${esc(fmtDay(d.date))}${d.date===day()?' · Today':''}</h3>${mealLine('Lunch',d.lunch)}${mealLine('Dinner',d.dinner)}${d.cook?`<p class="sub" style="margin:6px 0 0">${esc(d.cook)}</p>`:''}`).join('');
+  else if(seg==='shop'){const groups={};(m.shop||[]).forEach((x,i)=>{const k=(x.day?x.day+' · ':'')+(x.store||'Any store');(groups[k]=groups[k]||[]).push([x,i])});
+    const left=(m.shop||[]).filter((x,i)=>!got[m.week+'|'+i]).length;
+    body=`<p class="sub">${left} of ${(m.shop||[]).length} left${m.cost?` · about $${esc(String(m.cost))} total`:''}. Tap an item when it’s in the cart.</p>`+Object.entries(groups).map(([k,xs])=>`<h3 class="sh">${esc(k)}</h3>${xs.map(([x,i])=>{const on=got[m.week+'|'+i];return `<button class="shi ${on?'on':''}" data-got="${i}"><span class="ck">${on?'✓':''}</span><span class="mlt">${esc(x.item)}${x.qty?` <span class="sub">· ${esc(x.qty)}</span>`:''}</span>${x.est?`<span class="sub">$${esc(String(x.est))}</span>`:''}</button>`}).join('')}`).join('')+(Object.keys(got).some(k=>k.startsWith(m.week+'|'))?`<button class="btn" id="gotclr" style="margin-top:14px">Clear checkmarks</button>`:'')}
+  else body=(m.recipes||[]).map(r=>`<button class="cont" data-recipe="${esc(r.id)}"><div><span>${r.mins?r.mins+' min':''}${r.cost?' · about $'+esc(String(r.cost)):''}${r.serves?' · makes '+esc(String(r.serves)):''}</span><b>${esc(r.name)}</b></div><span class="go">›</span></button>`).join('');
+  return back+`<p class="sub" style="margin:0">Week of ${esc(parseDay(m.week).toLocaleDateString(undefined,{month:'long',day:'numeric'}))}</p><h1>Meals</h1>${m.note?`<p class="lead" style="margin-top:10px">${esc(m.note)}</p>`:''}${segs}${body}`}
+function wireMeals(){app.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{V.ms=b.dataset.ms;render()});
+  app.querySelectorAll('[data-got]').forEach(b=>b.onclick=()=>{const m=ML();const g=Object.assign({},S.got||{});const k=m.week+'|'+b.dataset.got;g[k]=g[k]?0:1;S.got=g;save();render()});
+  const c=document.getElementById('gotclr');if(c)c.onclick=()=>{const m=ML();const g={};for(const [k,v] of Object.entries(S.got||{}))if(!k.startsWith(m.week+'|'))g[k]=v;S.got=g;save();render()}}
+function recipeView(id){const r=recipeOf(id);const back=`<button class="back" data-go2="meals">‹ Meals</button>`;if(!r)return back+'<p class="sub">Recipe not found.</p>';
+  return back+`<h1>${esc(r.name)}</h1><p class="sub" style="margin:6px 0 0">${[r.mins&&r.mins+' min',r.active&&r.active+' min hands-on',r.serves&&'makes '+r.serves,r.cost&&'about $'+r.cost].filter(Boolean).map(esc).join(' · ')}</p>
+${r.why?`<p class="lead" style="margin-top:12px">${esc(r.why)}</p>`:''}
+<h3 class="sh">Ingredients</h3><ul class="wl">${(r.ing||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+<h3 class="sh">Steps</h3><ol class="wl">${(r.steps||[]).map(i=>`<li>${esc(i)}</li>`).join('')}</ol>
+${r.tip?`<h3 class="sh">Tip</h3><p class="lead">${esc(r.tip)}</p>`:''}${r.store?`<p class="sub" style="margin-top:12px">Storage: ${esc(r.store)}</p>`:''}`}
+
 /* ---------- keep typing safe across re-renders ---------- */
 const DKEYS=/^(capt|rply|htxt|hwatch|askq|phome|pwork|pmode|srepo)$/;
 let DR={};try{DR=JSON.parse(localStorage.getItem('dtd.drafts'))||{}}catch(e){}
@@ -764,6 +797,8 @@ function renderInner(){
   if(V.tab==='news'){app.innerHTML=news();wireAsk();return}
   if(V.tab==='learn'&&V.v==='review'){app.innerHTML=review();const b=document.getElementById('rv');if(b)b.onclick=()=>{startFlash(due(),{v:'review'});go({v:'flash'})};return}
   if(V.tab==='plan'&&V.v==='weekly'){app.innerHTML=weeklyView();return}
+  if(V.tab==='plan'&&V.v==='meals'){app.innerHTML=mealsView();wireMeals();return}
+  if(V.tab==='plan'&&V.v==='recipe'){app.innerHTML=recipeView(V.id);return}
   if(V.tab==='plan'&&V.v==='settings'){app.innerHTML=settings();wireSettings();return}
   if(V.tab==='plan'&&V.v==='item'){const x=S.items.find(i=>i.id===V.id);app.innerHTML=detail(x);wireDetail(x);return}
   if(V.tab==='plan'){app.innerHTML=planner();wirePlanner();return}
@@ -779,6 +814,7 @@ document.addEventListener('click',e=>{
   const hb=e.target.closest('[data-hold]');if(hb){V={tab:'news',v:'hold'};render();window.scrollTo(0,0);return}
   const tb=e.target.closest('[data-terms]');if(tb){startFlash(TERMS.units[0].cards.map((k,i)=>({c:TERMS,u:TERMS.units[0],k,id:'terms-'+i})),{v:'review'});go({tab:'learn',v:'flash'});return}
   const op=e.target.closest('[data-open]');if(op){V={tab:'plan',v:'item',id:op.dataset.open};render();window.scrollTo(0,0);return}
+  const rc=e.target.closest('[data-recipe]');if(rc){V={tab:'plan',v:'recipe',id:rc.dataset.recipe};render();window.scrollTo(0,0);return}
   const g2=e.target.closest('[data-go2]');if(g2){V={tab:'plan',v:g2.dataset.go2};render();window.scrollTo(0,0);return}
   const pt=e.target.closest('[data-pt]');if(pt){S.pt=pt.dataset.pt;save();render();return}
   const dy=e.target.closest('[data-day]');if(dy){V.pd=dy.dataset.day;render();return}
