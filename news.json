@@ -1,47 +1,47 @@
 {
- "date": "2026-12-10",
- "headline": "Fed hikes again and signals more in 2027; stocks shrug it off, then futures slip",
- "summary": "The Federal Reserve raised its key rate a quarter point to 4.00%-4.25% on Wednesday, its second hike this year, and its officials now pencil in two more increases in 2027. Stocks dropped more than 1% right after the decision but clawed all of it back, leaving the S&P 500 and Dow almost exactly flat while small caps and chipmakers rose. Micron jumped 11% as it became free to buy back stock at scale, while Microsoft fell 4%. November consumer prices came in right on forecast this morning at 3.7% a year, but stock futures are lower after Nvidia warned about the financial strain of the AI build-out.",
+ "date": "2026-12-11",
+ "headline": "Stocks have their worst day in weeks as inflation stays sticky and AI funding worries return",
+ "summary": "The S&P 500 fell 2.9% on Thursday and nearly 95% of its stocks declined, leaving the index about 10% below its record high. November consumer prices were up 3.7% from a year earlier, a day after the Fed raised rates and signaled more hikes in 2027. A pause at a big AI data center project in West Virginia revived fears that the AI building boom could run short of financing. Today the focus is Washington, where the Senate is set to vote on a stopgap bill before government funding runs out at the end of the day.",
  "markets": [
   {
    "name": "S&P 500",
-   "value": "7,258.07",
-   "change": "+0.01%"
+   "value": "7,046.57",
+   "change": "-2.91%"
   },
   {
    "name": "Dow",
-   "value": "50,735.17",
-   "change": "-0.01%"
+   "value": "49,148.59",
+   "change": "-3.13%"
   },
   {
    "name": "Nasdaq",
-   "value": "24,063.38",
-   "change": "+0.16%"
+   "value": "23,334.34",
+   "change": "-3.03%"
   },
   {
    "name": "Russell 2000",
-   "value": "2,734.85",
-   "change": "+0.68%"
-  },
-  {
-   "name": "S&P futures (early Thu)",
-   "value": "~7,220",
-   "change": "-0.6%"
+   "value": "2,653.03",
+   "change": "-2.99%"
   },
   {
    "name": "10-yr Treasury",
-   "value": "4.94%",
-   "change": "-0.07 pt"
+   "value": "4.93%",
+   "change": "-0.01 pt"
   },
   {
    "name": "WTI oil",
-   "value": "~$82",
-   "change": "little changed"
+   "value": "$81.40",
+   "change": "-0.7%"
+  },
+  {
+   "name": "Gold",
+   "value": "$3,713",
+   "change": "-2.3%"
   },
   {
    "name": "Bitcoin",
-   "value": "~$48,000",
-   "change": "-1.6% overnight"
+   "value": "$47,350",
+   "change": "-5.3%"
   }
  ],
  "sections": [
@@ -49,18 +49,25 @@
    "title": "The big picture",
    "items": [
     {
-     "headline": "Fed raises rates to 4.00%-4.25% and signals two more hikes in 2027",
-     "body": "The Fed voted unanimously to lift its benchmark rate by a quarter point, its second increase of 2026, to fight inflation that is still running near 3.8% on its preferred measure. Officials' projections now show at least two more hikes next year; three months ago the typical official expected none.\nChair Kevin Warsh said he does not think inflation has gotten worse, which suggests the Fed may not need to move more aggressively. The S&P 500 fell as much as 1.4% after the announcement before recovering to finish up less than a point, and the 10-year Treasury yield eased back under 5%.",
-     "why": "Higher rates make borrowing more expensive for companies and households and raise the bar for stock valuations, especially for high-priced growth stocks. A Fed that keeps hiking into 2027 is the main backdrop for markets right now.",
-     "source": "AP",
-     "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/09/wall-street-swings-sharply-interest"
+     "headline": "Inflation report gives the Fed no reason to stop hiking",
+     "body": "The consumer price index slipped 0.1% in November, helped by an 8.6% drop in gasoline prices, but prices were still up 3.7% from a year earlier. Core prices, which leave out food and energy, rose 0.2% for the month and 2.9% over the year, all in line with forecasts.\nThe report came a day after the Fed unanimously raised its key rate a quarter point to a range of 4% to 4.25% and signaled more hikes next year. Futures traders now see a high chance of another hike at the January meeting, and rate-sensitive stocks like banks and homebuilders were hit hard.",
+     "why": "Higher rates make borrowing more expensive for companies and households, and they make safer investments like bonds more attractive compared with stocks.",
+     "source": "AP / Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html"
     },
     {
-     "headline": "November inflation steady at 3.7%, matching forecasts",
-     "body": "Consumer prices dipped 0.1% in November from October as energy prices fell 4.6%, and the annual inflation rate held at 3.7%. Core prices, which leave out food and energy, rose 0.2% for the month and 2.9% from a year earlier.\nThe report landed exactly in line with economists' expectations, a day after the Fed's hike. Gas averaged about $3.82 a gallon, down from above $4 in October.",
-     "why": "An on-target report doesn't change the Fed's plan much. Cheaper gas helped the headline number, but prices are still rising broadly, which is why the Fed is still leaning toward more hikes.",
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
+     "headline": "A paused data center project rattles the AI trade",
+     "body": "Nscale, a British cloud company backed by Nvidia, said it would pause construction of its West Virginia data center campus while it sorts out project financing, and pushed its planned IPO into next year. The campus was being built to serve Anthropic.\nThe news hit companies tied to AI infrastructure spending. CoreWeave and Nebius fell sharply, and Nvidia dropped about 5% as it also digested a delayed quarterly filing that disclosed federal investigations.",
+     "why": "Much of the market's gain in recent years has rested on huge AI spending. Any sign that projects can't get funded raises doubts about how long that spending lasts.",
+     "source": "Quartz",
+     "url": "https://qz.com/dow-drops-1324-points-ai-buildout-inflation-121026"
+    },
+    {
+     "headline": "Government funding runs out tonight unless the Senate acts",
+     "body": "The House passed a stopgap bill on Wednesday, 344-74, that would fund most of the government through March 19. Senate Democrats blocked a procedural vote Wednesday night, and Majority Leader John Thune says the Senate will vote on the House bill today, Friday.\nIf nothing is signed by the end of the day, the government shuts down. Essential services continue, but federal pay and some services would be delayed.",
+     "why": "A shutdown adds uncertainty for markets and can delay government economic reports that investors and the Fed rely on.",
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/11/will-the-us-government-shut-down-heres-what-to-know"
     }
    ]
   },
@@ -68,18 +75,11 @@
    "title": "Stocks and sectors",
    "items": [
     {
-     "headline": "Chipmakers rally as Micron jumps 11%; software slides",
-     "body": "Micron closed at $739.08, up 11%, on the day a two-year limit on buybacks tied to its CHIPS Act funding expired. The board has already approved a repurchase program of about $35 billion. The Philadelphia semiconductor index rose 3.3%, with Western Digital, Arm and AMD each up about 5%.\nSoftware went the other way: Salesforce fell 4.7% and Microsoft dropped 4%, its worst day since June, after a report that U.S. officials are examining whether big cloud providers helped Chinese entities reach advanced AI technology.",
-     "why": "Money is rotating within tech: hardware makers with strong cash flow are being rewarded, while software companies face worries about AI competition and regulation.",
-     "source": "CEO Economy market close",
-     "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-09"
-    },
-    {
-     "headline": "Futures fall after Nvidia flags AI financing risks; Broadcom up, Adobe down",
-     "body": "Stock futures were down roughly 0.6% to 0.9% early Thursday. Nvidia, in a delayed quarterly filing, warned for the first time that its AI data center partners are struggling to raise money and secure land and power; one partner paused a West Virginia data center while it seeks financing. CEO Jensen Huang is due before the House Intelligence Committee today.\nBroadcom rose about 2% before the bell after raising its fiscal 2027 AI chip revenue forecast to $125 billion. Adobe fell about 6% after its 2027 revenue outlook came in below estimates.",
-     "why": "Nvidia's warning goes to the heart of the AI trade: if the companies building data centers can't get funding, chip demand could slow. Expect AI-related stocks to stay volatile.",
-     "source": "Reuters via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/wall-st-futures-slip-nvidia-121628923.html"
+     "headline": "A broad sell-off, with chips and AI names leading the way down",
+     "body": "All 11 S&P 500 sectors fell. The Philadelphia semiconductor index dropped about 4.6%, and Apple, Alphabet and Nvidia each lost more than $100 billion in market value. The VIX, Wall Street's fear gauge, jumped about 27% to above 26.\nBroadcom was a rare winner, rising after it reported a 245% jump in AI chip revenue to $22.3 billion and raised its outlook. Uranium Energy sank about 14% to a 52-week low after a wider-than-expected quarterly loss.",
+     "why": "When almost every stock falls together, it usually reflects worries about rates and the economy rather than problems at individual companies.",
+     "source": "AP / Pittsburgh Post-Gazette",
+     "url": "https://www.post-gazette.com/business/personal-finance/stock-market-today-december-10-2026-XGO4D5DCWLKS473K4BN6PA7RZA/"
     }
    ]
   },
@@ -87,30 +87,25 @@
    "title": "Defense, aerospace and manufacturing",
    "items": [
     {
-     "headline": "Pentagon awards: $5.35B for Abrams tanks, $3.95B for F-35 support, $16.1B engine-tech pool",
-     "body": "General Dynamics Land Systems won a $5.35 billion contract to build Abrams SEPv3 tanks through 2036. L3Harris received a $6 billion addition to a contract for radios and communications gear for foreign partners, and Lockheed Martin got a $3.95 billion modification for F-35 logistics support. Pratt & Whitney received $637.6 million for F135 engine core upgrade risk-reduction work.\nThe Air Force also named 58 companies, including GE, Honeywell, Lockheed, Northrop, RTX and Rolls-Royce, to a propulsion technology contract with a combined ceiling of $16.1 billion running to 2041.",
-     "why": "Large multiyear production awards like the Abrams deal give contractors predictable revenue for a decade. The propulsion pool's ceiling is large, but money is only spent as individual orders are placed.",
-     "source": "Department of War contracts via ClearanceJobs",
-     "url": "https://news.clearancejobs.com/2026/12/09/air-force-taps-58-companies-for-16-1-billion-propulsion-contract/"
+     "headline": "Caterpillar leads the Dow lower on data center exposure",
+     "body": "Caterpillar fell about 8%, the biggest decline in the Dow, because it was slated to supply power equipment for the paused Nscale campus. Data center power generation has been one of the fastest-growing parts of Caterpillar's business.",
+     "why": "Caterpillar is often read as a gauge of the industrial economy, and its AI-related orders had been a key reason for its rally this year.",
+     "source": "GSM Global News",
+     "url": "https://gsmglobalnews.com/article/d20261210-mktclose1.html"
     },
     {
-     "headline": "Boeing cuts about 2,500 commercial airplane jobs as 737 output lags",
-     "body": "Boeing began issuing layoff notices Wednesday to roughly 5% of its commercial airplane workforce, about 2,500 positions, according to Reuters. The company is still working to raise 737 MAX production to 47 jets a month in early 2027.",
-     "why": "Production rate is the key number for Boeing and its suppliers. Cutting jobs while trying to speed up output signals cost pressure and a slower ramp than planned.",
-     "source": "Quartz, citing Reuters",
-     "url": "https://qz.com/boeing-layoffs-commercial-airplane-jobs-737-output-120926"
-    }
-   ]
-  },
-  {
-   "title": "Around the world",
-   "items": [
+     "headline": "Navy extends Lockheed's F-35 support work in a $3.95 billion option",
+     "body": "The Navy exercised a $3.95 billion option for Lockheed Martin to keep supporting F-35 fighters used by the US military and international customers. The work covers maintenance, supply-chain management, logistics systems and pilot and maintainer training through December 2027.\nSeparately, the Pentagon's daily list included a $606 million Army contract to Carnegie Robotics for autonomous transport vehicles.",
+     "why": "Sustainment contracts like this give defense companies steady revenue for years after a plane is delivered.",
+     "source": "The Defense Post",
+     "url": "https://thedefensepost.com/2026/12/10/lockheed-f35-logistics-support"
+    },
     {
-     "headline": "Samsung to buy U.S. data center cooling firm Modexus for $14.5 billion",
-     "body": "Samsung Electronics agreed to buy Modexus, a Racine, Wisconsin, maker of cooling systems for AI data centers, for $14.5 billion. Modexus shares jumped 22.7%. Samsung's own stock fell 2.5% in Seoul, dragging South Korea's Kospi down 1.3%, while European markets rose.",
-     "why": "Cooling has become a bottleneck for AI data centers, and big chipmakers are paying up to own more of the supply chain.",
-     "source": "AP",
-     "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/09/wall-street-swings-sharply-interest"
+     "headline": "Air Force sets up a $16.1 billion engine research vehicle with 58 companies",
+     "body": "The Air Force finalized its Advanced Propulsion Acquisition Contract, a shared contract worth up to $16.1 billion through 2041. Awardees include GE Aerospace, RTX's Pratt & Whitney, Rolls-Royce, Honeywell, Boeing, Lockheed Martin and Northrop Grumman, plus startups such as Hermeus. Future work orders will be competed among them.",
+     "why": "The money isn't guaranteed to any one company, but it shows where the Air Force expects to spend on next-generation engines.",
+     "source": "Defence Blog",
+     "url": "https://defence-blog.com/u-s-air-force-finalizes-16-1-billion-engine-contract-with-58-companies"
     }
    ]
   },
@@ -118,38 +113,38 @@
    "title": "Crypto",
    "items": [
     {
-     "headline": "Bitcoin bounces back to around $50,000, then slips",
-     "body": "Bitcoin rebounded to around $50,000 on Wednesday after nearly falling to $41,000 over the weekend; it was about $97,000 earlier this year. It eased back below $48,000 overnight. Worries that AI could eventually break bitcoin's encryption and higher interest rates have weighed on it.",
-     "why": "Bitcoin has roughly halved this year, and higher rates tend to hurt speculative assets the most.",
-     "source": "AP",
-     "url": "https://www.dtnpf.com/agriculture/web/ag/news/world-policy/article/2026/12/09/wall-street-swings-sharply-interest"
+     "headline": "Bitcoin slides back below $48,000",
+     "body": "Bitcoin fell about 5% on Thursday to around $47,300, giving back Wednesday's brief push above $50,000. It is down more than 30% over the past month as higher rates weigh on riskier assets.",
+     "why": "Bitcoin tends to move with risk appetite, so it often falls hardest when rate expectations rise.",
+     "source": "AP / BNN Bloomberg",
+     "url": "https://www.bnnbloomberg.ca/markets/2026/12/10/us-markets-subdued-after-fed-signals-more-aggressive-stance-on-rates/"
     }
    ]
   }
  ],
  "watch": [
-  "How stocks digest the on-target CPI report at the open",
-  "Nvidia CEO Jensen Huang before the House Intelligence Committee today",
-  "Weekly jobless claims this morning, after November payrolls fell by 6,000",
-  "Oracle earnings Monday, Dec. 14, after the close",
-  "Micron earnings Thursday, Dec. 17"
+  "Friday: Senate vote on the House stopgap bill before government funding lapses at the end of the day",
+  "Monday, Dec. 15: US producer price index (wholesale inflation)",
+  "Tuesday, Dec. 16: US retail sales for November",
+  "Thursday, Dec. 17: Micron earnings after the close and the European Central Bank rate decision",
+  "January: next Fed meeting, where futures show a high chance of another hike"
  ],
  "terms": [
   {
-   "t": "Dot plot",
-   "d": "A chart of where each Fed official expects interest rates to be in coming years, used to gauge future rate moves."
+   "t": "Core inflation",
+   "d": "Price growth that leaves out food and energy, which swing a lot, to show the underlying trend."
   },
   {
-   "t": "Core CPI",
-   "d": "The consumer price index without food and energy, which swing a lot, so it shows the underlying inflation trend."
+   "t": "Continuing resolution",
+   "d": "A temporary bill that keeps the government funded at current levels until Congress passes a full budget."
   },
   {
-   "t": "Share buyback",
-   "d": "When a company uses its cash to buy its own stock, reducing the number of shares and usually supporting the price."
+   "t": "VIX",
+   "d": "An index that measures how much stock swings traders expect over the next month, often called Wall Street's fear gauge."
   },
   {
-   "t": "IDIQ contract",
-   "d": "A government contract that sets a maximum value and time period but orders the actual work in pieces as needed."
+   "t": "Sustainment contract",
+   "d": "A deal to maintain, repair and supply equipment such as aircraft after it has been delivered."
   }
  ]
 }
