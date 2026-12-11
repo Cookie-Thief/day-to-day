@@ -456,6 +456,10 @@ const KIND={task:'Task',event:'Event',note:'Note'};
 const KC={task:'#3b82f6',event:'#0ea5e9',note:'#64748b'};
 const fmtDay=d=>{if(!d)return '';if(d===day())return 'Today';if(d===addDays(1))return 'Tomorrow';if(d===addDays(-1))return 'Yesterday';return parseDay(d).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
 const fmtTime=t=>{if(!t)return '';const [h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+pad(m):'')+(h<12?' AM':' PM')};
+const shiftsOn=d=>{const w=parseDay(d).getDay();return (S.shifts||[]).filter(s=>(s.days||[]).includes(w))};
+const remsOn=d=>S.items.filter(x=>!x.done&&x.remind&&x.remind.length).flatMap(x=>x.remind.filter(r=>r.at&&r.at.slice(0,10)===d).map(r=>({t:r.at.slice(11,16),msg:r.msg,id:x.id})));
+const shiftRow=s=>`<div class="ev wk"><span class="tm">${esc(fmtTime(s.start))}</span><div class="it"><span class="kd" style="background:#64748b"></span><div class="tx"><div>${esc(s.label||'Work')}</div><div class="wh">${esc(fmtTime(s.start))} to ${esc(fmtTime(s.end))}${s.loc?' · '+esc(s.loc):''}</div></div></div></div>`;
+const remRow=r=>`<div class="ev rm"><span class="tm">${esc(fmtTime(r.t))}</span><div class="it"><span class="kd" style="background:transparent;border:2px solid var(--ac)"></span><div class="tx" data-open="${esc(r.id)}"><div>${esc(r.msg)}</div><div class="wh">Reminder</div></div></div></div>`;
 const when=x=>[fmtDay(x.date),fmtTime(x.time)].filter(Boolean).join(', ');
 const inbox=()=>S.items.filter(x=>!x.rev);
 const byWhen=(a,b)=>((a.date||'9')+(a.time||'99')).localeCompare((b.date||'9')+(b.time||'99'));
@@ -468,12 +472,13 @@ ${x.kind==='task'?`<button class="ck" data-act="done" aria-label="Mark done">${x
 <button class="del" data-act="del" aria-label="Delete">×</button></div>`}
 function planner(){
   const tab=S.pt,ib=inbox(),late=new Date().getHours()>=17;
-  const strip=[...Array(7)].map((_,i)=>{const d=addDays(i),dt=parseDay(d),n=S.items.filter(x=>x.date===d&&!x.done&&x.kind!=='note').length;return `<button class="dy ${V.pd===d?'on':''}" data-day="${d}"><small>${dt.toLocaleDateString(undefined,{weekday:'short'})}</small><b>${dt.getDate()}</b><i style="opacity:${n?1:0}"></i></button>`}).join('');
+  const strip=[...Array(7)].map((_,i)=>{const d=addDays(i),dt=parseDay(d),n=S.items.filter(x=>x.date===d&&!x.done&&x.kind!=='note').length+remsOn(d).length;return `<button class="dy ${V.pd===d?'on':''}" data-day="${d}"><small>${dt.toLocaleDateString(undefined,{weekday:'short'})}</small><b>${dt.getDate()}</b><i style="opacity:${n?1:0}"></i></button>`}).join('');
   let body='';
   if(tab==='today'){const sel=V.pd||day();
     const ev=S.items.filter(x=>x.kind==='event'&&x.date===sel).sort(byWhen);
     const tk=S.items.filter(x=>x.kind==='task'&&(x.date===sel||(sel===day()&&x.date&&x.date<day()&&!x.done))).sort(byWhen);
-    body=`<div class="strip">${strip}</div><h3 class="sh">Schedule · ${esc(fmtDay(sel))}</h3>${ev.length?ev.map(x=>`<div class="ev"><span class="tm">${esc(fmtTime(x.time)||'All day')}</span>${itemRow(x)}</div>`).join(''):'<p class="sub">No events.</p>'}
+    const rows=[...shiftsOn(sel).map(s=>({k:s.start,h:shiftRow(s)})),...remsOn(sel).map(r=>({k:r.t,h:remRow(r)})),...ev.map(x=>({k:x.time||'00:00',h:`<div class="ev"><span class="tm">${esc(fmtTime(x.time)||'All day')}</span>${itemRow(x)}</div>`}))].sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
+    body=`<div class="strip">${strip}</div><h3 class="sh">Schedule · ${esc(fmtDay(sel))}</h3>${rows.length?rows.map(r=>r.h).join(''):'<p class="sub">No events.</p>'}
 <h3 class="sh">Tasks</h3>${tk.length?tk.map(x=>itemRow(x)).join(''):'<p class="sub">Nothing due.</p>'}`}
   else if(tab==='up'){const all=S.items.filter(x=>x.kind!=='note'&&!x.done&&x.date&&x.date>=day()).sort(byWhen);const nod=S.items.filter(x=>x.kind==='task'&&!x.done&&!x.date);
     const g={};all.forEach(x=>(g[x.date]=g[x.date]||[]).push(x));
@@ -568,7 +573,7 @@ ${ib.length?`<button class="cont" data-tabgo="plan" data-pt2="inbox"><div><span>
 ${planCard()}${pfCard(false)}${weeklyCard()}
 ${needsYou().length?`<button class="cont" data-tabgo="plan" data-pt2="needs"><div><span>Claude has questions</span><b>${needsYou().length} item${needsYou().length>1?'s':''} need${needsYou().length>1?'':'s'} you</b></div><span class="go">→</span></button>`:''}
 <div class="hs"><h2>Coming up</h2><button class="lk" data-tabgo="plan">Calendar ›</button></div>
-${ev.length?ev.map(x=>`<div class="ev"><span class="tm">${esc(x.date===now?fmtTime(x.time)||'Today':fmtDay(x.date).replace(/,.*/,''))}</span>${itemRow(x)}</div>`).join(''):'<p class="sub">No events in the next 7 days.</p>'}
+${shiftsOn(now).map(shiftRow).join('')}${remsOn(now).filter(r=>r.t>=pad(new Date().getHours())+':'+pad(new Date().getMinutes())).map(remRow).join('')}${ev.length?ev.map(x=>`<div class="ev"><span class="tm">${esc(x.date===now?fmtTime(x.time)||'Today':fmtDay(x.date).replace(/,.*/,''))}</span>${itemRow(x)}</div>`).join(''):'<p class="sub">No events in the next 7 days.</p>'}
 <div class="hs"><h2>Tasks</h2></div>
 ${tk.length?tk.map(x=>itemRow(x)).join(''):'<p class="sub">Nothing urgent. Add “!” or “urgent” to flag a task as important.</p>'}
 <div class="hs"><h2>Markets today</h2><button class="lk" data-tabgo="news">All news ›</button></div>
@@ -653,7 +658,7 @@ function merge(rem){
   for(const x of S.items){const r=m[x.id];if(!r||(x.u||0)>=(r.u||0))m[x.id]=x}
   S.items=Object.values(m).filter(x=>!tomb[x.id]);S.tomb=tomb;
   S.claude=rem.claude||S.claude;S.projects=rem.projects||S.projects||[];S.lastReview=rem.lastReview||S.lastReview||0;
-  for(const k of ['plan','weekly','mynews'])if(rem[k])S[k]=rem[k];
+  for(const k of ['plan','weekly','mynews','shifts'])if(rem[k])S[k]=rem[k];
   if(rem.holdings&&(!S.holdings||(rem.holdings.at||0)>(S.holdings.at||0)))S.holdings=rem.holdings;
   if(rem.profile&&(!S.profile||(rem.profile.at||0)>(S.profile.at||0)))S.profile=rem.profile}
 
