@@ -1,1 +1,305 @@
-{"radar": [], "mfg": []}
+{
+ "radar": [
+  {
+   "id": "r4",
+   "title": "Detection: noise, thresholds and CFAR",
+   "lesson": [
+    [
+     "Noise sets the floor",
+     "Every receiver hears thermal noise of power N = kTBF. At room temperature kT is −174 dBm per hertz, so a 1 MHz receiver with a 3 dB noise figure sits at about −111 dBm. An echo must stand clear of that floor to be seen.",
+     "Wider bandwidth and worse noise figure raise the floor."
+    ],
+    [
+     "A threshold is a bet",
+     "The detector declares a target whenever the signal crosses a threshold. Set it low and you catch weak targets but get false alarms from noise; set it high and false alarms vanish but weak targets slip by.",
+     "Pd and Pfa trade against each other through the threshold."
+    ],
+    [
+     "Add pulses together",
+     "Coherently adding N pulses grows the signal N times faster than the noise power, a gain of 10·log₁₀(N) dB. Sixteen pulses buy 12 dB, which lets the radar see much weaker or farther targets.",
+     "Integration trades time on target for sensitivity."
+    ],
+    [
+     "CFAR: a threshold that adapts",
+     "Real noise and clutter change from place to place, so a fixed threshold either floods with false alarms or goes blind. Cell-averaging CFAR estimates the local noise from neighbouring range cells and scales the threshold to match.",
+     "CFAR keeps the false alarm rate constant."
+    ]
+   ],
+   "deep": [
+    {
+     "h": "Thermal noise and the noise floor",
+     "p": [
+      "Any resistor or receiver above absolute zero produces random voltage from the thermal motion of electrons. Its available power is N = k·T·B, where k is Boltzmann's constant (1.38 × 10⁻²³ J/K), T the temperature in kelvin and B the receiver bandwidth in hertz. At the reference temperature of 290 K, kT is 4.0 × 10⁻²¹ W/Hz, which engineers remember as −174 dBm/Hz.",
+      "Real receivers add their own noise on top. The noise figure F (in dB) says how much worse the receiver is than an ideal one at 290 K, so the noise floor referred to the input is −174 dBm + 10·log₁₀(B) + F. The bandwidth is usually matched to the pulse: roughly B ≈ 1/τ, so short pulses force a wide bandwidth and a higher floor. That is one more reason pulse compression matters: it keeps bandwidth for resolution while the long pulse keeps energy."
+     ],
+     "ex": "B = 1 MHz, F = 3 dB: 10·log₁₀(10⁶) = 60 dB, so N = −174 + 60 + 3 = −111 dBm (about 8 × 10⁻¹⁵ W). An echo of −98 dBm is then 13 dB above the floor, roughly what a single pulse needs for reliable detection."
+    },
+    {
+     "h": "Probability of detection and false alarm",
+     "p": [
+      "After the matched filter, the radar takes the magnitude (or magnitude squared) of the signal in each range cell and compares it to a threshold. Noise alone occasionally exceeds it: that is a false alarm, and its chance in one cell is Pfa. A real target pushes the value up; the chance it crosses is Pd.",
+      "For Gaussian receiver noise passed through a square-law detector, the noise power in a cell follows an exponential distribution, so Pfa = exp(−T/Pn), where T is the threshold and Pn the mean noise power. Solving, T/Pn = ln(1/Pfa). Typical search radars use Pfa between 10⁻⁴ and 10⁻⁸, because the radar makes an enormous number of decisions: roughly one per range cell per pulse, which for a 1 MHz bandwidth is about a million per second. At Pfa = 10⁻⁶ that is still about one false alarm per second, which later tracking logic must reject.",
+      "How much signal-to-noise ratio is needed depends on both numbers. For a steady (non-fluctuating) target, a single pulse needs about 13 dB SNR for Pd = 0.9 at Pfa = 10⁻⁶. Fluctuating targets, modelled by the Swerling cases, need several dB more for the same Pd because the echo sometimes fades."
+     ],
+     "ex": "Pfa = 10⁻⁶: T/Pn = ln(10⁶) = 13.8, which is 10·log₁₀(13.8) = 11.4 dB above the mean noise power. Relaxing to Pfa = 10⁻⁴ lowers it to ln(10⁴) = 9.2, or 9.6 dB."
+    },
+    {
+     "h": "The matched filter",
+     "p": [
+      "The receiver filter that gives the highest possible peak SNR for a known pulse in white noise is the matched filter: its impulse response is the time-reversed copy of the transmitted waveform. In practice this is a correlation of the received signal against a stored replica, which is exactly the operation that performs pulse compression on a chirp.",
+      "A useful result is that the peak SNR at the matched filter output depends only on the pulse energy E divided by the noise spectral density N₀, not on the pulse shape. Doubling the pulse length at the same peak power doubles the energy and adds 3 dB of SNR, whatever the modulation. Waveform design therefore decides resolution and sidelobes, while energy decides sensitivity."
+     ]
+    },
+    {
+     "h": "Integrating many pulses",
+     "p": [
+      "A radar usually keeps its beam on a target for many pulses. If the radar keeps phase coherence, it can add the complex returns: the target adds in phase, N times in voltage (N² in power), while noise adds randomly, N times in power. The SNR gain is therefore N, or 10·log₁₀(N) dB. The FFT used in pulse-Doppler processing does exactly this, one Doppler bin at a time.",
+      "Non-coherent integration adds magnitudes after detection, which is simpler and tolerates phase wander, but it gains less than N, especially when single-pulse SNR is low. Either way, integration costs time on target: a search radar must balance dwell time against how quickly it revisits each beam position. In the radar range equation, the required SNR drops by the integration gain, so range grows by the fourth root of that gain."
+     ],
+     "ex": "16 pulses coherently: 10·log₁₀(16) = 12.0 dB. The required single-pulse SNR falls from about 13 dB to about 1 dB. Since range scales with SNR^(1/4), detection range improves by 10^(1.2/4) = 2.0 times."
+    },
+    {
+     "h": "Cell-averaging CFAR",
+     "p": [
+      "The noise level in a real radar is not fixed. Rain, sea clutter, jamming and receiver gain changes shift it by tens of dB. A fixed threshold set for quiet conditions floods the display with false alarms in rain; one set for rain goes blind in clear air. Constant false alarm rate (CFAR) processing solves this by estimating the noise locally.",
+      "In cell-averaging CFAR (CA-CFAR), the cell under test sits in the middle of a sliding window. A few guard cells on each side are skipped, so a target's own energy spilling into neighbours does not raise its threshold. The remaining N reference cells are averaged to estimate the noise power, and the threshold is that estimate times a multiplier α. For a square-law detector in exponential noise, α = N·(Pfa^(−1/N) − 1).",
+      "Because the estimate itself is noisy, CA-CFAR needs a slightly higher threshold than an ideal detector that knew the noise exactly. This CFAR loss is typically 1 to 2 dB with 16 to 32 reference cells and shrinks as N grows, but a larger window adapts more slowly to changes in clutter."
+     ],
+     "ex": "N = 16, Pfa = 10⁻⁶: Pfa^(−1/16) = 10^(0.375) = 2.37, so α = 16 × 1.37 = 21.9, or 13.4 dB. An ideal detector would use 11.4 dB, so the CFAR loss is about 2 dB."
+    },
+    {
+     "h": "When CA-CFAR fails, and what comes next",
+     "p": [
+      "Cell averaging assumes the reference cells hold only noise. Two common situations break that. When two targets are close together, the second one lands in the first one's reference window, inflates the noise estimate and can mask it. At a clutter edge, such as the boundary of a rainstorm or a coastline, the window straddles quiet and noisy regions, causing false alarms just inside the clutter or missed targets just outside it.",
+      "Variants address these. Greatest-of CFAR (GO-CFAR) averages the leading and lagging halves separately and uses the larger, which controls false alarms at clutter edges. Smallest-of CFAR (SO-CFAR) uses the smaller, which helps resolve closely spaced targets. Ordered-statistic CFAR (OS-CFAR) sorts the reference cells and uses one rank, such as the 75th percentile, so a few strong interferers do not drag the estimate up.",
+      "Cells that cross the threshold become detections. Adjacent detections from one target are merged into a single plot with a refined range, angle and Doppler estimate, and those plots feed the tracker, the subject of the next unit."
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "kT at 290 K",
+     "−174 dBm/Hz (4.0 × 10⁻²¹ W/Hz)"
+    ],
+    [
+     "Noise floor",
+     "−174 dBm + 10·log₁₀(B) + NF"
+    ],
+    [
+     "Pfa for square-law detector",
+     "Pfa = exp(−T/Pn), so T/Pn = ln(1/Pfa)"
+    ],
+    [
+     "Coherent integration gain",
+     "10·log₁₀(N) dB for N pulses"
+    ],
+    [
+     "CA-CFAR multiplier",
+     "α = N·(Pfa^(−1/N) − 1)"
+    ],
+    [
+     "Guard cells",
+     "Cells next to the test cell left out of the noise average so the target doesn't raise its own threshold"
+    ]
+   ],
+   "quiz": [
+    {
+     "t": "num",
+     "q": "A receiver has 2 MHz bandwidth and a 4 dB noise figure. What is its noise floor, in dBm?",
+     "v": -107,
+     "tol": 0.5,
+     "w": "10·log₁₀(2 × 10⁶) = 63 dB. N = −174 + 63 + 4 = −107 dBm."
+    },
+    {
+     "t": "num",
+     "q": "How much SNR gain, in dB, does coherently integrating 32 pulses give?",
+     "v": 15.05,
+     "tol": 0.1,
+     "w": "10·log₁₀(32) = 15.05 dB."
+    },
+    {
+     "t": "mc",
+     "q": "Lowering the detection threshold will…",
+     "o": [
+      "Raise both Pd and Pfa",
+      "Raise Pd and lower Pfa",
+      "Lower both Pd and Pfa",
+      "Change neither; only SNR matters"
+     ],
+     "a": 0,
+     "w": "A lower bar is crossed more often by both targets and noise."
+    },
+    {
+     "t": "mc",
+     "q": "Two aircraft fly close together and CA-CFAR detects only one. The most likely cause is…",
+     "o": [
+      "The second aircraft sits in the first one's reference cells and raises the threshold",
+      "Coherent integration cancelled one return",
+      "The noise figure is too low",
+      "The guard cells were too few"
+     ],
+     "a": 0,
+     "w": "This is target masking. SO-CFAR or OS-CFAR handle it better."
+    },
+    {
+     "t": "txt",
+     "q": "What does the acronym CFAR stand for?",
+     "acc": [
+      "constant false alarm rate",
+      "constant false-alarm rate"
+     ],
+     "w": "Constant false alarm rate: the threshold adapts so Pfa stays fixed as noise changes."
+    }
+   ]
+  }
+ ],
+ "mfg": [
+  {
+   "id": "m4",
+   "title": "GD&T in depth",
+   "lesson": [
+    [
+     "Why plus-minus isn't enough",
+     "Coordinate ± tolerances make square zones, stack up errors from edge to edge and never say which surface to measure from. GD&T (ASME Y14.5) defines each feature's allowed zone relative to stated datums.",
+     "GD&T says what matters and how to measure it."
+    ],
+    [
+     "Datums pin the part down",
+     "A part has six degrees of freedom. The primary datum surface touches at least 3 points, the secondary 2 and the tertiary 1, locking all six. Every measurement then starts from that frame.",
+     "3-2-1 locks six degrees of freedom."
+    ],
+    [
+     "Position uses a round zone",
+     "A position tolerance of Ø0.2 lets the hole's axis sit anywhere in a 0.2 mm diameter cylinder around true position. A round zone holding the same parts gives 57% more area than the square zone it replaces.",
+     "Round zones accept good parts that ± rejects."
+    ],
+    [
+     "MMC gives bonus tolerance",
+     "At maximum material condition (smallest hole, largest pin) fit is tightest. Specify position at MMC and, as the hole grows toward its largest size, the position tolerance grows by the same amount.",
+     "Bonus = how far the feature has departed from MMC."
+    ]
+   ],
+   "deep": [
+    {
+     "h": "The feature control frame",
+     "p": [
+      "Every GD&T callout is a feature control frame, a box read left to right. The first cell holds the geometric characteristic symbol. The second holds the tolerance: a Ø in front means the zone is cylindrical, and a material condition modifier such as Ⓜ (MMC) or Ⓛ (LMC) may follow. The remaining cells name datum references in order of precedence: primary, secondary, tertiary.",
+      "Dimensions that locate a toleranced feature are basic dimensions, shown in a box. A basic dimension is the theoretically exact distance to true position; it carries no tolerance of its own. All the allowed variation lives in the feature control frame, which is what stops tolerances stacking up across a chain of dimensions."
+     ]
+    },
+    {
+     "h": "The twelve characteristics",
+     "p": [
+      "ASME Y14.5-2018 groups its characteristics into five families. Form controls the shape of a feature on its own and never uses a datum: straightness, flatness, circularity and cylindricity. Orientation controls angle to a datum but not location: parallelism, perpendicularity and angularity. Location is position. Profile, of a line or of a surface, can control size, form, orientation and location all at once and is the most versatile tool for complex shapes. Runout, circular or total, controls surfaces of revolution relative to a datum axis and is checked by rotating the part with a dial indicator.",
+      "The 2009 standard had fourteen symbols; the 2018 edition removed concentricity and symmetry because they were hard to inspect and could almost always be replaced with position, profile or runout. You will still meet them on older drawings.",
+      "Size itself is governed by Rule #1, the envelope principle: unless stated otherwise, a feature of size must have perfect form at MMC. A shaft at its largest allowed diameter must be perfectly straight; as it shrinks, it may bend by up to the amount it shrank. ISO drawings default to the opposite, the independency principle of ISO 8015, which is one of the biggest traps when reading drawings from different countries."
+     ]
+    },
+    {
+     "h": "Datums and the datum reference frame",
+     "p": [
+      "A datum feature is a real surface on the part; the datum is the theoretically perfect plane, axis or point simulated from it by inspection equipment such as a granite surface plate, a gauge pin or a chuck. The three mutually perpendicular planes together form the datum reference frame.",
+      "Order of precedence matters. The primary datum is the surface the part rests on first, so it should be the most stable functional surface, usually the one that mounts against the mating part. Choosing datums that mirror how the part is actually assembled is the single most important GD&T design decision, because the drawing then measures what actually affects function.",
+      "Datum features can themselves be features of size, like a bore. Then the datum is the axis of the bore, simulated by the largest pin that fits (or the smallest ring for a shaft)."
+     ]
+    },
+    {
+     "h": "Position: converting from plus-minus",
+     "p": [
+      "With coordinate tolerancing, ±0.1 mm in X and Y makes a 0.2 × 0.2 mm square zone. But the corner of that square is farther from the centre than its sides: 0.141 mm. A hole off by 0.14 mm diagonally is accepted, while one off by 0.11 mm straight along X is rejected, even though it is closer to true position. Function, such as whether a bolt fits, depends only on the distance from true position, so a circular zone makes more sense.",
+      "The circle that passes through the square's corners has diameter 2·√(Δx² + Δy²). Using it keeps every part the old tolerance accepted and adds the parts in the circle outside the square, about 57% more area. When inspecting, a measured hole's position deviation as a diameter is 2·√(Δx² + Δy²) from true position."
+     ],
+     "ex": "Old drawing: ±0.1 in X and Y. Equivalent position zone: 2 × √(0.1² + 0.1²) = Ø0.283. A hole measured at Δx = 0.12, Δy = 0.05 deviates by 2 × √(0.0144 + 0.0025) = 2 × 0.130 = Ø0.26, inside Ø0.283, so it passes, although ± tolerancing would have rejected it for X."
+    },
+    {
+     "h": "MMC, bonus tolerance and virtual condition",
+     "p": [
+      "Maximum material condition is the size where the part holds the most material: the smallest hole, the largest pin. That is the worst case for assembly. When a hole is larger than MMC, it can move off position and still clear a bolt. Specifying position at MMC lets inspection add that extra room, called bonus tolerance, to the stated position tolerance. Total allowed position = stated tolerance + (actual size − MMC size), for a hole.",
+      "Virtual condition is the worst-case boundary the feature generates: for a hole, MMC size minus the position tolerance; for a pin, MMC size plus the tolerance. It is the size of the fixed functional gauge pin that checks the hole, which is why MMC callouts are popular in production: a simple go gauge tests size and position together.",
+      "Use RFS (regardless of feature size, the default with no modifier) when position matters for something other than clearance, such as balance, seal compression or a press fit, where bonus tolerance would hurt function."
+     ],
+     "ex": "Hole Ø10.0–10.2, position Ø0.1 Ⓜ. At Ø10.0 the allowed position is Ø0.1. A hole measured at Ø10.15 gets 0.15 bonus, so Ø0.25 is allowed. Virtual condition = 10.0 − 0.1 = Ø9.9, so a Ø9.9 gauge pin at true position checks it."
+    },
+    {
+     "h": "Fastener formulas: tolerancing a bolted joint",
+     "p": [
+      "GD&T gives two quick formulas for clearance holes. In a floating fastener joint, a bolt passes through clearance holes in both parts and is held by a nut. Each part's position tolerance at MMC can be T = H − F, where H is the hole's MMC (smallest) diameter and F the fastener's MMC (largest) diameter.",
+      "In a fixed fastener joint, one part has a threaded hole or press-fit stud, so the fastener cannot move there. The clearance must be shared: T₁ + T₂ = H − F, often split evenly. If the threaded hole is short and the mating part is thick, add a projected tolerance zone Ⓟ so the zone extends above the threaded hole, where a tilted stud would actually collide with the mating part.",
+      "These formulas guarantee assembly in the worst case, with every feature at MMC and at the edge of its zone. Because most parts are not at that worst case, MMC also gives production real extra room without risking fit."
+     ],
+     "ex": "M6 bolt (F = 6.0) through Ø6.6 clearance holes in two plates with a nut: T = 6.6 − 6.0 = Ø0.6 for each plate. If one plate is tapped instead, T₁ + T₂ = 0.6, for example Ø0.3 each."
+    }
+   ],
+   "cards": [
+    [
+     "Datum reference frame",
+     "Three perpendicular planes set by primary (3 points), secondary (2) and tertiary (1) datums"
+    ],
+    [
+     "Basic dimension",
+     "Boxed, theoretically exact; its tolerance lives in the feature control frame"
+    ],
+    [
+     "Rule #1 (envelope principle)",
+     "Perfect form at MMC unless stated otherwise"
+    ],
+    [
+     "Position zone from ± tolerance",
+     "Ø = 2·√(Δx² + Δy²)"
+    ],
+    [
+     "Virtual condition of a hole",
+     "MMC size − position tolerance at MMC"
+    ],
+    [
+     "Floating fastener formula",
+     "T = H − F"
+    ]
+   ],
+   "quiz": [
+    {
+     "t": "num",
+     "q": "Hole Ø12.0–12.3 with position Ø0.2 at MMC. The hole measures Ø12.18. What position tolerance is allowed, in mm (diameter)?",
+     "v": 0.38,
+     "tol": 0.005,
+     "w": "Bonus = 12.18 − 12.0 = 0.18. Allowed = 0.2 + 0.18 = Ø0.38."
+    },
+    {
+     "t": "num",
+     "q": "A hole sits 0.06 mm off in X and 0.08 mm off in Y from true position. What is its position deviation as a diameter, in mm?",
+     "v": 0.2,
+     "tol": 0.005,
+     "w": "2 × √(0.06² + 0.08²) = 2 × 0.10 = Ø0.20."
+    },
+    {
+     "t": "num",
+     "q": "Floating fastener: Ø8.4 minimum clearance holes, Ø8.0 bolts. What position tolerance at MMC can each part get, in mm?",
+     "v": 0.4,
+     "tol": 0.005,
+     "w": "T = H − F = 8.4 − 8.0 = Ø0.4."
+    },
+    {
+     "t": "mc",
+     "q": "Which control never uses a datum reference?",
+     "o": [
+      "Flatness",
+      "Perpendicularity",
+      "Position",
+      "Total runout"
+     ],
+     "a": 0,
+     "w": "Flatness is a form control: it judges a surface only against itself."
+    },
+    {
+     "t": "txt",
+     "q": "The primary datum feature must contact the simulator at a minimum of how many points? (number)",
+     "acc": [
+      "3",
+      "three"
+     ],
+     "w": "Three points define a plane and remove three degrees of freedom."
+    }
+   ]
+  }
+ ]
+}
