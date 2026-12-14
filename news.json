@@ -1,47 +1,47 @@
 {
- "date": "2026-12-11",
- "headline": "Stocks have their worst day in weeks as inflation stays sticky and AI funding worries return",
- "summary": "The S&P 500 fell 2.9% on Thursday and nearly 95% of its stocks declined, leaving the index about 10% below its record high. November consumer prices were up 3.7% from a year earlier, a day after the Fed raised rates and signaled more hikes in 2027. A pause at a big AI data center project in West Virginia revived fears that the AI building boom could run short of financing. Today the focus is Washington, where the Senate is set to vote on a stopgap bill before government funding runs out at the end of the day.",
+ "date": "2026-12-14",
+ "headline": "Chip stocks steady the market after a rough week as oil drops 6% on Iran peace hopes",
+ "summary": "The S&P 500 edged up 0.3% on Friday after Thursday's 2.9% plunge, as Broadcom's strong AI outlook pulled chip stocks higher and the Nasdaq gained 1.1%. Oil fell about 6% to its lowest level since August on hopes of de-escalation with Iran, which hit energy stocks but lifted airlines and pulled Treasury yields lower. Even so, all four major indexes lost between 2.5% and 4.6% for the week. US stock futures pointed higher early Monday, and this week brings Oracle and Micron earnings, wholesale inflation and retail sales data, and rate decisions from the European Central Bank, the Bank of England and the Bank of Japan.",
  "markets": [
   {
    "name": "S&P 500",
-   "value": "7,046.57",
-   "change": "-2.91%"
+   "value": "7,066.17",
+   "change": "+0.28%"
   },
   {
    "name": "Dow",
-   "value": "49,148.59",
-   "change": "-3.13%"
+   "value": "48,993.88",
+   "change": "-0.31%"
   },
   {
    "name": "Nasdaq",
-   "value": "23,334.34",
-   "change": "-3.03%"
+   "value": "23,587.96",
+   "change": "+1.09%"
   },
   {
    "name": "Russell 2000",
-   "value": "2,653.03",
-   "change": "-2.99%"
+   "value": "2,646.16",
+   "change": "-0.26%"
   },
   {
    "name": "10-yr Treasury",
-   "value": "4.93%",
-   "change": "-0.01 pt"
+   "value": "4.88%",
+   "change": "-0.10 pt (week)"
   },
   {
    "name": "WTI oil",
-   "value": "$81.40",
-   "change": "-0.7%"
+   "value": "$77.20",
+   "change": "-5.75%"
   },
   {
    "name": "Gold",
-   "value": "$3,713",
-   "change": "-2.3%"
+   "value": "$3,745",
+   "change": "-0.01%"
   },
   {
    "name": "Bitcoin",
-   "value": "$47,350",
-   "change": "-5.3%"
+   "value": "$46,870",
+   "change": "-1.5%"
   }
  ],
  "sections": [
@@ -49,25 +49,18 @@
    "title": "The big picture",
    "items": [
     {
-     "headline": "Inflation report gives the Fed no reason to stop hiking",
-     "body": "The consumer price index slipped 0.1% in November, helped by an 8.6% drop in gasoline prices, but prices were still up 3.7% from a year earlier. Core prices, which leave out food and energy, rose 0.2% for the month and 2.9% over the year, all in line with forecasts.\nThe report came a day after the Fed unanimously raised its key rate a quarter point to a range of 4% to 4.25% and signaled more hikes next year. Futures traders now see a high chance of another hike at the January meeting, and rate-sensitive stocks like banks and homebuilders were hit hard.",
-     "why": "Higher rates make borrowing more expensive for companies and households, and they make safer investments like bonds more attractive compared with stocks.",
-     "source": "AP / Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214633896.html"
+     "headline": "Wall Street halts a global sell-off, but still posts a losing week",
+     "body": "The S&P 500 rose 19.60 points, or 0.3%, to 7,066.17 on Friday, a day after its 2.9% drop. The Nasdaq composite climbed 1.1% to 23,587.96, while the Dow fell 154.71 points, or 0.3%, to 48,993.88 and the Russell 2000 slipped 0.3%.\nFor the week, the S&P 500 lost 3.2%, the Dow 3.5%, the Nasdaq 2.5% and small-company stocks 4.6%. Easing oil prices and a pause in the selling of AI data-center stocks helped steady things. Early Monday, S&P 500 futures were up about 0.7%.",
+     "why": "Thursday's drop came after sticky November inflation and a Fed rate hike; a one-day bounce doesn't erase that, so this week's inflation data matters a lot for where stocks go next.",
+     "source": "AP",
+     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12112026-nid11122026/"
     },
     {
-     "headline": "A paused data center project rattles the AI trade",
-     "body": "Nscale, a British cloud company backed by Nvidia, said it would pause construction of its West Virginia data center campus while it sorts out project financing, and pushed its planned IPO into next year. The campus was being built to serve Anthropic.\nThe news hit companies tied to AI infrastructure spending. CoreWeave and Nebius fell sharply, and Nvidia dropped about 5% as it also digested a delayed quarterly filing that disclosed federal investigations.",
-     "why": "Much of the market's gain in recent years has rested on huge AI spending. Any sign that projects can't get funded raises doubts about how long that spending lasts.",
-     "source": "Quartz",
-     "url": "https://qz.com/dow-drops-1324-points-ai-buildout-inflation-121026"
-    },
-    {
-     "headline": "Government funding runs out tonight unless the Senate acts",
-     "body": "The House passed a stopgap bill on Wednesday, 344-74, that would fund most of the government through March 19. Senate Democrats blocked a procedural vote Wednesday night, and Majority Leader John Thune says the Senate will vote on the House bill today, Friday.\nIf nothing is signed by the end of the day, the government shuts down. Essential services continue, but federal pay and some services would be delayed.",
-     "why": "A shutdown adds uncertainty for markets and can delay government economic reports that investors and the Fed rely on.",
-     "source": "Al Jazeera",
-     "url": "https://www.aljazeera.com/news/2026/12/11/will-the-us-government-shut-down-heres-what-to-know"
+     "headline": "Oil sinks about 6% to its lowest since August on Iran de-escalation hopes",
+     "body": "US crude (WTI) settled at $77.20 a barrel on Friday, down $4.71 or 5.75%, and Brent fell 6% to $84.77. Both lost more than 7% for the week.\nTraders pointed to growing hopes of de-escalation with Iran, including a US House vote restricting military involvement there, plus rising US inventories. Oil bounced about 1% early Monday. Cheaper oil helped push the 10-year Treasury yield down about 10 basis points for the week, to roughly 4.9%.",
+     "why": "Lower energy prices ease inflation pressure, which could make it easier for the Fed to slow its rate hikes, but they hurt oil producers.",
+     "source": "EnergyNow / AP",
+     "url": "https://energynow.ca/2026/12/closing-the-week-oil-prices-plunge-on-iran-peace-hopes-wti-and-brent-lose-more-than-7-for-the-week/"
     }
    ]
   },
@@ -75,11 +68,18 @@
    "title": "Stocks and sectors",
    "items": [
     {
-     "headline": "A broad sell-off, with chips and AI names leading the way down",
-     "body": "All 11 S&P 500 sectors fell. The Philadelphia semiconductor index dropped about 4.6%, and Apple, Alphabet and Nvidia each lost more than $100 billion in market value. The VIX, Wall Street's fear gauge, jumped about 27% to above 26.\nBroadcom was a rare winner, rising after it reported a 245% jump in AI chip revenue to $22.3 billion and raised its outlook. Uranium Energy sank about 14% to a 52-week low after a wider-than-expected quarterly loss.",
-     "why": "When almost every stock falls together, it usually reflects worries about rates and the economy rather than problems at individual companies.",
-     "source": "AP / Pittsburgh Post-Gazette",
-     "url": "https://www.post-gazette.com/business/personal-finance/stock-market-today-december-10-2026-XGO4D5DCWLKS473K4BN6PA7RZA/"
+     "headline": "Broadcom jumps 8.7% and leads a chip rebound",
+     "body": "Broadcom rose 8.7% to about $350.80 after an upbeat outlook for its AI chip sales, and it was the single biggest force lifting the S&P 500. Other chip stocks recovered part of Thursday's losses, pushing the Nasdaq up 1.1%. Industrials led sector gains while utilities lagged.\nThe moves came after a week of worries about how AI data centers will be financed, including news that Nscale paused construction of a data center.",
+     "why": "Chipmakers have driven much of the market's gains, so whether AI spending holds up is one of the biggest questions for stocks right now.",
+     "source": "Motley Fool / AP",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-nearly-9-as-nasdaq-bounces-but-dow-slips/"
+    },
+    {
+     "headline": "Airlines soar and oil companies slump as crude falls",
+     "body": "United Airlines rose 10.8% as airlines rallied on cheaper fuel, while Chevron fell 5.5% along with other energy stocks. Dell dropped 8.9% after reports of supply-chain changes.\nOracle reports quarterly results after the close today. Its stock closed Friday at $97.18, roughly half its level at the end of 2025, amid concerns about the debt it is taking on to build AI data centers, and options traders are pricing in a move of about 15% either way.",
+     "why": "Fuel is one of an airline's largest costs, so oil swings move these stocks sharply in opposite directions.",
+     "source": "Motley Fool / Admiral Markets",
+     "url": "https://admiralmarkets.com/analytics/traders-blog/oracle-earnings-preview-14-december-2026"
     }
    ]
   },
@@ -87,25 +87,30 @@
    "title": "Defense, aerospace and manufacturing",
    "items": [
     {
-     "headline": "Caterpillar leads the Dow lower on data center exposure",
-     "body": "Caterpillar fell about 8%, the biggest decline in the Dow, because it was slated to supply power equipment for the paused Nscale campus. Data center power generation has been one of the fastest-growing parts of Caterpillar's business.",
-     "why": "Caterpillar is often read as a gauge of the industrial economy, and its AI-related orders had been a key reason for its rally this year.",
-     "source": "GSM Global News",
-     "url": "https://gsmglobalnews.com/article/d20261210-mktclose1.html"
+     "headline": "SpaceX, Anduril and Palantir win Pentagon contest to command drone fleets",
+     "body": "The Defense Department named SpaceX, Anduril and Palantir winners of its Autonomous Vehicle Orchestrator challenge on Friday. The contest, run by the Defense Innovation Unit, the Defense Autonomous Warfare Group and the Navy, asked companies to show how one operator could command a mixed fleet of drones by voice or text.\nThe program set aside up to $100 million in awards; individual contract values weren't disclosed. More than 200 entries were reviewed, with live tests on unmanned boats, and winners get prototype contracts to keep developing the software.",
+     "why": "It shows the Pentagon steering money toward software that lets a few people run many cheap drones, a fast-growing part of defense spending.",
+     "source": "Dallas Express via Yahoo / DroneXL",
+     "url": "https://www.yahoo.com/news/politics/articles/one-person-command-fleet-drones-120008462.html"
     },
     {
-     "headline": "Navy extends Lockheed's F-35 support work in a $3.95 billion option",
-     "body": "The Navy exercised a $3.95 billion option for Lockheed Martin to keep supporting F-35 fighters used by the US military and international customers. The work covers maintenance, supply-chain management, logistics systems and pilot and maintainer training through December 2027.\nSeparately, the Pentagon's daily list included a $606 million Army contract to Carnegie Robotics for autonomous transport vehicles.",
-     "why": "Sustainment contracts like this give defense companies steady revenue for years after a plane is delivered.",
-     "source": "The Defense Post",
-     "url": "https://thedefensepost.com/2026/12/10/lockheed-f35-logistics-support"
-    },
+     "headline": "Pentagon awards about $1.5 billion in contracts, led by robots and F-16 hardware",
+     "body": "Carnegie Robotics won $605.7 million from the Army for autonomous transport vehicles. BAE Systems won $421 million for identification friend-or-foe hardware for F-16 Block 40/42 jets, with work running to 2037. KBR won $305.6 million to integrate an aviation information system into HH-60M Black Hawks, and Tec-Masters won $200 million for Army concept experimentation.\nOn the manufacturing side, November industrial production and factory capacity use come out Wednesday.",
+     "why": "Big, long contracts like these give contractors years of predictable revenue, and the industrial production report shows how US factories are holding up with higher rates.",
+     "source": "Yahoo News / Defense Department",
+     "url": "https://www.yahoo.com/news/politics/articles/pentagon-awards-1-5-billion-000719486.html"
+    }
+   ]
+  },
+  {
+   "title": "Around the world",
+   "items": [
     {
-     "headline": "Air Force sets up a $16.1 billion engine research vehicle with 58 companies",
-     "body": "The Air Force finalized its Advanced Propulsion Acquisition Contract, a shared contract worth up to $16.1 billion through 2041. Awardees include GE Aerospace, RTX's Pratt & Whitney, Rolls-Royce, Honeywell, Boeing, Lockheed Martin and Northrop Grumman, plus startups such as Hermeus. Future work orders will be competed among them.",
-     "why": "The money isn't guaranteed to any one company, but it shows where the Air Force expects to spend on next-generation engines.",
-     "source": "Defence Blog",
-     "url": "https://defence-blog.com/u-s-air-force-finalizes-16-1-billion-engine-contract-with-58-companies"
+     "headline": "Tokyo rallies 1.9% and a big week for central banks begins",
+     "body": "Japan's Nikkei 225 rose 1.9% to 58,683.56 on Monday after the Bank of Japan's quarterly tankan survey showed better business sentiment. South Korea's Kospi gained 1.3%, Hong Kong added 0.5% and Australia slipped 0.1%.\nThe European Central Bank is widely expected to raise its deposit rate Thursday, the Bank of England also meets, and the Bank of Japan is expected to lift its policy rate to 1.5% on Friday. The dollar was at 161.59 yen.",
+     "why": "Rate hikes abroad can pull money toward foreign bonds and move currencies, which feeds back into US yields and stocks.",
+     "source": "AP",
+     "url": "https://www.ksat.com/business/2026/12/14/asian-shares-mostly-gain-after-wall-street-halts-a-global-sell-off/"
     }
    ]
   },
@@ -113,38 +118,34 @@
    "title": "Crypto",
    "items": [
     {
-     "headline": "Bitcoin slides back below $48,000",
-     "body": "Bitcoin fell about 5% on Thursday to around $47,300, giving back Wednesday's brief push above $50,000. It is down more than 30% over the past month as higher rates weigh on riskier assets.",
-     "why": "Bitcoin tends to move with risk appetite, so it often falls hardest when rate expectations rise.",
-     "source": "AP / BNN Bloomberg",
-     "url": "https://www.bnnbloomberg.ca/markets/2026/12/10/us-markets-subdued-after-fed-signals-more-aggressive-stance-on-rates/"
+     "headline": "Bitcoin slips below $47,000 as the crypto slump deepens",
+     "body": "Bitcoin traded near $46,870 early Monday, down about 1.5% over 24 hours, after sitting around $46,700 on Friday morning. The total crypto market value has fallen about 26% over the past month to roughly $1.7 trillion, with traders citing tighter year-end liquidity and high bond yields.",
+     "why": "Crypto has been trading like a high-risk asset, so it tends to fall when rates rise and investors get cautious.",
+     "source": "FXStreet / Fortune",
+     "url": "https://www.fxstreet.com/analysis/bitcoin-slides-below-46-900-as-40-000-retest-looms-gold-could-see-lower-3-000s-as-oil-rebounds-202612141201"
     }
    ]
   }
  ],
  "watch": [
-  "Friday: Senate vote on the House stopgap bill before government funding lapses at the end of the day",
-  "Monday, Dec. 15: US producer price index (wholesale inflation)",
-  "Tuesday, Dec. 16: US retail sales for November",
-  "Thursday, Dec. 17: Micron earnings after the close and the European Central Bank rate decision",
-  "January: next Fed meeting, where futures show a high chance of another hike"
+  "Today: Oracle earnings after the close",
+  "Tuesday, Dec. 15: November producer price index (wholesale inflation)",
+  "Wednesday, Dec. 16: November retail sales and industrial production; Lennar earnings",
+  "Thursday, Dec. 17: European Central Bank decision; housing starts; Micron and Nike earnings after the close",
+  "Friday, Dec. 18: Bank of Japan decision (hike to 1.5% expected); final December consumer sentiment"
  ],
  "terms": [
   {
-   "t": "Core inflation",
-   "d": "Price growth that leaves out food and energy, which swing a lot, to show the underlying trend."
+   "t": "Tankan",
+   "d": "A quarterly Bank of Japan survey that asks companies how business conditions look, widely watched as a gauge of Japan's economy."
   },
   {
-   "t": "Continuing resolution",
-   "d": "A temporary bill that keeps the government funded at current levels until Congress passes a full budget."
+   "t": "Implied move",
+   "d": "How much options prices suggest a stock could rise or fall after an event like an earnings report."
   },
   {
-   "t": "VIX",
-   "d": "An index that measures how much stock swings traders expect over the next month, often called Wall Street's fear gauge."
-  },
-  {
-   "t": "Sustainment contract",
-   "d": "A deal to maintain, repair and supply equipment such as aircraft after it has been delivered."
+   "t": "Producer price index",
+   "d": "A monthly measure of the prices businesses get for their goods and services, often an early sign of where consumer inflation is heading."
   }
  ]
 }
