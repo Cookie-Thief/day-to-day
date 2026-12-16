@@ -1,47 +1,37 @@
 {
- "date": "2026-12-15",
- "headline": "An early rally fizzles and the S&P 500 slips back into a correction",
- "summary": "Stocks fell about 1% on Monday after a morning gain of nearly 1% faded, with banks and chip stocks leading the way down. The S&P 500 closed 10.7% below its October record, back in correction territory, as investors worry that higher interest rates will slow the economy. Oracle beat forecasts after the close and rose in late trading, and stock futures were up about 0.4% early Tuesday. November wholesale prices came out this morning, retail sales follow Wednesday, and Micron reports Thursday.",
+ "date": "2026-12-16",
+ "headline": "Hot wholesale inflation and rate-hike talk push the Dow into the red for 2026",
+ "summary": "Stocks fell broadly on Tuesday: the S&P 500 lost 1.3% and the Dow dropped 786 points, leaving it down for the year. A hotter-than-expected core producer price reading and a New York Fed official's support for more rate hikes renewed worries about borrowing costs. Oracle jumped about 10% on strong cloud results, but it couldn't offset losses in Nvidia, energy and industrial names. November retail sales came in flat this morning as expected, and stock futures were pointing higher before the open on a rebound in chip stocks.",
  "markets": [
   {
    "name": "S&P 500",
-   "value": "6,984.58",
-   "change": "-1.15%"
+   "value": "6,893.46",
+   "change": "-1.30%"
   },
   {
    "name": "Dow",
-   "value": "48,499.55",
-   "change": "-1.01%"
+   "value": "47,713.51",
+   "change": "-1.62%"
   },
   {
    "name": "Nasdaq",
-   "value": "23,308.75",
-   "change": "-1.18%"
+   "value": "23,106.43",
+   "change": "-0.87%"
   },
   {
    "name": "Russell 2000",
-   "value": "2,620.58",
-   "change": "-0.97%"
-  },
-  {
-   "name": "10-yr Treasury",
-   "value": "4.86%",
-   "change": "-0.02 pt"
+   "value": "2,585.55",
+   "change": "-1.34%"
   },
   {
    "name": "WTI oil",
-   "value": "$77.52",
-   "change": "+0.4%"
-  },
-  {
-   "name": "Gold",
-   "value": "$3,683",
-   "change": "-1.6%"
+   "value": "$76.08",
+   "change": "-1.9%"
   },
   {
    "name": "Bitcoin",
-   "value": "$45,460",
-   "change": "-3.0% (24h)"
+   "value": "$43,957",
+   "change": "-2.9%"
   }
  ],
  "sections": [
@@ -49,18 +39,18 @@
    "title": "The big picture",
    "items": [
     {
-     "headline": "Stocks give up an early rally and close in a correction",
-     "body": "The S&P 500 fell 81.59 points, or 1.2%, to 6,984.58 on Monday after being up nearly 1% in the morning. The Dow lost 494.33 points, or 1%, to 48,499.55, and the Nasdaq composite dropped 1.2% to 23,308.75. Nine of 11 sectors fell, led by communications and technology, while utilities rose.\nThe S&P 500 is now 10.7% below its Oct. 6 record. Banks were among the heaviest weights, with JPMorgan down 2.9%, on worries that the Fed's rate hikes will slow the economy, raise loan defaults and discourage borrowing. The 10-year Treasury yield eased to 4.86% from 4.88%.",
-     "why": "A close more than 10% below a record is called a correction. With the Fed signaling more hikes next year, investors are watching this week's inflation and spending data for signs the economy is cooling.",
-     "source": "AP / The Company Chronicle",
-     "url": "https://thecompanychronicle.com/story/stocks-close-sp500-back-in-correction-banks-slide-oracle-december-14-2026"
+     "headline": "Inflation and rate worries drag all four major indexes lower",
+     "body": "The S&P 500 fell 91 points (1.3%) to 6,893.46 on Tuesday, the Dow lost 786 points (1.6%) to 47,713.51 and the Nasdaq slipped 0.9%. All 11 S&P sectors finished lower, and fewer than a third of stocks rose.\nThe trigger was November producer prices: core wholesale prices rose 0.4% against a 0.2% forecast, driven partly by AI hardware costs. New York Fed President John Williams also said further tightening will likely be appropriate next year. The Fed already raised its target range to 4.00%-4.25% on Dec. 9, its second hike this year.\nThe Dow is now down 0.7% for 2026, while the S&P 500 is clinging to a 0.7% gain.",
+     "why": "When the Fed is raising rates rather than cutting, stock valuations come under pressure, especially for companies priced on big future growth.",
+     "source": "AP (via La Nacion)",
+     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-tuesday-12152026-nid15122026/"
     },
     {
-     "headline": "Wholesale inflation cools a bit more than expected in November",
-     "body": "Producer prices rose 5.7% from a year earlier in November, down from 6.5% in October and below the 5.9% economists expected. Prices fell 0.1% from October. Core producer prices, which leave out food and energy, rose 4.9% over the year but climbed 0.4% for the month, faster than the 0.2% forecast.\nS&P 500 futures were up about 0.4% before the report. Retail sales for November come out Wednesday.",
-     "why": "Producer prices often lead consumer prices. A cooler headline number helps, but the firm monthly core reading keeps pressure on the Fed, which raised rates last week.",
-     "source": "FXStreet",
-     "url": "https://www.fxstreet.com/news/us-producer-price-index-rises-57-yoy-in-november-vs-59-expected-202612151335"
+     "headline": "Retail sales flat in November, but spending outside gas stations was solid",
+     "body": "US retail sales were unchanged in November, matching economists' forecasts, after a revised 0.3% gain in October.\nThe flat headline was mostly about cheaper gasoline: national gas prices fell about 11% in the month, cutting service-station receipts. Core retail sales, which strip out autos, gas, building materials and restaurants, rose 0.7%, beating the 0.4% forecast.",
+     "why": "Steady consumer spending supports the economy, but it also gives the Fed less reason to back off its rate hikes.",
+     "source": "Reuters (via Devdiscourse)",
+     "url": "https://www.devdiscourse.com/article/international/4022151-us-retail-sales-unchanged-in-november-as-expected"
     }
    ]
   },
@@ -68,18 +58,18 @@
    "title": "Stocks and sectors",
    "items": [
     {
-     "headline": "Oracle beats forecasts but burns $24 billion building data centers",
-     "body": "Oracle's quarterly revenue rose 38% to $22.1 billion and adjusted earnings were $2.04 a share, both above forecasts. Cloud infrastructure revenue jumped 146% to about $10 billion, and its backlog of signed contracts reached $638 billion, including new deals with Google and Meta.\nThe cost is steep: Oracle spent $30.8 billion on equipment in the quarter, leaving free cash flow at negative $24.4 billion. It said funding for its plans through fiscal 2030 is secured apart from refinancing, and expects cash flow to turn positive in the second half of fiscal 2028. Shares closed at $98.60 and were about $100 early Tuesday.",
-     "why": "Oracle has become a test of whether AI data-center spending can pay off. Investors liked that it says it needs no new funding, easing a big worry about its debt.",
+     "headline": "Oracle soars on cloud growth while Nvidia hits a new low for the year",
+     "body": "Oracle rose nearly 10% after its fiscal second-quarter report: revenue grew 38% to $22.1 billion and cloud infrastructure revenue jumped 146% to $10 billion. That eased some fears that AI data center spending is slowing, and memory and networking names like Micron also gained.\nNvidia went the other way, falling about 3.6% to a new 2026 low; it is now down more than 35% this year amid export-control concerns. Before the open Wednesday, chip stocks were rebounding after President Trump publicly backed Nvidia CEO Jensen Huang, with Nasdaq-100 futures up about 1%.",
+     "why": "The AI trade is splitting: investors are rewarding companies showing AI revenue now and punishing those exposed to policy or spending risk.",
      "source": "TradingKey",
-     "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262348498-oracle-q2-earnings-oci-free-cash-flow-tradingkey"
+     "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262350149-dow-falls-800-points-nvidia-hits-year-low-oracle-jumps-10-percent-tradingkey"
     },
     {
-     "headline": "Chip stocks reverse sharply ahead of Micron's report",
-     "body": "Chip stocks gave up early gains in the final minutes of trading. Broadcom swung from up 4.4% to down 0.8%, and Micron from up 6.6% to down 2.3%. Nvidia fell about 3% amid continuing scrutiny of its chips being diverted to China. Bristol Myers Squibb sank 8.4% after disappointing results from a stroke-drug trial.\nMicron reports Thursday, Dec. 17, after the close. It guided to revenue of $60 billion to $63 billion and analysts expect about $62 billion.",
-     "why": "Late-day reversals like this show how nervous investors are about AI and chip stocks. Micron's outlook for memory prices will be a key read on the AI hardware boom.",
-     "source": "The Company Chronicle",
-     "url": "https://thecompanychronicle.com/story/stocks-close-sp500-back-in-correction-banks-slide-oracle-december-14-2026"
+     "headline": "Energy and materials lead the decline as oil falls to a four-month low",
+     "body": "US crude settled at $76.08 a barrel, down 1.9%, and Brent fell to $83.17. Worries about slower growth, a strong dollar near a 21-month high and forecasts of rising global inventories next year outweighed threats to shipping in the Middle East.\nEnergy (-2.3%) and materials (-2.2%) were the worst S&P sectors, followed by industrials (-1.8%). Real estate and utilities held up best.",
+     "why": "Cheaper oil hurts energy company profits but eases inflation pressure for everyone else, including at the gas pump.",
+     "source": "Reuters (via Yahoo Finance)",
+     "url": "https://finance.yahoo.com/energy/articles/oil-prices-fall-four-month-202712970.html"
     }
    ]
   },
@@ -87,18 +77,18 @@
    "title": "Defense, aerospace and manufacturing",
    "items": [
     {
-     "headline": "Boeing slides after GE's 777X engine-seal fix fails testing",
-     "body": "GE Aerospace said over the weekend that testing showed its proposed fix for a seal in the GE9X engine, which powers Boeing's 777X, did not meet its standards, so it is pursuing a different design. Boeing shares fell more than 5% early Monday to a 20-month low and ended down about 4%; GE Aerospace fell 1.7%.\nBoeing said certification flight testing of the 777-9 continues and that it is studying what the results mean for the program. The jet is due to enter service in 2027, already years late. One analyst called a slip of first deliveries into 2028 the likely worst case.",
-     "why": "The 777X is Boeing's next big widebody. More delays push back cash from about 30 already-built jets waiting for delivery and could mean more compensation to airlines.",
-     "source": "Quartz",
-     "url": "https://qz.com/boeing-shares-fall-ge-changes-777x-engine-seal-design-121426"
+     "headline": "Pentagon expands its drone push into eight product lines worth about $11.7 billion",
+     "body": "Defense Secretary Pete Hegseth told industry executives on Tuesday that the Drone Dominance program, which began as a $1 billion plan for cheap one-way attack drones, will grow into eight \"drone adoption product lines.\"\nThe largest is counter-drone systems at $4.9 billion, followed by long-range strike drones ($1.5 billion), underwater drones ($1.4 billion) and drone boats ($1.2 billion). Contracts are being awarded through competitive \"gauntlets\"; about 30,000 drones were ordered from the first round and 60,000 from the second.",
+     "why": "This shifts defense money toward cheap, high-volume autonomous systems, which favors newer drone makers and component suppliers over traditional big-platform programs.",
+     "source": "Air & Space Forces Magazine",
+     "url": "https://airandspaceforces.com/hegseth-announces-sweeping-expansion-pentagons-drone-dominance-effort"
     },
     {
-     "headline": "Air Force F-16 upgrade and counter-drone deals lead late-week contracts",
-     "body": "BAE Systems won an Air Force contract worth up to $421 million for new Identification Friend or Foe hardware on F-16 Block 40/42 jets. The Army awarded D-Fend Solutions $200 million for counter-drone systems, and Northrop Grumman got $141 million to repair B-2 bomber tailpipe assemblies.\nThe Navy also added $86.9 million to Northrop's work on launchers for the Columbia-class submarine and $77.6 million to General Dynamics for submarine fire-control systems.",
-     "why": "Counter-drone spending keeps growing as cheap drones become a front-line threat, and submarine programs remain one of the steadiest sources of defense work.",
-     "source": "Defense Department contracts via Forth",
-     "url": "https://www.forth.news/lists/dod/ChvkD3iozE3ieRaqiybUx"
+     "headline": "Saudi Arabia reportedly signs offer for up to 48 F-35s",
+     "body": "Saudi Arabia has reportedly signed a Letter of Offer and Acceptance to buy up to 48 Lockheed Martin F-35 jets, according to people familiar with the matter. The US government's estimated ceiling for the package, including engines, spares, training and support, is about $24.3 billion.\nNeither Lockheed nor Riyadh has commented. A final contract still has to be negotiated, and Congress could slow the sale over concerns about Saudi ties to China. RTX would also benefit through its Pratt & Whitney F135 engines.",
+     "why": "A deal this size would add years of F-35 production work, but it is not final yet.",
+     "source": "24/7 Wall St.",
+     "url": "https://247wallst.com/investing/2026/12/15/lockheed-martin-stock-a-24-billion-saudi-f-35-deal-could-be-coming"
     }
    ]
   },
@@ -106,11 +96,11 @@
    "title": "Around the world",
    "items": [
     {
-     "headline": "Trump hosts Xi for dinner as the G20 wraps up in Miami",
-     "body": "President Trump hosts Chinese leader Xi Jinping for a small dinner Tuesday night at the end of the G20 summit at Trump National Doral Miami. The US-China trade truce expires Jan. 10, and the two are expected to discuss extending it, though a US official said no announcements are expected.\nOverseas markets were mostly lower Tuesday, with South Korea's Kospi down about 2.4% and Japan's Nikkei down about 0.8%; major European indexes were down about 0.7% early.",
-     "why": "Any word on extending the truce, or on US limits on AI chip exports, could move chip stocks and companies that depend on trade with China.",
-     "source": "Reuters via Internazionale",
-     "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/12/trump-to-host-xi-for-dinner-at-end-of-g20-summit"
+     "headline": "Three major central banks are expected to raise rates on Thursday",
+     "body": "The Bank of England is expected to lift its rate to 4.25% and the European Central Bank to 2.90% on Thursday, with the Bank of Japan's decision overnight into Friday expected to bring its rate to 1.50%.\nAsian markets were mostly lower Wednesday, with Hong Kong's Hang Seng down about 0.8% and Japan's Topix down about 1%. UK inflation data came out this morning ahead of the Bank of England meeting.",
+     "why": "Rate hikes across the US, Europe and Japan at once tighten global borrowing conditions and can move currencies sharply.",
+     "source": "investingLive",
+     "url": "https://investinglive.com/news/what-s-on-tap-next-week-us-retail-sales-and-three-big-central-bank-decisions/"
     }
    ]
   },
@@ -118,38 +108,38 @@
    "title": "Crypto",
    "items": [
     {
-     "headline": "Bitcoin keeps sliding, near $45,500",
-     "body": "Bitcoin was around $45,460 early Tuesday, down about 3% over 24 hours and near its lowest levels in more than two years. The selloff has been tied to fears that AI could weaken the encryption protecting crypto wallets, along with expectations of more Fed rate hikes.",
-     "why": "Bitcoin has acted like a risky tech asset this year, falling along with AI stocks when rate fears rise.",
-     "source": "The Company Chronicle",
-     "url": "https://thecompanychronicle.com/story/before-the-bell-december-15-2026"
+     "headline": "Bitcoin slips below $44,000",
+     "body": "Bitcoin was around $43,957 early Wednesday, down about 2.9% from a day earlier. Inflation worries and a stronger dollar weighed on crypto, and Coinbase was among the worst S&P 500 performers on Tuesday.",
+     "why": "Higher expected interest rates tend to pull money out of speculative assets like crypto.",
+     "source": "Fortune",
+     "url": "https://fortune.com/article/price-of-bitcoin-12-16-2026/"
     }
    ]
   }
  ],
  "watch": [
-  "Wednesday: November retail sales and Lennar earnings",
-  "Thursday: Micron and Nike earnings after the close; Commerce Secretary Lutnick testifies on chip export controls",
-  "Tuesday night: Trump-Xi dinner in Miami, with the trade truce expiring Jan. 10",
-  "Friday: quarterly options expiration (\"triple witching\"), which can bring heavy trading",
-  "Whether the S&P 500 can climb back above the 10% correction line"
+  "How stocks react to flat November retail sales (released 5:30 AM PT)",
+  "Micron earnings Thursday, Dec. 17, after the close: a key test for AI memory demand",
+  "Bank of England and ECB rate decisions Thursday morning; Bank of Japan overnight into Friday",
+  "Fed rate-hike odds for January after Williams' comments",
+  "SpaceX targets Starship Flight 16 for Dec. 20-22"
  ],
  "terms": [
   {
-   "t": "Correction",
-   "d": "A drop of 10% or more from a recent high in a stock, index or market, short of a 20% bear market."
+   "t": "Producer Price Index (PPI)",
+   "d": "A monthly measure of the prices businesses receive for goods and services, often an early signal of where consumer prices are heading."
   },
   {
-   "t": "Free cash flow",
-   "d": "The cash a company has left after paying for its operations and equipment; negative means it is spending more than it brings in."
+   "t": "Core inflation",
+   "d": "Inflation measured without volatile food and energy prices, used to see the underlying trend."
   },
   {
-   "t": "Remaining performance obligations",
-   "d": "The value of contracts a company has signed but not yet delivered and booked as revenue, a measure of its backlog."
+   "t": "Letter of Offer and Acceptance (LOA)",
+   "d": "The formal US government document a foreign country signs to agree to buy American weapons, before final contracts are written."
   },
   {
-   "t": "Triple witching",
-   "d": "The quarterly day when stock options, index options and index futures all expire at once, often causing heavy trading."
+   "t": "Market breadth",
+   "d": "How many stocks are rising versus falling, which shows whether a move is broad or driven by a few big names."
   }
  ]
 }
