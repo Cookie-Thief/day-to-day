@@ -1,37 +1,42 @@
 {
- "date": "2026-12-16",
- "headline": "Hot wholesale inflation and rate-hike talk push the Dow into the red for 2026",
- "summary": "Stocks fell broadly on Tuesday: the S&P 500 lost 1.3% and the Dow dropped 786 points, leaving it down for the year. A hotter-than-expected core producer price reading and a New York Fed official's support for more rate hikes renewed worries about borrowing costs. Oracle jumped about 10% on strong cloud results, but it couldn't offset losses in Nvidia, energy and industrial names. November retail sales came in flat this morning as expected, and stock futures were pointing higher before the open on a rebound in chip stocks.",
+ "date": "2026-12-17",
+ "headline": "Chip stocks lead Wall Street's best day in weeks as oil and yields climb",
+ "summary": "Stocks rebounded on Wednesday: the S&P 500 rose 1.2% for its biggest gain since late November, led by a 6% jump in chip stocks. Micron rallied on an expanded Apple deal, and chipmakers got a lift after China said President Trump is open to exporting more chips there. Rising oil prices and Treasury yields held back the gains and hit airlines. This morning the Bank of England surprised by holding rates while the European Central Bank raised its rate, and U.S. stock futures point higher ahead of Micron's earnings after the close.",
  "markets": [
   {
    "name": "S&P 500",
-   "value": "6,893.46",
-   "change": "-1.30%"
+   "value": "6,974.08",
+   "change": "+1.17%"
   },
   {
    "name": "Dow",
-   "value": "47,713.51",
-   "change": "-1.62%"
+   "value": "47,916.42",
+   "change": "+0.43%"
   },
   {
    "name": "Nasdaq",
-   "value": "23,106.43",
-   "change": "-0.87%"
+   "value": "23,448.50",
+   "change": "+1.48%"
   },
   {
    "name": "Russell 2000",
-   "value": "2,585.55",
-   "change": "-1.34%"
+   "value": "2,606.77",
+   "change": "+0.82%"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "4.90%",
+   "change": "+0.06 pt"
   },
   {
    "name": "WTI oil",
-   "value": "$76.08",
-   "change": "-1.9%"
+   "value": "$78.34",
+   "change": "+3.0%"
   },
   {
    "name": "Bitcoin",
-   "value": "$43,957",
-   "change": "-2.9%"
+   "value": "$45,540",
+   "change": "+4.1%"
   }
  ],
  "sections": [
@@ -39,18 +44,18 @@
    "title": "The big picture",
    "items": [
     {
-     "headline": "Inflation and rate worries drag all four major indexes lower",
-     "body": "The S&P 500 fell 91 points (1.3%) to 6,893.46 on Tuesday, the Dow lost 786 points (1.6%) to 47,713.51 and the Nasdaq slipped 0.9%. All 11 S&P sectors finished lower, and fewer than a third of stocks rose.\nThe trigger was November producer prices: core wholesale prices rose 0.4% against a 0.2% forecast, driven partly by AI hardware costs. New York Fed President John Williams also said further tightening will likely be appropriate next year. The Fed already raised its target range to 4.00%-4.25% on Dec. 9, its second hike this year.\nThe Dow is now down 0.7% for 2026, while the S&P 500 is clinging to a 0.7% gain.",
-     "why": "When the Fed is raising rates rather than cutting, stock valuations come under pressure, especially for companies priced on big future growth.",
-     "source": "AP (via La Nacion)",
-     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-tuesday-12152026-nid15122026/"
+     "headline": "Chipmakers pull the S&P 500 to its best day since Thanksgiving week",
+     "body": "The S&P 500 gained 1.2%, the Nasdaq 1.5% and the Dow 0.4%, snapping a two-day slide that had followed hot inflation data and talk of more Fed rate hikes. The Philadelphia Semiconductor Index jumped about 6%.\nThe spark was a report from Beijing that President Trump told China's leader the U.S. is willing to export more AI chips to China. That is China's account, and no specific chips or companies were named. AMD rose about 9%, Nvidia 3.4% and Broadcom 3.1%. Even after the rebound, the S&P 500 is down 1.3% for the week and the Dow is still down 0.3% for 2026.",
+     "why": "Chip stocks have been the market's main engine, so swings in that group now move the whole index. A rally built on one unconfirmed comment can fade quickly if details don't follow.",
+     "source": "AP",
+     "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212030028.html"
     },
     {
-     "headline": "Retail sales flat in November, but spending outside gas stations was solid",
-     "body": "US retail sales were unchanged in November, matching economists' forecasts, after a revised 0.3% gain in October.\nThe flat headline was mostly about cheaper gasoline: national gas prices fell about 11% in the month, cutting service-station receipts. Core retail sales, which strip out autos, gas, building materials and restaurants, rose 0.7%, beating the 0.4% forecast.",
-     "why": "Steady consumer spending supports the economy, but it also gives the Fed less reason to back off its rate hikes.",
-     "source": "Reuters (via Devdiscourse)",
-     "url": "https://www.devdiscourse.com/article/international/4022151-us-retail-sales-unchanged-in-november-as-expected"
+     "headline": "Oil jumps 3% on tanker attacks, pushing yields up and airlines down",
+     "body": "Brent crude rose 3.6% to $86.18 a barrel and U.S. crude climbed about 3% after drones hit tankers near Iraq's Basra port, a day after oil touched a four-month low. Oil kept rising this morning, with U.S. crude near $80, after Iran claimed three tankers caught fire east of the Strait of Hormuz.\nThe 10-year Treasury yield rose to 4.90% from 4.84%. American Airlines fell 3.8% and United 3%. Separately, an S&P Global survey showed U.S. factory activity shrinking in December.",
+     "why": "Higher oil feeds inflation, which is what has pushed the Fed and other central banks toward rate hikes. Higher yields raise borrowing costs for companies and households.",
+     "source": "AP",
+     "url": "https://www.cp24.com/news/money/2026/12/17/global-shares-advance-and-us-futures-gain-after-wall-street-rallies-to-its-best-day-in-weeks/"
     }
    ]
   },
@@ -58,18 +63,18 @@
    "title": "Stocks and sectors",
    "items": [
     {
-     "headline": "Oracle soars on cloud growth while Nvidia hits a new low for the year",
-     "body": "Oracle rose nearly 10% after its fiscal second-quarter report: revenue grew 38% to $22.1 billion and cloud infrastructure revenue jumped 146% to $10 billion. That eased some fears that AI data center spending is slowing, and memory and networking names like Micron also gained.\nNvidia went the other way, falling about 3.6% to a new 2026 low; it is now down more than 35% this year amid export-control concerns. Before the open Wednesday, chip stocks were rebounding after President Trump publicly backed Nvidia CEO Jensen Huang, with Nasdaq-100 futures up about 1%.",
-     "why": "The AI trade is splitting: investors are rewarding companies showing AI revenue now and punishing those exposed to policy or spending risk.",
-     "source": "TradingKey",
-     "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262350149-dow-falls-800-points-nvidia-hits-year-low-oracle-jumps-10-percent-tradingkey"
+     "headline": "Micron surges 7.9% on an $8.5 billion Apple memory deal, with earnings tonight",
+     "body": "Micron will supply memory for Apple's in-house 5G modem chip, a commitment worth about $8.5 billion, with production expected to start in 2028 at Micron's plant in Manassas, Virginia. Memory and storage names rallied with it: Western Digital, Seagate and SanDisk each rose about 11%.\nMicron reports fiscal first-quarter results after today's close. Its own guidance calls for revenue of about $61.5 billion, and analysts expect about $61.8 billion. The stock is still down about 18% over three months on worries that AI spending will cool.",
+     "why": "Micron's report is the next big read on AI demand. Investors will focus on memory prices and its outlook for next year, not just whether it beats estimates.",
+     "source": "Heygotrade / AP",
+     "url": "https://www.heygotrade.com/en/news/micron-earnings-preview-revenue-margin-guidance/"
     },
     {
-     "headline": "Energy and materials lead the decline as oil falls to a four-month low",
-     "body": "US crude settled at $76.08 a barrel, down 1.9%, and Brent fell to $83.17. Worries about slower growth, a strong dollar near a 21-month high and forecasts of rising global inventories next year outweighed threats to shipping in the Middle East.\nEnergy (-2.3%) and materials (-2.2%) were the worst S&P sectors, followed by industrials (-1.8%). Real estate and utilities held up best.",
-     "why": "Cheaper oil hurts energy company profits but eases inflation pressure for everyone else, including at the gas pump.",
-     "source": "Reuters (via Yahoo Finance)",
-     "url": "https://finance.yahoo.com/energy/articles/oil-prices-fall-four-month-202712970.html"
+     "headline": "Crypto stocks slide as bitcoin briefly drops below $43,000",
+     "body": "Coinbase fell 4.1% and Strategy, the company that holds a large pile of bitcoin, fell 5.5% on Wednesday as bitcoin hit its lowest level since early 2024. Both moved against the broader market rally.",
+     "why": "Companies tied to bitcoin tend to swing harder than bitcoin itself, in both directions.",
+     "source": "AP",
+     "url": "https://www.newsbreak.com/marietta-daily-journal-561232/5074521640423-wall-street-rallies-to-its-best-day-in-weeks-as-ai-chip-stocks-lead-the-way"
     }
    ]
   },
@@ -77,18 +82,18 @@
    "title": "Defense, aerospace and manufacturing",
    "items": [
     {
-     "headline": "Pentagon expands its drone push into eight product lines worth about $11.7 billion",
-     "body": "Defense Secretary Pete Hegseth told industry executives on Tuesday that the Drone Dominance program, which began as a $1 billion plan for cheap one-way attack drones, will grow into eight \"drone adoption product lines.\"\nThe largest is counter-drone systems at $4.9 billion, followed by long-range strike drones ($1.5 billion), underwater drones ($1.4 billion) and drone boats ($1.2 billion). Contracts are being awarded through competitive \"gauntlets\"; about 30,000 drones were ordered from the first round and 60,000 from the second.",
-     "why": "This shifts defense money toward cheap, high-volume autonomous systems, which favors newer drone makers and component suppliers over traditional big-platform programs.",
-     "source": "Air & Space Forces Magazine",
-     "url": "https://airandspaceforces.com/hegseth-announces-sweeping-expansion-pentagons-drone-dominance-effort"
+     "headline": "Pentagon offers up to $1.125 billion loan to a Detroit tool-and-die startup",
+     "body": "The Defense Department's Office of Strategic Capital gave a conditional commitment to lend up to $1.125 billion to Atomic Industries, a roughly 100-person Detroit company that makes molds and dies. It plans a large U.S. factory, with 1,200 to 1,500 jobs, making parts in plastics, carbon-fiber nylon, die-cast aluminum and metallic glass for aerospace and defense.\nThe loan isn't final: Atomic must pass months of due diligence and raise matching equity, with its next round expected in 2027. It hopes to pick a site in one of six states by mid-2027.",
+     "why": "Most U.S. mold and die work has moved overseas, and every factory needs tooling. The Pentagon is using loans to rebuild that supply chain at home.",
+     "source": "Reuters",
+     "url": "https://wtaq.com/2026/12/16/pentagon-to-back-detroit-tool-and-die-startup-with-loan-up-to-1-125-billion/"
     },
     {
-     "headline": "Saudi Arabia reportedly signs offer for up to 48 F-35s",
-     "body": "Saudi Arabia has reportedly signed a Letter of Offer and Acceptance to buy up to 48 Lockheed Martin F-35 jets, according to people familiar with the matter. The US government's estimated ceiling for the package, including engines, spares, training and support, is about $24.3 billion.\nNeither Lockheed nor Riyadh has commented. A final contract still has to be negotiated, and Congress could slow the sale over concerns about Saudi ties to China. RTX would also benefit through its Pratt & Whitney F135 engines.",
-     "why": "A deal this size would add years of F-35 production work, but it is not final yet.",
-     "source": "24/7 Wall St.",
-     "url": "https://247wallst.com/investing/2026/12/15/lockheed-martin-stock-a-24-billion-saudi-f-35-deal-could-be-coming"
+     "headline": "GE Aerospace to build a $350 million plant for military jet and drone engines",
+     "body": "GE Aerospace's Edison Works unit plans a roughly $350 million plant in Washington Court House, Ohio, with about 250 jobs and 442,000 square feet of space. It will assemble engines for advanced combat aircraft and uncrewed planes, including the GE426 for the Air Force's medium-thrust drone program and the GEK800 for collaborative combat aircraft and cruise missiles. Operations are targeted for the early 2030s.",
+     "why": "Drone wingmen and cheaper cruise missiles need new, smaller engines in large numbers. Engine makers are adding capacity now to win those long programs.",
+     "source": "The Defense Post",
+     "url": "https://thedefensepost.com/2026/12/16/ge-military-jet-and-drone-engines"
     }
    ]
   },
@@ -96,11 +101,11 @@
    "title": "Around the world",
    "items": [
     {
-     "headline": "Three major central banks are expected to raise rates on Thursday",
-     "body": "The Bank of England is expected to lift its rate to 4.25% and the European Central Bank to 2.90% on Thursday, with the Bank of Japan's decision overnight into Friday expected to bring its rate to 1.50%.\nAsian markets were mostly lower Wednesday, with Hong Kong's Hang Seng down about 0.8% and Japan's Topix down about 1%. UK inflation data came out this morning ahead of the Bank of England meeting.",
-     "why": "Rate hikes across the US, Europe and Japan at once tighten global borrowing conditions and can move currencies sharply.",
-     "source": "investingLive",
-     "url": "https://investinglive.com/news/what-s-on-tap-next-week-us-retail-sales-and-three-big-central-bank-decisions/"
+     "headline": "Bank of England surprises with a hold while the ECB raises rates",
+     "body": "The Bank of England kept its rate at 4% in a 5-4 vote, when most economists expected a hike to 4.25%. It said it could wait for more evidence but that a hike as soon as February is possible. The pound slipped.\nThe European Central Bank raised its deposit rate a quarter point to 2.75%, its third hike this year, to fight inflation of 3.7% driven by the energy shock from the Iran war. The Bank of Japan is expected to raise rates overnight into Friday. In Asia, chip stocks rallied: Taiwan's market rose 3.8% and Japan's Nikkei 3%.",
+     "why": "Central banks around the world are raising rates at the same time as the Fed. That keeps pressure on borrowing costs and on stock prices globally.",
+     "source": "AP / FXStreet",
+     "url": "https://www.wsls.com/business/2026/12/17/european-central-bank-raises-rates-by-a-quarter-point-to-contain-inflation-from-iran-war/"
     }
    ]
   },
@@ -108,38 +113,39 @@
    "title": "Crypto",
    "items": [
     {
-     "headline": "Bitcoin slips below $44,000",
-     "body": "Bitcoin was around $43,957 early Wednesday, down about 2.9% from a day earlier. Inflation worries and a stronger dollar weighed on crypto, and Coinbase was among the worst S&P 500 performers on Tuesday.",
-     "why": "Higher expected interest rates tend to pull money out of speculative assets like crypto.",
-     "source": "Fortune",
-     "url": "https://fortune.com/article/price-of-bitcoin-12-16-2026/"
+     "headline": "Bitcoin bounces back above $45,000 after hitting its lowest since early 2024",
+     "body": "Bitcoin was near $45,540 this morning, up about 4% in 24 hours, after dipping as low as $42,450. The bounce tracked the rally in tech stocks, though money has kept flowing out of U.S. bitcoin funds.",
+     "why": "The rebound comes from a low base, and fund outflows show demand is still weak.",
+     "source": "The Company Chronicle",
+     "url": "https://thecompanychronicle.com/story/crypto-prices-today-december-17-2026"
     }
    ]
   }
  ],
  "watch": [
-  "How stocks react to flat November retail sales (released 5:30 AM PT)",
-  "Micron earnings Thursday, Dec. 17, after the close: a key test for AI memory demand",
-  "Bank of England and ECB rate decisions Thursday morning; Bank of Japan overnight into Friday",
-  "Fed rate-hike odds for January after Williams' comments",
-  "SpaceX targets Starship Flight 16 for Dec. 20-22"
+  "Weekly jobless claims and building permits, 5:30 AM PT",
+  "Micron earnings after the close today (call 1:30 PM PT): memory prices and 2027 outlook",
+  "Bank of Japan rate decision overnight into Friday (expected hike to 1.5%)",
+  "Commerce Secretary Lutnick testifies to the Senate on Nvidia chips and China",
+  "Oil and tanker attacks near the Strait of Hormuz",
+  "SpaceX Starship Flight 16, launch window Sunday Dec. 20 at 1 PM PT"
  ],
  "terms": [
   {
-   "t": "Producer Price Index (PPI)",
-   "d": "A monthly measure of the prices businesses receive for goods and services, often an early signal of where consumer prices are heading."
+   "t": "Philadelphia Semiconductor Index",
+   "d": "A stock index of about 30 large chip companies, used as a quick gauge of how the chip industry is trading."
   },
   {
-   "t": "Core inflation",
-   "d": "Inflation measured without volatile food and energy prices, used to see the underlying trend."
+   "t": "Basis point",
+   "d": "One hundredth of a percentage point, so a yield moving from 4.84% to 4.90% rose 6 basis points."
   },
   {
-   "t": "Letter of Offer and Acceptance (LOA)",
-   "d": "The formal US government document a foreign country signs to agree to buy American weapons, before final contracts are written."
+   "t": "Conditional commitment",
+   "d": "A lender's promise to make a loan once the borrower meets set conditions, such as passing due diligence or raising other money."
   },
   {
-   "t": "Market breadth",
-   "d": "How many stocks are rising versus falling, which shows whether a move is broad or driven by a few big names."
+   "t": "Deposit rate",
+   "d": "The interest the European Central Bank pays banks on money they park with it overnight, its main tool for steering borrowing costs."
   }
  ]
 }
