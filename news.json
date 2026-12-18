@@ -1,151 +1,147 @@
 {
- "date": "2026-12-17",
- "headline": "Chip stocks lead Wall Street's best day in weeks as oil and yields climb",
- "summary": "Stocks rebounded on Wednesday: the S&P 500 rose 1.2% for its biggest gain since late November, led by a 6% jump in chip stocks. Micron rallied on an expanded Apple deal, and chipmakers got a lift after China said President Trump is open to exporting more chips there. Rising oil prices and Treasury yields held back the gains and hit airlines. This morning the Bank of England surprised by holding rates while the European Central Bank raised its rate, and U.S. stock futures point higher ahead of Micron's earnings after the close.",
- "markets": [
-  {
-   "name": "S&P 500",
-   "value": "6,974.08",
-   "change": "+1.17%"
-  },
-  {
-   "name": "Dow",
-   "value": "47,916.42",
-   "change": "+0.43%"
-  },
-  {
-   "name": "Nasdaq",
-   "value": "23,448.50",
-   "change": "+1.48%"
-  },
-  {
-   "name": "Russell 2000",
-   "value": "2,606.77",
-   "change": "+0.82%"
-  },
-  {
-   "name": "10-yr Treasury",
-   "value": "4.90%",
-   "change": "+0.06 pt"
-  },
-  {
-   "name": "WTI oil",
-   "value": "$78.34",
-   "change": "+3.0%"
-  },
-  {
-   "name": "Bitcoin",
-   "value": "$45,540",
-   "change": "+4.1%"
-  }
- ],
- "sections": [
-  {
-   "title": "The big picture",
-   "items": [
+  "date": "2026-12-18",
+  "headline": "Nvidia leads a 3% surge on Wall Street, but Micron's outlook cools futures",
+  "summary": "The S&P 500 jumped 3.2% on Thursday, its second-best day of the year, as Nvidia soared nearly 12% and AI stocks clawed back recent losses. Every sector rose, even as oil climbed 4% on more tanker attacks and the 10-year Treasury yield touched 4.99%. After the close, Micron beat forecasts but its outlook fell short of the highest hopes, and its shares slid about 5% to 6% in late trading. Overnight the Bank of Japan raised rates to their highest since 1995, and U.S. futures point modestly lower ahead of a record options expiration today.",
+  "markets": [
     {
-     "headline": "Chipmakers pull the S&P 500 to its best day since Thanksgiving week",
-     "body": "The S&P 500 gained 1.2%, the Nasdaq 1.5% and the Dow 0.4%, snapping a two-day slide that had followed hot inflation data and talk of more Fed rate hikes. The Philadelphia Semiconductor Index jumped about 6%.\nThe spark was a report from Beijing that President Trump told China's leader the U.S. is willing to export more AI chips to China. That is China's account, and no specific chips or companies were named. AMD rose about 9%, Nvidia 3.4% and Broadcom 3.1%. Even after the rebound, the S&P 500 is down 1.3% for the week and the Dow is still down 0.3% for 2026.",
-     "why": "Chip stocks have been the market's main engine, so swings in that group now move the whole index. A rally built on one unconfirmed comment can fade quickly if details don't follow.",
-     "source": "AP",
-     "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212030028.html"
+      "name": "S&P 500",
+      "value": "7,196.60",
+      "change": "+3.19%"
     },
     {
-     "headline": "Oil jumps 3% on tanker attacks, pushing yields up and airlines down",
-     "body": "Brent crude rose 3.6% to $86.18 a barrel and U.S. crude climbed about 3% after drones hit tankers near Iraq's Basra port, a day after oil touched a four-month low. Oil kept rising this morning, with U.S. crude near $80, after Iran claimed three tankers caught fire east of the Strait of Hormuz.\nThe 10-year Treasury yield rose to 4.90% from 4.84%. American Airlines fell 3.8% and United 3%. Separately, an S&P Global survey showed U.S. factory activity shrinking in December.",
-     "why": "Higher oil feeds inflation, which is what has pushed the Fed and other central banks toward rate hikes. Higher yields raise borrowing costs for companies and households.",
-     "source": "AP",
-     "url": "https://www.cp24.com/news/money/2026/12/17/global-shares-advance-and-us-futures-gain-after-wall-street-rallies-to-its-best-day-in-weeks/"
-    }
-   ]
-  },
-  {
-   "title": "Stocks and sectors",
-   "items": [
-    {
-     "headline": "Micron surges 7.9% on an $8.5 billion Apple memory deal, with earnings tonight",
-     "body": "Micron will supply memory for Apple's in-house 5G modem chip, a commitment worth about $8.5 billion, with production expected to start in 2028 at Micron's plant in Manassas, Virginia. Memory and storage names rallied with it: Western Digital, Seagate and SanDisk each rose about 11%.\nMicron reports fiscal first-quarter results after today's close. Its own guidance calls for revenue of about $61.5 billion, and analysts expect about $61.8 billion. The stock is still down about 18% over three months on worries that AI spending will cool.",
-     "why": "Micron's report is the next big read on AI demand. Investors will focus on memory prices and its outlook for next year, not just whether it beats estimates.",
-     "source": "Heygotrade / AP",
-     "url": "https://www.heygotrade.com/en/news/micron-earnings-preview-revenue-margin-guidance/"
+      "name": "Dow",
+      "value": "48,973.79",
+      "change": "+2.21%"
     },
     {
-     "headline": "Crypto stocks slide as bitcoin briefly drops below $43,000",
-     "body": "Coinbase fell 4.1% and Strategy, the company that holds a large pile of bitcoin, fell 5.5% on Wednesday as bitcoin hit its lowest level since early 2024. Both moved against the broader market rally.",
-     "why": "Companies tied to bitcoin tend to swing harder than bitcoin itself, in both directions.",
-     "source": "AP",
-     "url": "https://www.newsbreak.com/marietta-daily-journal-561232/5074521640423-wall-street-rallies-to-its-best-day-in-weeks-as-ai-chip-stocks-lead-the-way"
-    }
-   ]
-  },
-  {
-   "title": "Defense, aerospace and manufacturing",
-   "items": [
-    {
-     "headline": "Pentagon offers up to $1.125 billion loan to a Detroit tool-and-die startup",
-     "body": "The Defense Department's Office of Strategic Capital gave a conditional commitment to lend up to $1.125 billion to Atomic Industries, a roughly 100-person Detroit company that makes molds and dies. It plans a large U.S. factory, with 1,200 to 1,500 jobs, making parts in plastics, carbon-fiber nylon, die-cast aluminum and metallic glass for aerospace and defense.\nThe loan isn't final: Atomic must pass months of due diligence and raise matching equity, with its next round expected in 2027. It hopes to pick a site in one of six states by mid-2027.",
-     "why": "Most U.S. mold and die work has moved overseas, and every factory needs tooling. The Pentagon is using loans to rebuild that supply chain at home.",
-     "source": "Reuters",
-     "url": "https://wtaq.com/2026/12/16/pentagon-to-back-detroit-tool-and-die-startup-with-loan-up-to-1-125-billion/"
+      "name": "Nasdaq",
+      "value": "24,420.18",
+      "change": "+4.14%"
     },
     {
-     "headline": "GE Aerospace to build a $350 million plant for military jet and drone engines",
-     "body": "GE Aerospace's Edison Works unit plans a roughly $350 million plant in Washington Court House, Ohio, with about 250 jobs and 442,000 square feet of space. It will assemble engines for advanced combat aircraft and uncrewed planes, including the GE426 for the Air Force's medium-thrust drone program and the GEK800 for collaborative combat aircraft and cruise missiles. Operations are targeted for the early 2030s.",
-     "why": "Drone wingmen and cheaper cruise missiles need new, smaller engines in large numbers. Engine makers are adding capacity now to win those long programs.",
-     "source": "The Defense Post",
-     "url": "https://thedefensepost.com/2026/12/16/ge-military-jet-and-drone-engines"
-    }
-   ]
-  },
-  {
-   "title": "Around the world",
-   "items": [
+      "name": "Russell 2000",
+      "value": "2,667.86",
+      "change": "+2.34%"
+    },
     {
-     "headline": "Bank of England surprises with a hold while the ECB raises rates",
-     "body": "The Bank of England kept its rate at 4% in a 5-4 vote, when most economists expected a hike to 4.25%. It said it could wait for more evidence but that a hike as soon as February is possible. The pound slipped.\nThe European Central Bank raised its deposit rate a quarter point to 2.75%, its third hike this year, to fight inflation of 3.7% driven by the energy shock from the Iran war. The Bank of Japan is expected to raise rates overnight into Friday. In Asia, chip stocks rallied: Taiwan's market rose 3.8% and Japan's Nikkei 3%.",
-     "why": "Central banks around the world are raising rates at the same time as the Fed. That keeps pressure on borrowing costs and on stock prices globally.",
-     "source": "AP / FXStreet",
-     "url": "https://www.wsls.com/business/2026/12/17/european-central-bank-raises-rates-by-a-quarter-point-to-contain-inflation-from-iran-war/"
-    }
-   ]
-  },
-  {
-   "title": "Crypto",
-   "items": [
+      "name": "10-yr Treasury",
+      "value": "4.99%",
+      "change": "+0.09 pt"
+    },
     {
-     "headline": "Bitcoin bounces back above $45,000 after hitting its lowest since early 2024",
-     "body": "Bitcoin was near $45,540 this morning, up about 4% in 24 hours, after dipping as low as $42,450. The bounce tracked the rally in tech stocks, though money has kept flowing out of U.S. bitcoin funds.",
-     "why": "The rebound comes from a low base, and fund outflows show demand is still weak.",
-     "source": "The Company Chronicle",
-     "url": "https://thecompanychronicle.com/story/crypto-prices-today-december-17-2026"
+      "name": "WTI oil",
+      "value": "$81.51",
+      "change": "+4.05%"
+    },
+    {
+      "name": "Bitcoin",
+      "value": "$44,480",
+      "change": "-3.2%"
     }
-   ]
-  }
- ],
- "watch": [
-  "Weekly jobless claims and building permits, 5:30 AM PT",
-  "Micron earnings after the close today (call 1:30 PM PT): memory prices and 2027 outlook",
-  "Bank of Japan rate decision overnight into Friday (expected hike to 1.5%)",
-  "Commerce Secretary Lutnick testifies to the Senate on Nvidia chips and China",
-  "Oil and tanker attacks near the Strait of Hormuz",
-  "SpaceX Starship Flight 16, launch window Sunday Dec. 20 at 1 PM PT"
- ],
- "terms": [
-  {
-   "t": "Philadelphia Semiconductor Index",
-   "d": "A stock index of about 30 large chip companies, used as a quick gauge of how the chip industry is trading."
-  },
-  {
-   "t": "Basis point",
-   "d": "One hundredth of a percentage point, so a yield moving from 4.84% to 4.90% rose 6 basis points."
-  },
-  {
-   "t": "Conditional commitment",
-   "d": "A lender's promise to make a loan once the borrower meets set conditions, such as passing due diligence or raising other money."
-  },
-  {
-   "t": "Deposit rate",
-   "d": "The interest the European Central Bank pays banks on money they park with it overnight, its main tool for steering borrowing costs."
-  }
- ]
+  ],
+  "sections": [
+    {
+      "title": "The big picture",
+      "items": [
+        {
+          "headline": "S&P 500 has its second-best day of 2026 as AI stocks roar back",
+          "body": "The S&P 500 rose 222.52 points, or 3.2%, to 7,196.60 on Thursday. The Dow gained 1,057 points (2.2%) and the Nasdaq 4.1%. It was the index's first back-to-back gain of at least 1% since August, and all 11 sectors finished higher.\nAI-related stocks recovered more of the losses they took on worries that high interest rates could slow data center building. Strong reports from Oracle and Jabil helped: Jabil rose 7.2% after saying it expects AI-related revenue to grow 92% this fiscal year. Fewer Americans filed for unemployment benefits last week.\nThe S&P 500 is now up 1.9% for the week and within 8% of its all-time high.",
+          "why": "After two weeks of selling driven by rate-hike worries, buyers stepped back into the same AI names that had been hit hardest. Big swings in both directions are a sign the market is still nervous.",
+          "source": "AP",
+          "url": "https://hayspost.com/posts/970f4e71-d5a1-4c8c-bf1a-e21965485dda"
+        },
+        {
+          "headline": "Bank of Japan lifts rates to a 31-year high; U.S. futures dip",
+          "body": "The Bank of Japan raised its policy rate a quarter point to 1.5%, its highest since 1995 and its third hike this year, on a 7-2 vote. It follows rate increases this month from the Federal Reserve and the European Central Bank.\nU.S. stock futures were lower early Friday: S&P 500 futures down about 0.4% and Nasdaq-100 futures down about 0.6% to 0.8%, weighed by Micron. Today also brings what Citigroup data cited by Bloomberg says is the largest one-day options expiration ever, roughly $7.6 trillion, which can make prices jumpy.",
+          "why": "Higher rates around the world make bonds more attractive compared with stocks and gold, which is why gold slipped below $3,700 this morning.",
+          "source": "Yahoo Finance / Bloomberg",
+          "url": "https://finance.yahoo.com/markets/articles/micron-guidance-underwhelms-bank-japan-093423379.html"
+        }
+      ]
+    },
+    {
+      "title": "Stocks and sectors",
+      "items": [
+        {
+          "headline": "Nvidia jumps nearly 12% on a reported $17 billion Anthropic chip deal",
+          "body": "Nvidia was the single biggest force behind the S&P 500's rally, rising 11.9%. Reports said Anthropic is in talks to borrow about $17 billion to buy Nvidia chips, and some investors were relieved after Commerce Secretary Howard Lutnick's Senate hearing on chip smuggling to China.\nLutnick told senators smuggling is \"certain\" and said Nvidia could face steep fines over how it vets customers. Nvidia slipped about 2% in late trading.",
+          "why": "Nvidia is one of the largest stocks in the S&P 500, so its moves can swing the whole index. A large new buyer suggests AI spending is still strong.",
+          "source": "AP / Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
+        },
+        {
+          "headline": "Micron beats forecasts, but shares fall after hours on a softer outlook",
+          "body": "Micron reported fiscal first-quarter revenue of $63.6 billion, ahead of estimates of about $62.1 billion, with an 87% gross margin. It guided to about $68 billion in revenue next quarter, plus or minus $1.5 billion; some analysts had hoped for more than $70 billion.\nRevenue growth from the prior quarter slowed to 17%, from 74% earlier this year. Micron also added $36 billion to its stock buyback and said it has $172 billion in contracted future revenue. The stock rose 7.2% Thursday before the report, then fell roughly 4% to 6% in late trading.",
+          "why": "When a stock is up about 170% for the year, a beat isn't enough: investors want growth to keep speeding up. Micron's reaction may set the tone for chip stocks today.",
+          "source": "Yahoo Finance / Proactive",
+          "url": "https://finance.yahoo.com/technology/articles/micron-shares-fall-despite-earnings-212400328.html"
+        },
+        {
+          "headline": "Oil jumps 4% as Iran hits at least eight tankers in a day",
+          "body": "U.S. crude rose $3.17 to settle at $81.51 a barrel and Brent rose 4% to $89.66. Iran hit at least eight oil tankers in 24 hours, the most in a single day since the U.S.-Israeli war with Iran began in February. Energy stocks rose with the broader market.\nThe 10-year Treasury yield climbed to 4.99% from 4.90%, partly on inflation worries from higher oil.",
+          "why": "Higher oil feeds into inflation, which keeps pressure on the Fed to keep raising rates. That's the main risk hanging over this week's stock rally.",
+          "source": "Reuters",
+          "url": "https://live.euronext.com/en/financial-news/oil-prices-settle-4-middle-east-tanker-attacks-fan-supply-concerns"
+        }
+      ]
+    },
+    {
+      "title": "Defense, aerospace and manufacturing",
+      "items": [
+        {
+          "headline": "Army awards Dronebuster maker Dzyne a $500 million counter-drone contract",
+          "body": "The Army awarded Dzyne Technologies of Fairfax, Virginia, a contract worth up to $500 million for counter-drone systems, picked from 76 bids. The first order, about $866,000, covers handheld Dronebuster jammers for Army units. Work runs through December 2029.\nIt's part of the Pentagon's push to buy cheap drones and the tools to stop them, which Defense Secretary Hegseth proposed expanding to about $11.7 billion this week. Dzyne is a unit of Ondas Holdings.",
+          "why": "Counter-drone gear is one of the fastest-growing corners of defense spending, and contracts like this tend to go to smaller, newer suppliers rather than the big primes.",
+          "source": "DVIDS / Army contract announcement",
+          "url": "https://www.dvidshub.net/news/581419/jiatf-401-sustains-c-uas-marketplace-momentum-awards-500m-idiq-contract-dzyne-technologies"
+        },
+        {
+          "headline": "Philadelphia-area factory growth slows to a seven-month low",
+          "body": "The Philadelphia Fed's manufacturing index fell to 2.3 in December, far below the 12.3 forecast and its fourth straight decline. New orders rose and shipments stayed solid, but hiring slowed.\nFactories are less upbeat about the next six months: the future activity index fell 7 points to 26.4, its lowest since January. Plans for capital spending rose, though.",
+          "why": "Any reading above zero means growth, but a weak trend in factory surveys can be an early sign of a slowdown in industrial demand.",
+          "source": "Philadelphia Fed via Advisor Perspectives",
+          "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/17/philadelphia-fed-manufacturing-index-december-2026"
+        }
+      ]
+    },
+    {
+      "title": "Crypto",
+      "items": [
+        {
+          "headline": "Bitcoin slips back toward $44,000 as ETF outflows continue",
+          "body": "Bitcoin fell about 3% overnight to around $44,500, giving back Thursday's bounce and heading for a weekly loss. U.S. bitcoin ETFs have seen outflows for six straight trading days, totaling more than $1 billion. Ether fell about 4.6% to near $1,420.",
+          "why": "Bitcoin hasn't followed stocks higher this week, a sign that rising interest rates are weighing on the most speculative assets.",
+          "source": "Bloomberg via Swissinfo",
+          "url": "https://www.swissinfo.ch/eng/asian-stocks-rise,-yen-pares-gain-as-boj-hikes:-markets-wrap/92564074"
+        }
+      ]
+    }
+  ],
+  "watch": [
+    "Record options expiration today (about $7.6 trillion): expect choppy trading",
+    "University of Michigan consumer sentiment and inflation expectations, 7:00 AM PT",
+    "Micron and chip stocks at the open after Micron's outlook",
+    "Earnings today: Carnival, Darden Restaurants",
+    "Oil and tanker attacks in the Gulf",
+    "SpaceX Starship Flight 16, window opens Sunday Dec. 20 at 1 PM PT",
+    "PCE inflation report Wednesday Dec. 23; markets close early Thursday Dec. 24 and are closed for Christmas"
+  ],
+  "terms": [
+    {
+      "t": "Options expiration",
+      "d": "The day when a batch of options contracts expire, which can cause heavy, jumpy trading as traders close or adjust positions."
+    },
+    {
+      "t": "Guidance",
+      "d": "A company's own forecast of its sales or profit for a coming period, which often moves the stock more than the results just reported."
+    },
+    {
+      "t": "Gross margin",
+      "d": "The share of revenue left after paying the direct cost of making the product, a measure of how profitable each sale is."
+    },
+    {
+      "t": "IDIQ contract",
+      "d": "A government contract that sets a maximum value and lets the agency place orders over time, so the full amount may never be spent."
+    }
+  ]
 }
