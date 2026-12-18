@@ -470,7 +470,7 @@ let undo=null;
 function itemRow(x,opts={}){
   const over=x.kind==='task'&&!x.done&&x.date&&x.date<day();
   return `<div class="it ${x.done?'dn':''}" data-id="${x.id}">
-${x.kind==='task'?`<button class="ck" data-act="done" aria-label="Mark done">${x.done?'✓':''}</button>`:`<span class="kd" style="background:${KC[x.kind]}"></span>`}
+<button class="ck" data-act="done" aria-label="${x.done?'Mark not done':'Mark done'}"${x.kind==='task'||x.done?'':` style="border-color:${KC[x.kind]}"`}>${x.done?'✓':''}</button>
 <div class="tx" data-open="${x.id}"><div>${x.imp?'<b style="color:var(--ac2)">★ </b>':''}${esc(x.text)}</div><div class="wh">${x.project?'<span class="pj">'+esc(x.project)+'</span> ':''}${clBadge(x)}${x.kind==='note'?'Note':esc(when(x)||'No date')}${over?' · <b style="color:var(--bad)">Overdue</b>':''}</div></div>
 <button class="del" data-act="del" aria-label="Delete">×</button></div>`}
 function planner(){
@@ -515,7 +515,7 @@ function wirePlanner(){
   wireCapture();
   const find=el=>S.items.find(x=>x.id===el.closest('[data-id]').dataset.id);
   app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const x=find(b),a=b.dataset.act;
-    x.u=Date.now();if(a==='done'){x.done=!x.done;if(x.done)x.rev=true}
+    x.u=Date.now();if(a==='done'){x.done=!x.done;if(x.done)x.rev=true;x.man=Object.assign({},x.man,{done:x.u})}
     if(a==='del'){if(V.v==='item')V={tab:'plan',v:'home'};undo=x;S.items=S.items.filter(y=>y!==x);S.tomb[x.id]=Date.now();clearTimeout(window._ut);window._ut=setTimeout(()=>{undo=null;if(V.tab==='plan'||V.tab==='home')softRender()},6000)}
     if(a==='ok')x.rev=true;save();render();queueSync()});
   app.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{const x=find(b);x.kind=b.dataset.kind;x.u=Date.now();x.man=Object.assign({},x.man,{kind:x.u});save();render();queueSync()});
@@ -663,6 +663,7 @@ function merge(rem){
   S.items=Object.values(m).filter(x=>!tomb[x.id]);S.tomb=tomb;
   S.claude=rem.claude||S.claude;S.projects=rem.projects||S.projects||[];S.lastReview=rem.lastReview||S.lastReview||0;
   for(const k of ['plan','weekly','mynews','shifts','meals','proj','listinfo'])if(rem[k])S[k]=rem[k];
+  const rd=Object.assign({},rem.rmdone||{});for(const [k,v] of Object.entries(S.rmdone||{}))if(!rd[k]||(v.at||0)>=(rd[k].at||0))rd[k]=v;S.rmdone=rd;
   if(rem.holdings&&(!S.holdings||(rem.holdings.at||0)>(S.holdings.at||0)))S.holdings=rem.holdings;
   if(rem.profile&&(!S.profile||(rem.profile.at||0)>(S.profile.at||0)))S.profile=rem.profile}
 
@@ -681,8 +682,8 @@ async function sync(manual){
     else if(g.status!==404)throw new Error(g.status===401?'the access key was refused':g.status===403?'the key lacks permission':'GitHub error '+g.status);
     await ingestInbox();
     merge(rem);
-    const doc=Object.assign({},rem,{v:1,updated:Date.now(),items:S.items,tomb:S.tomb,claude:S.claude,projects:S.projects||[],lastReview:S.lastReview||0},S.holdings?{holdings:S.holdings}:{},S.profile?{profile:S.profile}:{});
-    const canon=d=>JSON.stringify({i:[...(d.items||[])].sort((a,b)=>a.id<b.id?-1:1),t:Object.keys(d.tomb||{}).sort(),h:(d.holdings||{}).at||0,p:(d.profile||{}).at||0});
+    const doc=Object.assign({},rem,{v:1,updated:Date.now(),items:S.items,tomb:S.tomb,claude:S.claude,projects:S.projects||[],lastReview:S.lastReview||0,rmdone:S.rmdone||{}},S.holdings?{holdings:S.holdings}:{},S.profile?{profile:S.profile}:{});
+    const canon=d=>JSON.stringify({i:[...(d.items||[])].sort((a,b)=>a.id<b.id?-1:1),t:Object.keys(d.tomb||{}).sort(),h:(d.holdings||{}).at||0,p:(d.profile||{}).at||0,r:JSON.stringify(d.rmdone||{})});
     const same=sha&&canon(doc)===canon(rem);
     if(same)break;
     const p=await gh('data.json',{method:'PUT',body:JSON.stringify(Object.assign({message:'App sync',content:b64e(JSON.stringify(doc,null,1)),branch:'main'},sha?{sha}:{}))});
@@ -725,7 +726,7 @@ ${c.next&&c.next.length?`<h3 class="sh">Next steps</h3><ol class="wl">${c.next.m
 ${c.draft?`<h3 class="sh">Draft</h3><div class="ex" style="white-space:pre-wrap" id="drft">${esc(c.draft)}</div><div class="nav"><button class="btn" id="dcopy">Copy draft</button></div>`:''}
 ${c.links&&c.links.length?`<h3 class="sh">Links</h3>${c.links.map(l=>/^https?:\/\//.test(l.url||'')?`<p style="margin:4px 0"><a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title||l.url)} ↗</a></p>`:'').join('')}`:''}
 ${c.at?`<p class="sub" style="font-size:12px">Reviewed ${esc(new Date(c.at).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</p>`:''}`:`<p class="sub" style="margin-top:16px">${tok()?'Claude hasn’t reviewed this yet. Reviews run around noon and 6 PM.':'Turn on Sync so Claude can review this.'}</p>`}
-<div class="nav" style="margin-top:20px"><button class="btn warn" data-act="del" data-id="${x.id}">Delete</button>${x.kind==='task'?`<button class="btn pri" data-act="done" data-id="${x.id}">${x.done?'Mark not done':'Mark done'}</button>`:''}</div>`}
+<div class="nav" style="margin-top:20px"><button class="btn warn" data-act="del" data-id="${x.id}">Delete</button><button class="btn pri" data-act="done" data-id="${x.id}">${x.done?'Mark not done':'Mark done'}</button></div>`}
 function wireDetail(x){if(!x)return;wirePlanner();
   const r=document.getElementById('rsend');if(r)r.onclick=()=>{const v=document.getElementById('rply').value.trim();if(!v)return;clearDraft('rply');x.reply=v;x.ru=Date.now();x.u=Date.now();save();render();queueSync();toast('Answer saved. Claude will use it at the next review.')};
   const i1=document.getElementById('ics1');if(i1)i1.onclick=()=>downloadIcs([x],'day-to-day-item');
@@ -757,18 +758,21 @@ function projHome(){const seg=V.ps||'proj';
   const segs=`<div class="seg g2" style="margin:14px 0">${[['proj','Projects'],['lists','Lists']].map(([k,l])=>`<button data-ps="${k}" class="${seg===k?'on':''}">${l}</button>`).join('')}</div>`;
   let body='';
   if(seg==='proj'){const ns=projNames();
-    body=ns.length?ns.map(n=>{const m=(S.proj||{})[n]||{};const open=S.items.filter(x=>x.project===n&&!x.done&&!x.list);const nt=open.filter(x=>x.kind==='task').length;const rm=(m.roadmap||[]).filter(r=>!r.done).length;
+    body=ns.length?ns.map(n=>{const m=(S.proj||{})[n]||{};const open=S.items.filter(x=>x.project===n&&!x.done&&!x.list);const nt=open.filter(x=>x.kind==='task').length;const rm=(m.roadmap||[]).filter(r=>!rmDone(n,r)).length;
       return `<button class="cont" data-proj="${esc(n)}"><div><span>${m.status?`<b style="color:${PST[m.status]||'var(--mute)'}">${esc(m.status)}</b> · `:''}${nt} open task${nt===1?'':'s'}${rm?` · ${rm} on roadmap`:''}</span><b>${esc(n)}</b>${m.desc?`<span class="sub" style="display:block;margin-top:2px;font-size:13px">${esc(m.desc)}</span>`:''}</div><span class="go">›</span></button>`}).join(''):'<div class="empty"><h3>No projects yet</h3><p class="sub">When Claude sorts a capture into a project, it shows up here with its tasks and roadmap.</p></div>'}
   else{const ns=listNames();
     body=ns.length?ns.map(n=>{const c=listItems(n).filter(x=>!x.done).length;const d=((S.listinfo||{})[n]||{}).desc;return `<button class="cont" data-list="${esc(n)}"><div><span>${c} item${c===1?'':'s'}</span><b>${esc(n)}</b>${d?`<span class="sub" style="display:block;margin-top:2px;font-size:13px">${esc(d)}</span>`:''}</div><span class="go">›</span></button>`}).join(''):'<div class="empty"><h3>No lists yet</h3><p class="sub">Capture things like “movie to watch: Dune” or “project idea: CNC sign business” and Claude files them into lists.</p></div>'}
   return `<div class="top"><h1>Projects</h1></div>${captureBox()}${segs}${body}`}
 function wireProj(){app.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{V.ps=b.dataset.ps;render()});wirePlanner()}
+const rmKey=(n,r)=>n+'|'+r.title;
+function rmDone(n,r){const o=(S.rmdone||{})[rmKey(n,r)];return o&&(o.at||0)>(r.at||0)?!!o.done:!!r.done}
+function wireRoadmap(n){app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const r=(((S.proj||{})[n]||{}).roadmap||[])[+b.dataset.rm];if(!r)return;S.rmdone=S.rmdone||{};S.rmdone[rmKey(n,r)]={done:!rmDone(n,r),at:Date.now()};save();render();queueSync()})}
 function projectView(n){const m=(S.proj||{})[n]||{};const back=`<button class="back" data-tab="proj">‹ Projects</button>`;
   const its=S.items.filter(x=>x.project===n&&!x.list);const open=its.filter(x=>!x.done),dn=its.filter(x=>x.done);
   const tasks=open.filter(x=>x.kind!=='note').sort(byWhen),notes=open.filter(x=>x.kind==='note');
-  const groups={};(m.roadmap||[]).forEach(r=>{const k=r.when||'Later';(groups[k]=groups[k]||[]).push(r)});
+  const groups={};(m.roadmap||[]).forEach((r0,i)=>{const r=Object.assign({},r0,{i,done:rmDone(n,r0)});const k=r.when||'Later';(groups[k]=groups[k]||[]).push(r)});
   const order=k=>({Now:0,Next:1,Later:3}[k]??2);
-  const rm=Object.keys(groups).sort((a,b)=>order(a)-order(b)||a.localeCompare(b)).map(k=>`<h3 class="sh">${esc(k)}</h3><ul class="rmap">${groups[k].map(r=>`<li class="${r.done?'dn':''}"><span class="ck">${r.done?'✓':''}</span><div><div>${esc(r.title)}</div>${r.note?`<div class="sub" style="font-size:13px">${esc(r.note)}</div>`:''}</div></li>`).join('')}</ul>`).join('');
+  const rm=Object.keys(groups).sort((a,b)=>order(a)-order(b)||a.localeCompare(b)).map(k=>`<h3 class="sh">${esc(k)}</h3><ul class="rmap">${groups[k].map(r=>`<li class="${r.done?'dn':''}"><button class="ck" data-rm="${r.i}" aria-label="${r.done?'Mark not done':'Mark done'}">${r.done?'✓':''}</button><div><div>${esc(r.title)}</div>${r.note?`<div class="sub" style="font-size:13px">${esc(r.note)}</div>`:''}</div></li>`).join('')}</ul>`).join('');
   return back+`<p class="sub" style="margin:0">${m.status?esc(m.status):'Project'}</p><h1>${esc(n)}</h1>${m.desc?`<p class="lead" style="margin-top:10px">${esc(m.desc)}</p>`:''}${m.note?String(m.note).split(/\n+/).map(p=>`<p class="sub" style="margin-top:8px">${esc(p)}</p>`).join(''):''}
 <h2 style="margin:20px 0 6px">Tasks and events</h2>${tasks.length?tasks.map(x=>itemRow(x)).join(''):'<p class="sub">No open tasks.</p>'}
 <h2 style="margin:20px 0 6px">Roadmap</h2>${rm||'<p class="sub">Claude will sketch a roadmap at the next review.</p>'}
@@ -830,8 +834,8 @@ function renderInner(){
   if(V.tab==='plan'&&V.v==='weekly'){app.innerHTML=weeklyView();return}
   if(V.tab==='meals'&&V.v==='recipe'){app.innerHTML=recipeView(V.id);return}
   if(V.tab==='meals'){app.innerHTML=mealsView();wireMeals();return}
-  if(V.tab==='proj'&&V.v==='project'){app.innerHTML=projectView(V.id);return}
-  if(V.tab==='proj'&&V.v==='list'){app.innerHTML=listView(V.id);return}
+  if(V.tab==='proj'&&V.v==='project'){app.innerHTML=projectView(V.id);wirePlanner();wireRoadmap(V.id);return}
+  if(V.tab==='proj'&&V.v==='list'){app.innerHTML=listView(V.id);wirePlanner();return}
   if(V.tab==='proj'){app.innerHTML=projHome();wireProj();return}
   if(V.tab==='plan'&&V.v==='settings'){app.innerHTML=settings();wireSettings();return}
   if(V.tab==='plan'&&V.v==='item'){const x=S.items.find(i=>i.id===V.id);app.innerHTML=detail(x);wireDetail(x);return}
