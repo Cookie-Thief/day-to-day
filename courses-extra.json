@@ -6,7 +6,7 @@
    "lesson": [
     [
      "Noise sets the floor",
-     "Every receiver hears thermal noise of power N = kTBF. At room temperature kT is −174 dBm per hertz, so a 1 MHz receiver with a 3 dB noise figure sits at about −111 dBm. An echo must stand clear of that floor to be seen.",
+     "Every receiver hears thermal noise of power N = kTBF. At room temperature kT is \u2212174 dBm per hertz, so a 1 MHz receiver with a 3 dB noise figure sits at about \u2212111 dBm. An echo must stand clear of that floor to be seen.",
      "Wider bandwidth and worse noise figure raise the floor."
     ],
     [
@@ -16,7 +16,7 @@
     ],
     [
      "Add pulses together",
-     "Coherently adding N pulses grows the signal N times faster than the noise power, a gain of 10·log₁₀(N) dB. Sixteen pulses buy 12 dB, which lets the radar see much weaker or farther targets.",
+     "Coherently adding N pulses grows the signal N times faster than the noise power, a gain of 10\u00b7log\u2081\u2080(N) dB. Sixteen pulses buy 12 dB, which lets the radar see much weaker or farther targets.",
      "Integration trades time on target for sensitivity."
     ],
     [
@@ -29,43 +29,43 @@
     {
      "h": "Thermal noise and the noise floor",
      "p": [
-      "Any resistor or receiver above absolute zero produces random voltage from the thermal motion of electrons. Its available power is N = k·T·B, where k is Boltzmann's constant (1.38 × 10⁻²³ J/K), T the temperature in kelvin and B the receiver bandwidth in hertz. At the reference temperature of 290 K, kT is 4.0 × 10⁻²¹ W/Hz, which engineers remember as −174 dBm/Hz.",
-      "Real receivers add their own noise on top. The noise figure F (in dB) says how much worse the receiver is than an ideal one at 290 K, so the noise floor referred to the input is −174 dBm + 10·log₁₀(B) + F. The bandwidth is usually matched to the pulse: roughly B ≈ 1/τ, so short pulses force a wide bandwidth and a higher floor. That is one more reason pulse compression matters: it keeps bandwidth for resolution while the long pulse keeps energy."
+      "Any resistor or receiver above absolute zero produces random voltage from the thermal motion of electrons. Its available power is N = k\u00b7T\u00b7B, where k is Boltzmann's constant (1.38 \u00d7 10\u207b\u00b2\u00b3 J/K), T the temperature in kelvin and B the receiver bandwidth in hertz. At the reference temperature of 290 K, kT is 4.0 \u00d7 10\u207b\u00b2\u00b9 W/Hz, which engineers remember as \u2212174 dBm/Hz.",
+      "Real receivers add their own noise on top. The noise figure F (in dB) says how much worse the receiver is than an ideal one at 290 K, so the noise floor referred to the input is \u2212174 dBm + 10\u00b7log\u2081\u2080(B) + F. The bandwidth is usually matched to the pulse: roughly B \u2248 1/\u03c4, so short pulses force a wide bandwidth and a higher floor. That is one more reason pulse compression matters: it keeps bandwidth for resolution while the long pulse keeps energy."
      ],
-     "ex": "B = 1 MHz, F = 3 dB: 10·log₁₀(10⁶) = 60 dB, so N = −174 + 60 + 3 = −111 dBm (about 8 × 10⁻¹⁵ W). An echo of −98 dBm is then 13 dB above the floor, roughly what a single pulse needs for reliable detection."
+     "ex": "B = 1 MHz, F = 3 dB: 10\u00b7log\u2081\u2080(10\u2076) = 60 dB, so N = \u2212174 + 60 + 3 = \u2212111 dBm (about 8 \u00d7 10\u207b\u00b9\u2075 W). An echo of \u221298 dBm is then 13 dB above the floor, roughly what a single pulse needs for reliable detection."
     },
     {
      "h": "Probability of detection and false alarm",
      "p": [
       "After the matched filter, the radar takes the magnitude (or magnitude squared) of the signal in each range cell and compares it to a threshold. Noise alone occasionally exceeds it: that is a false alarm, and its chance in one cell is Pfa. A real target pushes the value up; the chance it crosses is Pd.",
-      "For Gaussian receiver noise passed through a square-law detector, the noise power in a cell follows an exponential distribution, so Pfa = exp(−T/Pn), where T is the threshold and Pn the mean noise power. Solving, T/Pn = ln(1/Pfa). Typical search radars use Pfa between 10⁻⁴ and 10⁻⁸, because the radar makes an enormous number of decisions: roughly one per range cell per pulse, which for a 1 MHz bandwidth is about a million per second. At Pfa = 10⁻⁶ that is still about one false alarm per second, which later tracking logic must reject.",
-      "How much signal-to-noise ratio is needed depends on both numbers. For a steady (non-fluctuating) target, a single pulse needs about 13 dB SNR for Pd = 0.9 at Pfa = 10⁻⁶. Fluctuating targets, modelled by the Swerling cases, need several dB more for the same Pd because the echo sometimes fades."
+      "For Gaussian receiver noise passed through a square-law detector, the noise power in a cell follows an exponential distribution, so Pfa = exp(\u2212T/Pn), where T is the threshold and Pn the mean noise power. Solving, T/Pn = ln(1/Pfa). Typical search radars use Pfa between 10\u207b\u2074 and 10\u207b\u2078, because the radar makes an enormous number of decisions: roughly one per range cell per pulse, which for a 1 MHz bandwidth is about a million per second. At Pfa = 10\u207b\u2076 that is still about one false alarm per second, which later tracking logic must reject.",
+      "How much signal-to-noise ratio is needed depends on both numbers. For a steady (non-fluctuating) target, a single pulse needs about 13 dB SNR for Pd = 0.9 at Pfa = 10\u207b\u2076. Fluctuating targets, modelled by the Swerling cases, need several dB more for the same Pd because the echo sometimes fades."
      ],
-     "ex": "Pfa = 10⁻⁶: T/Pn = ln(10⁶) = 13.8, which is 10·log₁₀(13.8) = 11.4 dB above the mean noise power. Relaxing to Pfa = 10⁻⁴ lowers it to ln(10⁴) = 9.2, or 9.6 dB."
+     "ex": "Pfa = 10\u207b\u2076: T/Pn = ln(10\u2076) = 13.8, which is 10\u00b7log\u2081\u2080(13.8) = 11.4 dB above the mean noise power. Relaxing to Pfa = 10\u207b\u2074 lowers it to ln(10\u2074) = 9.2, or 9.6 dB."
     },
     {
      "h": "The matched filter",
      "p": [
       "The receiver filter that gives the highest possible peak SNR for a known pulse in white noise is the matched filter: its impulse response is the time-reversed copy of the transmitted waveform. In practice this is a correlation of the received signal against a stored replica, which is exactly the operation that performs pulse compression on a chirp.",
-      "A useful result is that the peak SNR at the matched filter output depends only on the pulse energy E divided by the noise spectral density N₀, not on the pulse shape. Doubling the pulse length at the same peak power doubles the energy and adds 3 dB of SNR, whatever the modulation. Waveform design therefore decides resolution and sidelobes, while energy decides sensitivity."
+      "A useful result is that the peak SNR at the matched filter output depends only on the pulse energy E divided by the noise spectral density N\u2080, not on the pulse shape. Doubling the pulse length at the same peak power doubles the energy and adds 3 dB of SNR, whatever the modulation. Waveform design therefore decides resolution and sidelobes, while energy decides sensitivity."
      ]
     },
     {
      "h": "Integrating many pulses",
      "p": [
-      "A radar usually keeps its beam on a target for many pulses. If the radar keeps phase coherence, it can add the complex returns: the target adds in phase, N times in voltage (N² in power), while noise adds randomly, N times in power. The SNR gain is therefore N, or 10·log₁₀(N) dB. The FFT used in pulse-Doppler processing does exactly this, one Doppler bin at a time.",
+      "A radar usually keeps its beam on a target for many pulses. If the radar keeps phase coherence, it can add the complex returns: the target adds in phase, N times in voltage (N\u00b2 in power), while noise adds randomly, N times in power. The SNR gain is therefore N, or 10\u00b7log\u2081\u2080(N) dB. The FFT used in pulse-Doppler processing does exactly this, one Doppler bin at a time.",
       "Non-coherent integration adds magnitudes after detection, which is simpler and tolerates phase wander, but it gains less than N, especially when single-pulse SNR is low. Either way, integration costs time on target: a search radar must balance dwell time against how quickly it revisits each beam position. In the radar range equation, the required SNR drops by the integration gain, so range grows by the fourth root of that gain."
      ],
-     "ex": "16 pulses coherently: 10·log₁₀(16) = 12.0 dB. The required single-pulse SNR falls from about 13 dB to about 1 dB. Since range scales with SNR^(1/4), detection range improves by 10^(1.2/4) = 2.0 times."
+     "ex": "16 pulses coherently: 10\u00b7log\u2081\u2080(16) = 12.0 dB. The required single-pulse SNR falls from about 13 dB to about 1 dB. Since range scales with SNR^(1/4), detection range improves by 10^(1.2/4) = 2.0 times."
     },
     {
      "h": "Cell-averaging CFAR",
      "p": [
       "The noise level in a real radar is not fixed. Rain, sea clutter, jamming and receiver gain changes shift it by tens of dB. A fixed threshold set for quiet conditions floods the display with false alarms in rain; one set for rain goes blind in clear air. Constant false alarm rate (CFAR) processing solves this by estimating the noise locally.",
-      "In cell-averaging CFAR (CA-CFAR), the cell under test sits in the middle of a sliding window. A few guard cells on each side are skipped, so a target's own energy spilling into neighbours does not raise its threshold. The remaining N reference cells are averaged to estimate the noise power, and the threshold is that estimate times a multiplier α. For a square-law detector in exponential noise, α = N·(Pfa^(−1/N) − 1).",
+      "In cell-averaging CFAR (CA-CFAR), the cell under test sits in the middle of a sliding window. A few guard cells on each side are skipped, so a target's own energy spilling into neighbours does not raise its threshold. The remaining N reference cells are averaged to estimate the noise power, and the threshold is that estimate times a multiplier \u03b1. For a square-law detector in exponential noise, \u03b1 = N\u00b7(Pfa^(\u22121/N) \u2212 1).",
       "Because the estimate itself is noisy, CA-CFAR needs a slightly higher threshold than an ideal detector that knew the noise exactly. This CFAR loss is typically 1 to 2 dB with 16 to 32 reference cells and shrinks as N grows, but a larger window adapts more slowly to changes in clutter."
      ],
-     "ex": "N = 16, Pfa = 10⁻⁶: Pfa^(−1/16) = 10^(0.375) = 2.37, so α = 16 × 1.37 = 21.9, or 13.4 dB. An ideal detector would use 11.4 dB, so the CFAR loss is about 2 dB."
+     "ex": "N = 16, Pfa = 10\u207b\u2076: Pfa^(\u22121/16) = 10^(0.375) = 2.37, so \u03b1 = 16 \u00d7 1.37 = 21.9, or 13.4 dB. An ideal detector would use 11.4 dB, so the CFAR loss is about 2 dB."
     },
     {
      "h": "When CA-CFAR fails, and what comes next",
@@ -79,23 +79,23 @@
    "cards": [
     [
      "kT at 290 K",
-     "−174 dBm/Hz (4.0 × 10⁻²¹ W/Hz)"
+     "\u2212174 dBm/Hz (4.0 \u00d7 10\u207b\u00b2\u00b9 W/Hz)"
     ],
     [
      "Noise floor",
-     "−174 dBm + 10·log₁₀(B) + NF"
+     "\u2212174 dBm + 10\u00b7log\u2081\u2080(B) + NF"
     ],
     [
      "Pfa for square-law detector",
-     "Pfa = exp(−T/Pn), so T/Pn = ln(1/Pfa)"
+     "Pfa = exp(\u2212T/Pn), so T/Pn = ln(1/Pfa)"
     ],
     [
      "Coherent integration gain",
-     "10·log₁₀(N) dB for N pulses"
+     "10\u00b7log\u2081\u2080(N) dB for N pulses"
     ],
     [
      "CA-CFAR multiplier",
-     "α = N·(Pfa^(−1/N) − 1)"
+     "\u03b1 = N\u00b7(Pfa^(\u22121/N) \u2212 1)"
     ],
     [
      "Guard cells",
@@ -108,18 +108,18 @@
      "q": "A receiver has 2 MHz bandwidth and a 4 dB noise figure. What is its noise floor, in dBm?",
      "v": -107,
      "tol": 0.5,
-     "w": "10·log₁₀(2 × 10⁶) = 63 dB. N = −174 + 63 + 4 = −107 dBm."
+     "w": "10\u00b7log\u2081\u2080(2 \u00d7 10\u2076) = 63 dB. N = \u2212174 + 63 + 4 = \u2212107 dBm."
     },
     {
      "t": "num",
      "q": "How much SNR gain, in dB, does coherently integrating 32 pulses give?",
      "v": 15.05,
      "tol": 0.1,
-     "w": "10·log₁₀(32) = 15.05 dB."
+     "w": "10\u00b7log\u2081\u2080(32) = 15.05 dB."
     },
     {
      "t": "mc",
-     "q": "Lowering the detection threshold will…",
+     "q": "Lowering the detection threshold will\u2026",
      "o": [
       "Raise both Pd and Pfa",
       "Raise Pd and lower Pfa",
@@ -131,7 +131,7 @@
     },
     {
      "t": "mc",
-     "q": "Two aircraft fly close together and CA-CFAR detects only one. The most likely cause is…",
+     "q": "Two aircraft fly close together and CA-CFAR detects only one. The most likely cause is\u2026",
      "o": [
       "The second aircraft sits in the first one's reference cells and raises the threshold",
       "Coherent integration cancelled one return",
@@ -151,6 +151,153 @@
      "w": "Constant false alarm rate: the threshold adapts so Pfa stays fixed as noise changes."
     }
    ]
+  },
+  {
+   "id": "r5",
+   "title": "Tracking: from detections to Kalman filters",
+   "lesson": [
+    [
+     "Detections are not tracks",
+     "Each scan the detector reports plots: a range, an angle and a time, some of them false alarms. A tracker links plots from scan to scan into tracks, each with a position, a velocity and an estimate of how uncertain both are.",
+     "A track is a story told across many scans."
+    ],
+    [
+     "Predict, then gate",
+     "Before each new scan the tracker predicts where every track should be. Only plots that fall inside a gate around that prediction are allowed to update the track, which keeps clutter and other targets from hijacking it.",
+     "Good prediction makes small gates and clean association."
+    ],
+    [
+     "Blend prediction and measurement",
+     "The new estimate is a weighted average of where you predicted the target would be and where you measured it. The alpha-beta filter uses fixed weights; the Kalman filter computes the best weights each scan from the uncertainties.",
+     "Trust whichever source is less uncertain."
+    ],
+    [
+     "Maneuvers break simple models",
+     "A constant-velocity model lags behind a turning target. Trackers add process noise or run several motion models at once (IMM) so they stay smooth on straight legs and still follow hard turns.",
+     "Process noise is how much you expect the target to surprise you."
+    ]
+   ],
+   "deep": [
+    {
+     "h": "From plots to tracks",
+     "p": [
+      "A search radar's detector produces plots: a measured range, azimuth (and often elevation and Doppler) stamped with a time. On its own a plot says nothing about where the object is going, and a fraction of plots are false alarms or clutter that slipped past CFAR. The tracker's job is to decide which plots belong together, estimate each object's state (position and velocity, sometimes acceleration), and report how confident it is.",
+      "Tracks have a life cycle. A plot that matches no existing track starts a tentative track. Confirmation usually uses M-of-N logic: if the tentative track gets, say, 3 associated plots in its next 5 scans it is confirmed and shown to the operator; otherwise it is dropped. Confirmed tracks that miss several updates in a row are coasted on prediction and eventually deleted. Track-while-scan radars do all this from routine search updates; phased arrays can also schedule dedicated track dwells on important targets, updating them far more often than the search rate."
+     ],
+     "ex": "With Pfa = 10\u207b\u2076 and a million cells per scan, about one false plot appears per scan. For noise to fake a confirmed track under 3-of-5 logic it must land in the same small gate three times in five scans, which is extremely unlikely, while a real target with Pd = 0.8 passes 3-of-5 about 94% of the time."
+    },
+    {
+     "h": "Prediction, gating and data association",
+     "p": [
+      "Every scan the tracker first predicts each track forward to the new time using a motion model, typically constant velocity: x\u209a = x + v\u00b7T. The prediction has an uncertainty that grows with time since the last update. Around the predicted measurement the tracker draws a gate, an ellipse sized by the combined prediction and measurement uncertainty S. A plot with residual \u03bd (measured minus predicted) is inside the gate if the normalised distance d\u00b2 = \u03bd\u1d40S\u207b\u00b9\u03bd is below a threshold taken from the chi-square distribution: for two measured coordinates, d\u00b2 < 9.21 keeps 99% of true returns.",
+      "When several plots fall in one gate, or one plot falls in several gates, the tracker must associate. Nearest neighbour takes the closest plot. Global nearest neighbour solves an assignment problem across all tracks at once so no plot is used twice. Probabilistic data association (PDA and JPDA) updates with a weighted blend of every plot in the gate, and multiple hypothesis tracking (MHT) carries competing interpretations forward for a few scans before committing. Dense clutter and crossing targets are where these choices matter most."
+     ]
+    },
+    {
+     "h": "The alpha-beta filter",
+     "p": [
+      "The simplest practical tracker keeps a position and velocity per track and corrects both with fixed gains. After predicting x\u209a = x + v\u00b7T and v\u209a = v, it forms the residual r = z \u2212 x\u209a and updates: smoothed position x = x\u209a + \u03b1\u00b7r, smoothed velocity v = v\u209a + (\u03b2/T)\u00b7r. The gains lie between 0 and 1. Large \u03b1 and \u03b2 follow the measurements closely (responsive but noisy); small gains smooth heavily but lag when the target changes course.",
+      "A well-known pairing is the Benedict-Bordner relation \u03b2 = \u03b1\u00b2/(2 \u2212 \u03b1), which balances noise reduction against transient lag. Alpha-beta filters are cheap and were the workhorse of early track-while-scan systems; adding a third gain for acceleration gives the alpha-beta-gamma filter. Their weakness is that the gains are fixed, while the right gains depend on how good the measurement and the prediction currently are."
+     ],
+     "ex": "T = 1 s. Last estimate: x = 1000 m, v = 200 m/s, so x\u209a = 1200 m. The new plot is z = 1215 m, residual r = 15 m. With \u03b1 = 0.5 and \u03b2 = 0.2: x = 1200 + 0.5\u00b715 = 1207.5 m, v = 200 + 0.2\u00b715/1 = 203 m/s. The next prediction is 1207.5 + 203 = 1410.5 m."
+    },
+    {
+     "h": "The Kalman filter",
+     "p": [
+      "The Kalman filter is the alpha-beta filter with gains computed optimally every update. It carries a state vector x and a covariance matrix P describing its uncertainty. Predict: x = F\u00b7x and P = F\u00b7P\u00b7F\u1d40 + Q, where F is the motion model and Q the process noise (how much the real target can deviate from the model). Update: the residual covariance is S = H\u00b7P\u00b7H\u1d40 + R, with H mapping state to measurement and R the measurement noise; the gain is K = P\u00b7H\u1d40\u00b7S\u207b\u00b9; then x = x + K\u00b7(z \u2212 H\u00b7x) and P = (I \u2212 K\u00b7H)\u00b7P.",
+      "In one dimension the logic is transparent. The gain is K = P/(P + R): if the prediction is much more uncertain than the measurement, K approaches 1 and the filter jumps to the measurement; if the measurement is noisier, K falls toward 0 and the filter trusts the prediction. The updated variance is always smaller than either input, because two independent estimates combined beat either alone. For a linear model with Gaussian noise, no other estimator has lower mean squared error. With constant T, Q and R the gains settle to steady values, and the steady-state Kalman filter for a constant-velocity target is exactly an alpha-beta filter."
+     ],
+     "ex": "Predicted position variance P = 100 m\u00b2 (\u03c3 = 10 m), measurement variance R = 25 m\u00b2 (\u03c3 = 5 m). K = 100/125 = 0.8, so the estimate moves 80% of the way to the plot. New variance P = (1 \u2212 0.8)\u00b7100 = 20 m\u00b2 (\u03c3 \u2248 4.5 m), better than the 5 m measurement alone."
+    },
+    {
+     "h": "Measurement geometry: range is good, angle degrades with distance",
+     "p": [
+      "Radars measure in polar coordinates. Range accuracy depends on bandwidth and SNR and is often a few metres. Angle accuracy is a fraction of the beamwidth (monopulse does better at high SNR), but an angle error \u03c3\u03b8 becomes a cross-range position error of R\u00b7\u03c3\u03b8, which grows with distance. At long range the measurement uncertainty is a thin ellipse, short along the line of sight and long across it.",
+      "Because the measurement is nonlinear in Cartesian coordinates, trackers either convert plots to Cartesian with a matching covariance (converted-measurement filter) or keep the state Cartesian and linearise the polar measurement each update (the extended Kalman filter). Unscented and particle filters handle stronger nonlinearities at more computational cost. Fusing a second radar from a different direction shrinks the long axis of the ellipse dramatically, which is a key reason networks of sensors track better than any one alone."
+     ],
+     "ex": "At R = 50 km with angle error \u03c3\u03b8 = 1 mrad (0.057\u00b0), cross-range error is 50,000 \u00d7 0.001 = 50 m, while range error may be 10 m. The same radar at 150 km gives 150 m cross-range."
+    },
+    {
+     "h": "Maneuvering targets and IMM",
+     "p": [
+      "A constant-velocity model assumes acceleration is small random noise. When a fighter pulls a hard turn, the residuals grow, and a filter tuned for smooth flight lags behind, sometimes far enough that the target leaves the gate and the track is lost. Raising Q fixes the lag but makes every straight-line track noisier.",
+      "The standard answer is the interacting multiple model (IMM) filter: run several Kalman filters in parallel, for example one constant-velocity and one coordinated-turn or high-Q model, and continuously weight them by how well each explains the recent residuals. On straight legs the quiet model dominates and tracks are smooth; at the start of a turn the maneuver model's probability rises within a scan or two. Higher update rates also help, since a shorter T means less unmodelled motion between looks, which is one reason electronically steered arrays track agile targets so well."
+     ],
+     "ex": "A 5 g turn is a lateral acceleration of about 49 m/s\u00b2. Over a 1 s update the target departs from its straight-line prediction by \u00bd\u00b7a\u00b7T\u00b2 = 0.5 \u00d7 49 \u00d7 1 = 24.5 m; over a 4 s scan it is 0.5 \u00d7 49 \u00d7 16 = 392 m, likely outside a gate built for straight flight."
+    }
+   ],
+   "cards": [
+    [
+     "M-of-N track confirmation",
+     "A tentative track becomes confirmed only if it gets M associated plots in N scans (for example 3 of 5), which rejects false-alarm tracks."
+    ],
+    [
+     "Gate",
+     "A region around a track's predicted measurement; only plots inside it may update the track. Sized from the residual covariance S."
+    ],
+    [
+     "Alpha-beta update",
+     "x = x\u209a + \u03b1\u00b7r, v = v\u209a + (\u03b2/T)\u00b7r, where r = z \u2212 x\u209a is the residual."
+    ],
+    [
+     "Scalar Kalman gain",
+     "K = P/(P + R). Large prediction uncertainty P pushes K toward 1; large measurement noise R pushes it toward 0."
+    ],
+    [
+     "Process noise Q",
+     "How much the true target may deviate from the motion model. Higher Q follows maneuvers better but gives noisier tracks."
+    ],
+    [
+     "IMM",
+     "Interacting multiple model: parallel filters with different motion models, blended by how well each explains recent measurements."
+    ]
+   ],
+   "quiz": [
+    {
+     "t": "num",
+     "q": "An alpha-beta tracker predicts 5000 m; the plot is at 5040 m; \u03b1 = 0.6. What is the smoothed position, in metres?",
+     "v": 5024,
+     "tol": 0.5,
+     "w": "r = 5040 \u2212 5000 = 40 m. x = 5000 + 0.6 \u00d7 40 = 5024 m."
+    },
+    {
+     "t": "num",
+     "q": "A Kalman filter's predicted position variance is 64 m\u00b2 and the measurement variance is 16 m\u00b2. What is the updated variance, in m\u00b2?",
+     "v": 12.8,
+     "tol": 0.05,
+     "w": "K = 64/80 = 0.8; P = (1 \u2212 0.8) \u00d7 64 = 12.8 m\u00b2. Equivalently 1/(1/64 + 1/16) = 12.8."
+    },
+    {
+     "t": "num",
+     "q": "A radar measures angle with 0.5 mrad error. What is the cross-range position error at 80 km, in metres?",
+     "v": 40,
+     "tol": 0.5,
+     "w": "R\u00b7\u03c3\u03b8 = 80,000 \u00d7 0.0005 = 40 m."
+    },
+    {
+     "t": "mc",
+     "q": "As measurement noise R grows much larger than the prediction uncertainty P, the Kalman gain\u2026",
+     "o": [
+      "Approaches 0, so the filter trusts its prediction",
+      "Approaches 1, so the filter jumps to each measurement",
+      "Stays fixed at 0.5",
+      "Becomes negative"
+     ],
+     "a": 0,
+     "w": "K = P/(P + R) falls toward 0 when R dominates: noisy plots barely move the estimate."
+    },
+    {
+     "t": "txt",
+     "q": "What filter runs several motion models in parallel and blends them to follow maneuvering targets? (Give the full name or acronym.)",
+     "acc": [
+      "interacting multiple model",
+      "IMM",
+      "interacting multiple models",
+      "IMM filter"
+     ],
+     "w": "The interacting multiple model (IMM) filter weights each model by how well it explains recent residuals."
+    }
+   ]
   }
  ],
  "mfg": [
@@ -160,7 +307,7 @@
    "lesson": [
     [
      "Why plus-minus isn't enough",
-     "Coordinate ± tolerances make square zones, stack up errors from edge to edge and never say which surface to measure from. GD&T (ASME Y14.5) defines each feature's allowed zone relative to stated datums.",
+     "Coordinate \u00b1 tolerances make square zones, stack up errors from edge to edge and never say which surface to measure from. GD&T (ASME Y14.5) defines each feature's allowed zone relative to stated datums.",
      "GD&T says what matters and how to measure it."
     ],
     [
@@ -170,8 +317,8 @@
     ],
     [
      "Position uses a round zone",
-     "A position tolerance of Ø0.2 lets the hole's axis sit anywhere in a 0.2 mm diameter cylinder around true position. A round zone holding the same parts gives 57% more area than the square zone it replaces.",
-     "Round zones accept good parts that ± rejects."
+     "A position tolerance of \u00d80.2 lets the hole's axis sit anywhere in a 0.2 mm diameter cylinder around true position. A round zone holding the same parts gives 57% more area than the square zone it replaces.",
+     "Round zones accept good parts that \u00b1 rejects."
     ],
     [
      "MMC gives bonus tolerance",
@@ -183,7 +330,7 @@
     {
      "h": "The feature control frame",
      "p": [
-      "Every GD&T callout is a feature control frame, a box read left to right. The first cell holds the geometric characteristic symbol. The second holds the tolerance: a Ø in front means the zone is cylindrical, and a material condition modifier such as Ⓜ (MMC) or Ⓛ (LMC) may follow. The remaining cells name datum references in order of precedence: primary, secondary, tertiary.",
+      "Every GD&T callout is a feature control frame, a box read left to right. The first cell holds the geometric characteristic symbol. The second holds the tolerance: a \u00d8 in front means the zone is cylindrical, and a material condition modifier such as \u24c2 (MMC) or \u24c1 (LMC) may follow. The remaining cells name datum references in order of precedence: primary, secondary, tertiary.",
       "Dimensions that locate a toleranced feature are basic dimensions, shown in a box. A basic dimension is the theoretically exact distance to true position; it carries no tolerance of its own. All the allowed variation lives in the feature control frame, which is what stops tolerances stacking up across a chain of dimensions."
      ]
     },
@@ -206,28 +353,28 @@
     {
      "h": "Position: converting from plus-minus",
      "p": [
-      "With coordinate tolerancing, ±0.1 mm in X and Y makes a 0.2 × 0.2 mm square zone. But the corner of that square is farther from the centre than its sides: 0.141 mm. A hole off by 0.14 mm diagonally is accepted, while one off by 0.11 mm straight along X is rejected, even though it is closer to true position. Function, such as whether a bolt fits, depends only on the distance from true position, so a circular zone makes more sense.",
-      "The circle that passes through the square's corners has diameter 2·√(Δx² + Δy²). Using it keeps every part the old tolerance accepted and adds the parts in the circle outside the square, about 57% more area. When inspecting, a measured hole's position deviation as a diameter is 2·√(Δx² + Δy²) from true position."
+      "With coordinate tolerancing, \u00b10.1 mm in X and Y makes a 0.2 \u00d7 0.2 mm square zone. But the corner of that square is farther from the centre than its sides: 0.141 mm. A hole off by 0.14 mm diagonally is accepted, while one off by 0.11 mm straight along X is rejected, even though it is closer to true position. Function, such as whether a bolt fits, depends only on the distance from true position, so a circular zone makes more sense.",
+      "The circle that passes through the square's corners has diameter 2\u00b7\u221a(\u0394x\u00b2 + \u0394y\u00b2). Using it keeps every part the old tolerance accepted and adds the parts in the circle outside the square, about 57% more area. When inspecting, a measured hole's position deviation as a diameter is 2\u00b7\u221a(\u0394x\u00b2 + \u0394y\u00b2) from true position."
      ],
-     "ex": "Old drawing: ±0.1 in X and Y. Equivalent position zone: 2 × √(0.1² + 0.1²) = Ø0.283. A hole measured at Δx = 0.12, Δy = 0.05 deviates by 2 × √(0.0144 + 0.0025) = 2 × 0.130 = Ø0.26, inside Ø0.283, so it passes, although ± tolerancing would have rejected it for X."
+     "ex": "Old drawing: \u00b10.1 in X and Y. Equivalent position zone: 2 \u00d7 \u221a(0.1\u00b2 + 0.1\u00b2) = \u00d80.283. A hole measured at \u0394x = 0.12, \u0394y = 0.05 deviates by 2 \u00d7 \u221a(0.0144 + 0.0025) = 2 \u00d7 0.130 = \u00d80.26, inside \u00d80.283, so it passes, although \u00b1 tolerancing would have rejected it for X."
     },
     {
      "h": "MMC, bonus tolerance and virtual condition",
      "p": [
-      "Maximum material condition is the size where the part holds the most material: the smallest hole, the largest pin. That is the worst case for assembly. When a hole is larger than MMC, it can move off position and still clear a bolt. Specifying position at MMC lets inspection add that extra room, called bonus tolerance, to the stated position tolerance. Total allowed position = stated tolerance + (actual size − MMC size), for a hole.",
+      "Maximum material condition is the size where the part holds the most material: the smallest hole, the largest pin. That is the worst case for assembly. When a hole is larger than MMC, it can move off position and still clear a bolt. Specifying position at MMC lets inspection add that extra room, called bonus tolerance, to the stated position tolerance. Total allowed position = stated tolerance + (actual size \u2212 MMC size), for a hole.",
       "Virtual condition is the worst-case boundary the feature generates: for a hole, MMC size minus the position tolerance; for a pin, MMC size plus the tolerance. It is the size of the fixed functional gauge pin that checks the hole, which is why MMC callouts are popular in production: a simple go gauge tests size and position together.",
       "Use RFS (regardless of feature size, the default with no modifier) when position matters for something other than clearance, such as balance, seal compression or a press fit, where bonus tolerance would hurt function."
      ],
-     "ex": "Hole Ø10.0–10.2, position Ø0.1 Ⓜ. At Ø10.0 the allowed position is Ø0.1. A hole measured at Ø10.15 gets 0.15 bonus, so Ø0.25 is allowed. Virtual condition = 10.0 − 0.1 = Ø9.9, so a Ø9.9 gauge pin at true position checks it."
+     "ex": "Hole \u00d810.0\u201310.2, position \u00d80.1 \u24c2. At \u00d810.0 the allowed position is \u00d80.1. A hole measured at \u00d810.15 gets 0.15 bonus, so \u00d80.25 is allowed. Virtual condition = 10.0 \u2212 0.1 = \u00d89.9, so a \u00d89.9 gauge pin at true position checks it."
     },
     {
      "h": "Fastener formulas: tolerancing a bolted joint",
      "p": [
-      "GD&T gives two quick formulas for clearance holes. In a floating fastener joint, a bolt passes through clearance holes in both parts and is held by a nut. Each part's position tolerance at MMC can be T = H − F, where H is the hole's MMC (smallest) diameter and F the fastener's MMC (largest) diameter.",
-      "In a fixed fastener joint, one part has a threaded hole or press-fit stud, so the fastener cannot move there. The clearance must be shared: T₁ + T₂ = H − F, often split evenly. If the threaded hole is short and the mating part is thick, add a projected tolerance zone Ⓟ so the zone extends above the threaded hole, where a tilted stud would actually collide with the mating part.",
+      "GD&T gives two quick formulas for clearance holes. In a floating fastener joint, a bolt passes through clearance holes in both parts and is held by a nut. Each part's position tolerance at MMC can be T = H \u2212 F, where H is the hole's MMC (smallest) diameter and F the fastener's MMC (largest) diameter.",
+      "In a fixed fastener joint, one part has a threaded hole or press-fit stud, so the fastener cannot move there. The clearance must be shared: T\u2081 + T\u2082 = H \u2212 F, often split evenly. If the threaded hole is short and the mating part is thick, add a projected tolerance zone \u24c5 so the zone extends above the threaded hole, where a tilted stud would actually collide with the mating part.",
       "These formulas guarantee assembly in the worst case, with every feature at MMC and at the edge of its zone. Because most parts are not at that worst case, MMC also gives production real extra room without risking fit."
      ],
-     "ex": "M6 bolt (F = 6.0) through Ø6.6 clearance holes in two plates with a nut: T = 6.6 − 6.0 = Ø0.6 for each plate. If one plate is tapped instead, T₁ + T₂ = 0.6, for example Ø0.3 each."
+     "ex": "M6 bolt (F = 6.0) through \u00d86.6 clearance holes in two plates with a nut: T = 6.6 \u2212 6.0 = \u00d80.6 for each plate. If one plate is tapped instead, T\u2081 + T\u2082 = 0.6, for example \u00d80.3 each."
     }
    ],
    "cards": [
@@ -244,39 +391,39 @@
      "Perfect form at MMC unless stated otherwise"
     ],
     [
-     "Position zone from ± tolerance",
-     "Ø = 2·√(Δx² + Δy²)"
+     "Position zone from \u00b1 tolerance",
+     "\u00d8 = 2\u00b7\u221a(\u0394x\u00b2 + \u0394y\u00b2)"
     ],
     [
      "Virtual condition of a hole",
-     "MMC size − position tolerance at MMC"
+     "MMC size \u2212 position tolerance at MMC"
     ],
     [
      "Floating fastener formula",
-     "T = H − F"
+     "T = H \u2212 F"
     ]
    ],
    "quiz": [
     {
      "t": "num",
-     "q": "Hole Ø12.0–12.3 with position Ø0.2 at MMC. The hole measures Ø12.18. What position tolerance is allowed, in mm (diameter)?",
+     "q": "Hole \u00d812.0\u201312.3 with position \u00d80.2 at MMC. The hole measures \u00d812.18. What position tolerance is allowed, in mm (diameter)?",
      "v": 0.38,
      "tol": 0.005,
-     "w": "Bonus = 12.18 − 12.0 = 0.18. Allowed = 0.2 + 0.18 = Ø0.38."
+     "w": "Bonus = 12.18 \u2212 12.0 = 0.18. Allowed = 0.2 + 0.18 = \u00d80.38."
     },
     {
      "t": "num",
      "q": "A hole sits 0.06 mm off in X and 0.08 mm off in Y from true position. What is its position deviation as a diameter, in mm?",
      "v": 0.2,
      "tol": 0.005,
-     "w": "2 × √(0.06² + 0.08²) = 2 × 0.10 = Ø0.20."
+     "w": "2 \u00d7 \u221a(0.06\u00b2 + 0.08\u00b2) = 2 \u00d7 0.10 = \u00d80.20."
     },
     {
      "t": "num",
-     "q": "Floating fastener: Ø8.4 minimum clearance holes, Ø8.0 bolts. What position tolerance at MMC can each part get, in mm?",
+     "q": "Floating fastener: \u00d88.4 minimum clearance holes, \u00d88.0 bolts. What position tolerance at MMC can each part get, in mm?",
      "v": 0.4,
      "tol": 0.005,
-     "w": "T = H − F = 8.4 − 8.0 = Ø0.4."
+     "w": "T = H \u2212 F = 8.4 \u2212 8.0 = \u00d80.4."
     },
     {
      "t": "mc",
@@ -298,6 +445,158 @@
       "three"
      ],
      "w": "Three points define a plane and remove three degrees of freedom."
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "CNC programming and CAM",
+   "lesson": [
+    [
+     "The machine's coordinate system",
+     "A CNC mill moves along X, Y and Z, with Z always along the spindle and positive Z away from the part. The program works in a part coordinate system set by a work offset such as G54, so the same code runs wherever the vise sits.",
+     "Machine zero is fixed; work zero is wherever you set it."
+    ],
+    [
+     "G-code is a list of moves",
+     "Each line (block) tells the machine what to do: G00 rapid, G01 straight cut, G02 and G03 arcs, with F for feed and S for spindle speed. M-codes switch things on and off, like M03 spindle and M08 coolant.",
+     "G codes move, M codes switch."
+    ],
+    [
+     "Speeds and feeds come from the tool",
+     "Spindle speed comes from the cutting speed the tool material can handle and the tool diameter. Feed rate is RPM times chip load times number of flutes. Get these right and tools last; get them wrong and they burn or break.",
+     "RPM = 3.82 \u00d7 SFM / D; IPM = RPM \u00d7 chip load \u00d7 flutes."
+    ],
+    [
+     "CAM writes the code for you",
+     "For real parts nobody hand-writes thousands of lines. CAM software turns a 3D model plus your choices of tools and strategies into toolpaths, simulates them, and a post processor translates them into the G-code dialect of your specific machine.",
+     "You still need to read G-code to prove out and fix programs."
+    ]
+   ],
+   "deep": [
+    {
+     "h": "Axes, machine zero and work offsets",
+     "p": [
+      "CNC axes follow the right-hand rule. On a vertical mill, X runs left-right, Y front-back and Z along the spindle, with +Z moving the tool away from the work. Rotary axes A, B and C turn about X, Y and Z. Every machine has a fixed home, machine zero, found at startup by the reference return. Programming from machine zero would be impractical, so the operator touches off the part and stores its location in a work offset register, G54 through G59 (with more available as G54.1 P1 and up on many controls). The program then says G54 and all coordinates are relative to the part.",
+      "Tools differ in length, so each has a tool length offset. G43 H5 tells the control to apply the length stored in register 5, so Z0 means the tool tip touches the part's top surface regardless of which tool is loaded. Mixing up an H number is a classic crash: the control thinks the tool is shorter than it is and drives it into the part. Diameter offsets (D registers) let the control shift the path for cutter radius and wear."
+     ]
+    },
+    {
+     "h": "Reading G-code",
+     "p": [
+      "A program is a list of blocks. Modal codes stay active until replaced: G90 absolute versus G91 incremental positioning, G20 inch versus G21 millimetre, G17 for the XY plane. Motion codes: G00 rapid traverse (fast, not cutting), G01 linear feed at F, G02 clockwise arc and G03 counterclockwise arc, both with an end point plus either a radius R or centre offsets I, J, K. Canned cycles pack common operations into one line: G81 drill, G83 peck drill, G84 tap, cancelled by G80.",
+      "M-codes control machine functions: M03 spindle clockwise, M05 spindle stop, M06 tool change, M08 coolant on, M09 off, M30 end and rewind. Cutter compensation G41 (tool left of path) and G42 (right) let the programmer write the part outline while the control offsets by the tool radius from the D register; G40 cancels it. Dialects vary between Fanuc, Haas, Siemens and Heidenhain controls, which is why the post processor matters."
+     ],
+     "ex": "T1 M06 (1/2 in end mill)\nG90 G20 G17 G54\nS6100 M03\nG00 X-0.6 Y0 \nG43 H1 Z0.1 M08\nG01 Z-0.25 F20.\nG01 X2.0 F55.\nG00 Z1.0 M09\nM05\nM30\nThis loads tool 1, sets absolute inches in G54, starts the spindle, rapids beside the part, applies the length offset, plunges 0.25 in at 20 in/min and cuts a 2.6 in long straight pass at 55 in/min."
+    },
+    {
+     "h": "Speeds and feeds",
+     "p": [
+      "Each tool and material pairing has a recommended surface speed, the speed of the cutting edge through the material: in surface feet per minute (SFM) or metres per minute (Vc). Carbide in 6061 aluminium can run 800 SFM or more; in 304 stainless more like 250 to 350 SFM; high-speed steel tools run roughly a third to a quarter as fast as carbide. Spindle speed follows from diameter: RPM = 12\u00b7SFM/(\u03c0\u00b7D) \u2248 3.82\u00b7SFM/D with D in inches, or n = 1000\u00b7Vc/(\u03c0\u00b7D) with D in millimetres.",
+      "Feed comes from chip load, the thickness of material each tooth removes (inches or mm per tooth), which the tool maker specifies by diameter and material. Feed rate = RPM \u00d7 chip load \u00d7 number of flutes. Too small a chip rubs instead of cutting, heating and work-hardening the material; too large a chip breaks the tool. Material removal rate is MRR = axial depth \u00d7 radial width \u00d7 feed, the number that sets cycle time and needed spindle power."
+     ],
+     "ex": "1/2 in, 3-flute carbide end mill in 6061 at 800 SFM: RPM = 3.82 \u00d7 800 / 0.5 \u2248 6,110. At 0.003 in/tooth: feed = 6,110 \u00d7 0.003 \u00d7 3 \u2248 55 in/min. Cutting 0.5 in deep and 0.1 in wide: MRR = 0.5 \u00d7 0.1 \u00d7 55 = 2.75 in\u00b3/min."
+    },
+    {
+     "h": "Chip thinning and modern roughing",
+     "p": [
+      "When the radial width of cut is less than half the tool diameter, each tooth enters the material at a shallow angle and the actual maximum chip thickness is smaller than the programmed feed per tooth. The relationship is h = fz\u00b7\u221a(1 \u2212 (1 \u2212 2\u00b7ae/D)\u00b2), where ae is the radial width. To get the intended chip thickness at light stepovers you must raise the programmed feed by the inverse of that factor.",
+      "Adaptive or trochoidal roughing (called dynamic, adaptive clearing or high-efficiency milling by different CAM vendors) exploits this. Instead of full-width slotting at shallow depth, the toolpath uses the full flute length axially with a light, constant radial engagement of about 8 to 15 percent of diameter, and high feed. Constant engagement keeps tool load steady, spreads wear along the whole flute and evacuates chips well, often doubling or tripling metal removal while extending tool life."
+     ],
+     "ex": "A 0.5 in tool at 0.05 in radial width: ae/D = 0.1, factor = \u221a(1 \u2212 0.8\u00b2) = \u221a0.36 = 0.6. To keep a true 0.003 in chip you program 0.003/0.6 = 0.005 in/tooth."
+    },
+    {
+     "h": "The CAM workflow",
+     "p": [
+      "A CAM job starts with the CAD model and a setup: define the stock, the work coordinate system matching the G54 the operator will set, and the fixturing so the software knows what to avoid. Next come operations in order: face the top, rough with adaptive clearing, rest-machine corners the big tool could not reach with a smaller one, semi-finish, finish walls and floors, then drill, chamfer and deburr. For 3D surfaces, finishing uses ball or bull-nose tools with a small stepover; the leftover ridge (scallop) height is about s\u00b2/(8R) for stepover s and ball radius R.",
+      "Simulation shows material removal and flags gouges and holder collisions before anything touches metal. The post processor then converts the toolpaths into the exact code dialect, canned cycles and safe-start lines of a specific machine; a generic post that is wrong for your control is a common source of crashes. Good shops keep proven, version-controlled posts and tool libraries so every programmer uses the same tested speeds and feeds."
+     ],
+     "ex": "Finishing with a 1/2 in ball end mill (R = 0.25 in) at 0.02 in stepover: scallop \u2248 0.02\u00b2/(8 \u00d7 0.25) = 0.0004/2 = 0.0002 in. Halving stepover to 0.01 in cuts the scallop to 0.00005 in but doubles the finishing time."
+    },
+    {
+     "h": "Proving out a program",
+     "p": [
+      "A new program is never trusted on the first run. Operators verify offsets, then run with the rapid override at 5 to 25 percent, single block mode on, and a hand on feed hold, sometimes with Z raised (a dry run above the part) for the first pass. Distance-to-go readouts are checked before each plunge. Tool wear offsets let the operator nudge a dimension by a few thousandths without editing the program.",
+      "In production, spindle probes measure the part automatically to set work offsets, check features mid-cycle and update wear offsets, and tool setters measure lengths and detect broken tools. The first part off a new program or setup is fully inspected; in aerospace this is a formal first article inspection (FAI) to AS9102, recording every characteristic on the drawing. Once proven, the program is locked under revision control so the next run makes the same part."
+     ]
+    }
+   ],
+   "cards": [
+    [
+     "G00 vs G01",
+     "G00 is rapid positioning at maximum traverse speed (not cutting); G01 is a straight-line cut at the programmed feed F."
+    ],
+    [
+     "G02 / G03",
+     "Circular interpolation: G02 clockwise, G03 counterclockwise, viewed from the positive axis of the active plane."
+    ],
+    [
+     "G54",
+     "The first work offset: stores where the part zero is relative to machine zero."
+    ],
+    [
+     "G43 H__",
+     "Applies the tool length offset from register H so Z0 is at the part surface for any tool."
+    ],
+    [
+     "Spindle speed (inch)",
+     "RPM \u2248 3.82 \u00d7 SFM / D, with D in inches."
+    ],
+    [
+     "Feed rate",
+     "Feed (in/min) = RPM \u00d7 chip load per tooth \u00d7 number of flutes."
+    ]
+   ],
+   "quiz": [
+    {
+     "t": "num",
+     "q": "A 0.25 in carbide end mill should run at 600 SFM. What spindle speed is that, in RPM?",
+     "v": 9167,
+     "tol": 30,
+     "w": "RPM = 12 \u00d7 600 / (\u03c0 \u00d7 0.25) = 7200 / 0.785 \u2248 9,167 RPM (3.82 \u00d7 600 / 0.25 = 9,168)."
+    },
+    {
+     "t": "num",
+     "q": "A 2-flute end mill runs at 8,000 RPM with a chip load of 0.002 in/tooth. What is the feed rate, in in/min?",
+     "v": 32,
+     "tol": 0.1,
+     "w": "8,000 \u00d7 0.002 \u00d7 2 = 32 in/min."
+    },
+    {
+     "t": "mc",
+     "q": "What does G91 do?",
+     "o": [
+      "Switches to incremental positioning",
+      "Switches to absolute positioning",
+      "Selects millimetre units",
+      "Cancels cutter compensation"
+     ],
+     "a": 0,
+     "w": "G91 makes each coordinate a move from the current position; G90 is absolute."
+    },
+    {
+     "t": "mc",
+     "q": "Adaptive (trochoidal) roughing typically uses\u2026",
+     "o": [
+      "Light radial engagement with deep axial depth and high feed",
+      "Full-width slotting at shallow depth",
+      "A ball end mill at fine stepover",
+      "Rapid moves through the material"
+     ],
+     "a": 0,
+     "w": "Constant light engagement (about 8 to 15 percent of diameter) with full flute depth keeps load steady and removes metal fast."
+    },
+    {
+     "t": "txt",
+     "q": "What is the software step called that translates CAM toolpaths into G-code for one specific machine and control?",
+     "acc": [
+      "post processor",
+      "postprocessor",
+      "post-processor",
+      "post",
+      "posting"
+     ],
+     "w": "The post processor converts generic toolpaths into the machine's exact dialect."
     }
    ]
   }
