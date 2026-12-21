@@ -1,147 +1,153 @@
 {
-  "date": "2026-12-18",
-  "headline": "Nvidia leads a 3% surge on Wall Street, but Micron's outlook cools futures",
-  "summary": "The S&P 500 jumped 3.2% on Thursday, its second-best day of the year, as Nvidia soared nearly 12% and AI stocks clawed back recent losses. Every sector rose, even as oil climbed 4% on more tanker attacks and the 10-year Treasury yield touched 4.99%. After the close, Micron beat forecasts but its outlook fell short of the highest hopes, and its shares slid about 5% to 6% in late trading. Overnight the Bank of Japan raised rates to their highest since 1995, and U.S. futures point modestly lower ahead of a record options expiration today.",
-  "markets": [
+ "date": "2026-12-21",
+ "headline": "Stocks snap a three-week losing streak; futures edge up to start Christmas week",
+ "summary": "Wall Street finished its first winning week in three on Friday, with the S&P 500 up 1.5% and the Nasdaq up 1.9% as better consumer sentiment and a calmer bond market fed a three-day rebound. The Nasdaq climbed back out of correction territory, though Micron and other memory stocks fell after Micron warned about weaker flash-memory demand. Stock futures are modestly higher this morning, led by Nvidia and Alphabet. Anthropic joins the Nasdaq-100 today, and Wednesday's PCE inflation report is the week's big test before markets close early Thursday and shut for Christmas on Friday.",
+ "markets": [
+  {
+   "name": "S&P 500",
+   "value": "7,301.33",
+   "change": "+1.46%"
+  },
+  {
+   "name": "Dow",
+   "value": "49,574.63",
+   "change": "+1.23%"
+  },
+  {
+   "name": "Nasdaq",
+   "value": "24,888.18",
+   "change": "+1.92%"
+  },
+  {
+   "name": "Russell 2000",
+   "value": "2,687.17",
+   "change": "+0.72%"
+  },
+  {
+   "name": "10-yr Treasury",
+   "value": "4.98%",
+   "change": "-0.01 pt"
+  },
+  {
+   "name": "WTI oil",
+   "value": "$81.3",
+   "change": "about flat"
+  },
+  {
+   "name": "Bitcoin",
+   "value": "$45,100",
+   "change": "-4.1% (24h)"
+  }
+ ],
+ "sections": [
+  {
+   "title": "The big picture",
+   "items": [
     {
-      "name": "S&P 500",
-      "value": "7,196.60",
-      "change": "+3.19%"
+     "headline": "Stocks post their first winning week in three",
+     "body": "The S&P 500 rose 104.73 points, or 1.5%, to 7,301.33 on Friday. The Dow added 600.84 points (1.2%) to 49,574.63, and the Nasdaq gained 468 points (1.9%) to 24,888.18. For the week, the S&P 500 rose 3.3% and the Nasdaq 5.5%, which pulled the Nasdaq back out of correction territory.\nEarlier in the week the S&P 500 had come close to a 12% drop from its record. The University of Michigan's consumer sentiment survey improved from last month and showed lower inflation expectations, and the 10-year Treasury yield eased to 4.98%. The VIX, Wall Street's fear gauge, had its lowest close since late October. Friday was also a record options-expiration day, which added to volume.",
+     "why": "A three-day rebound after a near-correction shows buyers are still willing to step in, but the market remains about 7% below its high with yields near 5%.",
+     "source": "AP",
+     "url": "https://www.lanacion.com.ar/usa/how-major-us-stock-indexes-fared-friday-12182026-nid18122026/"
     },
     {
-      "name": "Dow",
-      "value": "48,973.79",
-      "change": "+2.21%"
-    },
-    {
-      "name": "Nasdaq",
-      "value": "24,420.18",
-      "change": "+4.14%"
-    },
-    {
-      "name": "Russell 2000",
-      "value": "2,667.86",
-      "change": "+2.34%"
-    },
-    {
-      "name": "10-yr Treasury",
-      "value": "4.99%",
-      "change": "+0.09 pt"
-    },
-    {
-      "name": "WTI oil",
-      "value": "$81.51",
-      "change": "+4.05%"
-    },
-    {
-      "name": "Bitcoin",
-      "value": "$44,480",
-      "change": "-3.2%"
+     "headline": "Futures edge higher as a shortened holiday week begins",
+     "body": "S&P 500 and Dow futures were up roughly 0.4% to 0.5% early Monday, with Nasdaq-100 futures up about 0.6%. Nvidia and Alphabet were among the biggest premarket gainers, and Asian markets rallied, with Japan's Nikkei up about 1.6% and South Korea's Kospi up about 2.7%.\nTraders are hoping for a year-end \"Santa Claus rally.\" Markets largely shrugged off a Senate vote to tighten AI chip export controls to China. RBC warned in a note that AI infrastructure spending could become a bubble that pops in 2027. Oil is holding gains after Middle East tanker attacks and a Houthi strike on a Saudi port, with Brent above $90.",
+     "why": "Thin holiday trading can make moves look bigger than they are, so this week's direction may hinge on Wednesday's inflation data.",
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-monday-december-21-130322343.html"
     }
-  ],
-  "sections": [
+   ]
+  },
+  {
+   "title": "Stocks and sectors",
+   "items": [
     {
-      "title": "The big picture",
-      "items": [
-        {
-          "headline": "S&P 500 has its second-best day of 2026 as AI stocks roar back",
-          "body": "The S&P 500 rose 222.52 points, or 3.2%, to 7,196.60 on Thursday. The Dow gained 1,057 points (2.2%) and the Nasdaq 4.1%. It was the index's first back-to-back gain of at least 1% since August, and all 11 sectors finished higher.\nAI-related stocks recovered more of the losses they took on worries that high interest rates could slow data center building. Strong reports from Oracle and Jabil helped: Jabil rose 7.2% after saying it expects AI-related revenue to grow 92% this fiscal year. Fewer Americans filed for unemployment benefits last week.\nThe S&P 500 is now up 1.9% for the week and within 8% of its all-time high.",
-          "why": "After two weeks of selling driven by rate-hike worries, buyers stepped back into the same AI names that had been hit hardest. Big swings in both directions are a sign the market is still nervous.",
-          "source": "AP",
-          "url": "https://hayspost.com/posts/970f4e71-d5a1-4c8c-bf1a-e21965485dda"
-        },
-        {
-          "headline": "Bank of Japan lifts rates to a 31-year high; U.S. futures dip",
-          "body": "The Bank of Japan raised its policy rate a quarter point to 1.5%, its highest since 1995 and its third hike this year, on a 7-2 vote. It follows rate increases this month from the Federal Reserve and the European Central Bank.\nU.S. stock futures were lower early Friday: S&P 500 futures down about 0.4% and Nasdaq-100 futures down about 0.6% to 0.8%, weighed by Micron. Today also brings what Citigroup data cited by Bloomberg says is the largest one-day options expiration ever, roughly $7.6 trillion, which can make prices jumpy.",
-          "why": "Higher rates around the world make bonds more attractive compared with stocks and gold, which is why gold slipped below $3,700 this morning.",
-          "source": "Yahoo Finance / Bloomberg",
-          "url": "https://finance.yahoo.com/markets/articles/micron-guidance-underwhelms-bank-japan-093423379.html"
-        }
-      ]
+     "headline": "Micron's NAND warning drags memory stocks lower",
+     "body": "Micron reported record quarterly revenue of $63.6 billion and guided to another record next quarter, but CEO Sanjay Mehrotra said export restrictions and weaker consumer demand would weigh more heavily on near-term NAND demand. NAND is the flash memory used in phones and SSDs.\nMicron fell about 6% to 10% during Friday's session, and SanDisk dropped about 4% to 8%. The selloff spread across memory and storage names. Micron had more than tripled this year, so expectations were very high going into the report.",
+     "why": "Memory chips have been one of the hottest corners of the AI trade; a softer outlook from the biggest US maker is a sign that not every part of the chip boom is growing at the same speed.",
+     "source": "The Motley Fool / AP",
+     "url": "https://fool.com/investing/2026/12/18/why-sandisk-keeps-falling"
     },
     {
-      "title": "Stocks and sectors",
-      "items": [
-        {
-          "headline": "Nvidia jumps nearly 12% on a reported $17 billion Anthropic chip deal",
-          "body": "Nvidia was the single biggest force behind the S&P 500's rally, rising 11.9%. Reports said Anthropic is in talks to borrow about $17 billion to buy Nvidia chips, and some investors were relieved after Commerce Secretary Howard Lutnick's Senate hearing on chip smuggling to China.\nLutnick told senators smuggling is \"certain\" and said Nvidia could face steep fines over how it vets customers. Nvidia slipped about 2% in late trading.",
-          "why": "Nvidia is one of the largest stocks in the S&P 500, so its moves can swing the whole index. A large new buyer suggests AI spending is still strong.",
-          "source": "AP / Yahoo Finance",
-          "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html"
-        },
-        {
-          "headline": "Micron beats forecasts, but shares fall after hours on a softer outlook",
-          "body": "Micron reported fiscal first-quarter revenue of $63.6 billion, ahead of estimates of about $62.1 billion, with an 87% gross margin. It guided to about $68 billion in revenue next quarter, plus or minus $1.5 billion; some analysts had hoped for more than $70 billion.\nRevenue growth from the prior quarter slowed to 17%, from 74% earlier this year. Micron also added $36 billion to its stock buyback and said it has $172 billion in contracted future revenue. The stock rose 7.2% Thursday before the report, then fell roughly 4% to 6% in late trading.",
-          "why": "When a stock is up about 170% for the year, a beat isn't enough: investors want growth to keep speeding up. Micron's reaction may set the tone for chip stocks today.",
-          "source": "Yahoo Finance / Proactive",
-          "url": "https://finance.yahoo.com/technology/articles/micron-shares-fall-despite-earnings-212400328.html"
-        },
-        {
-          "headline": "Oil jumps 4% as Iran hits at least eight tankers in a day",
-          "body": "U.S. crude rose $3.17 to settle at $81.51 a barrel and Brent rose 4% to $89.66. Iran hit at least eight oil tankers in 24 hours, the most in a single day since the U.S.-Israeli war with Iran began in February. Energy stocks rose with the broader market.\nThe 10-year Treasury yield climbed to 4.99% from 4.90%, partly on inflation worries from higher oil.",
-          "why": "Higher oil feeds into inflation, which keeps pressure on the Fed to keep raising rates. That's the main risk hanging over this week's stock rally.",
-          "source": "Reuters",
-          "url": "https://live.euronext.com/en/financial-news/oil-prices-settle-4-middle-east-tanker-attacks-fan-supply-concerns"
-        }
-      ]
+     "headline": "Anthropic joins the Nasdaq-100 today",
+     "body": "Anthropic is being added to the Nasdaq-100 on Monday as part of the index's annual December reshuffle. General Motors, Hilton, Kimberly-Clark and Medline are also joining.\nIndex funds that track the Nasdaq-100 have to buy shares of new members, which can create heavy trading around the change.",
+     "why": "Inclusion puts the AI developer into many passive funds, including QQQ, so it becomes part of what ordinary index investors own.",
+     "source": "Investing.com",
+     "url": "https://finance.yahoo.com/markets/articles/five-things-watch-markets-week-110334869.html"
     },
     {
-      "title": "Defense, aerospace and manufacturing",
-      "items": [
-        {
-          "headline": "Army awards Dronebuster maker Dzyne a $500 million counter-drone contract",
-          "body": "The Army awarded Dzyne Technologies of Fairfax, Virginia, a contract worth up to $500 million for counter-drone systems, picked from 76 bids. The first order, about $866,000, covers handheld Dronebuster jammers for Army units. Work runs through December 2029.\nIt's part of the Pentagon's push to buy cheap drones and the tools to stop them, which Defense Secretary Hegseth proposed expanding to about $11.7 billion this week. Dzyne is a unit of Ondas Holdings.",
-          "why": "Counter-drone gear is one of the fastest-growing corners of defense spending, and contracts like this tend to go to smaller, newer suppliers rather than the big primes.",
-          "source": "DVIDS / Army contract announcement",
-          "url": "https://www.dvidshub.net/news/581419/jiatf-401-sustains-c-uas-marketplace-momentum-awards-500m-idiq-contract-dzyne-technologies"
-        },
-        {
-          "headline": "Philadelphia-area factory growth slows to a seven-month low",
-          "body": "The Philadelphia Fed's manufacturing index fell to 2.3 in December, far below the 12.3 forecast and its fourth straight decline. New orders rose and shipments stayed solid, but hiring slowed.\nFactories are less upbeat about the next six months: the future activity index fell 7 points to 26.4, its lowest since January. Plans for capital spending rose, though.",
-          "why": "Any reading above zero means growth, but a weak trend in factory surveys can be an early sign of a slowdown in industrial demand.",
-          "source": "Philadelphia Fed via Advisor Perspectives",
-          "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/17/philadelphia-fed-manufacturing-index-december-2026"
-        }
-      ]
-    },
-    {
-      "title": "Crypto",
-      "items": [
-        {
-          "headline": "Bitcoin slips back toward $44,000 as ETF outflows continue",
-          "body": "Bitcoin fell about 3% overnight to around $44,500, giving back Thursday's bounce and heading for a weekly loss. U.S. bitcoin ETFs have seen outflows for six straight trading days, totaling more than $1 billion. Ether fell about 4.6% to near $1,420.",
-          "why": "Bitcoin hasn't followed stocks higher this week, a sign that rising interest rates are weighing on the most speculative assets.",
-          "source": "Bloomberg via Swissinfo",
-          "url": "https://www.swissinfo.ch/eng/asian-stocks-rise,-yen-pares-gain-as-boj-hikes:-markets-wrap/92564074"
-        }
-      ]
+     "headline": "Cruise lines and Darden rise; Nike slides",
+     "body": "Carnival jumped about 8% after saying customers are booking cruises further ahead and raising its dividend 33%. Royal Caribbean and Norwegian also rose about 6%. Darden, owner of Olive Garden, gained about 5% after revenue beat forecasts.\nNike fell about 5% after weaker profit and revenue and a forecast for lower full-year sales.",
+     "why": "Strong travel bookings point to consumers still spending on experiences even as some retailers struggle.",
+     "source": "AP",
+     "url": "https://www.adn.com/business-economy/2026/12/18/stocks-rise-toward-finish-of-their-first-winning-week-in-last-3/"
     }
-  ],
-  "watch": [
-    "Record options expiration today (about $7.6 trillion): expect choppy trading",
-    "University of Michigan consumer sentiment and inflation expectations, 7:00 AM PT",
-    "Micron and chip stocks at the open after Micron's outlook",
-    "Earnings today: Carnival, Darden Restaurants",
-    "Oil and tanker attacks in the Gulf",
-    "SpaceX Starship Flight 16, window opens Sunday Dec. 20 at 1 PM PT",
-    "PCE inflation report Wednesday Dec. 23; markets close early Thursday Dec. 24 and are closed for Christmas"
-  ],
-  "terms": [
+   ]
+  },
+  {
+   "title": "Defense, aerospace and manufacturing",
+   "items": [
     {
-      "t": "Options expiration",
-      "d": "The day when a batch of options contracts expire, which can cause heavy, jumpy trading as traders close or adjust positions."
+     "headline": "Pentagon lays out an $11.7 billion \"Elite 8\" drone buying plan",
+     "body": "Defense Secretary Pete Hegseth unveiled an $11.72 billion expansion of the Pentagon's Drone Dominance program, extending competitive \"Gauntlet\" buying to eight categories of air, sea, ground and counter-drone systems. The largest piece is $4.9 billion for counter-drone systems, followed by $1.5 billion for long-range strike drones and $1.4 billion for underwater drones.\nIt is a fiscal 2027 proposal that still needs Congress. Companies already in the program include AeroVironment, L3Harris, Leonardo DRS, Anduril, HII and Saronic.",
+     "why": "Drones and counter-drone systems are becoming a major spending line, which favors newer defense firms alongside the traditional primes.",
+     "source": "Army Recognition",
+     "url": "https://www.armyrecognition.com/news/army-news/2026/us-unveils-11-7-billion-elite-8-plan-to-expand-drone-procurement-across-air-sea-and-land"
     },
     {
-      "t": "Guidance",
-      "d": "A company's own forecast of its sales or profit for a coming period, which often moves the stock more than the results just reported."
+     "headline": "Lockheed gets $276 million for F-35 long-lead parts, paid almost entirely by foreign buyers",
+     "body": "The Pentagon awarded Lockheed Martin $276.3 million for long-lead parts and materials for 33 F-35s in production Lots 20 and 22. About $276.2 million comes from foreign military sales customers, with only $100,000 from the US Navy.\nMost of the work will be done in Fort Worth, Texas, with smaller shares in other states, the UK and Italy, through December 2030.",
+     "why": "International demand is keeping the F-35 production line full, which matters for Lockheed and its large supplier base.",
+     "source": "The Defense Post",
+     "url": "https://thedefensepost.com/2026/12/19/us-orders-276m-in-long-lead-f-35-parts-almost-all-paid-by-foreign-buyers"
     },
     {
-      "t": "Gross margin",
-      "d": "The share of revenue left after paying the direct cost of making the product, a measure of how profitable each sale is."
-    },
-    {
-      "t": "IDIQ contract",
-      "d": "A government contract that sets a maximum value and lets the agency place orders over time, so the full amount may never be spent."
+     "headline": "SpaceX delays Starship flight to Monday",
+     "body": "SpaceX postponed its weekend Starship launch because of a leak in a ground system and plans to try again Monday. Durable goods orders, a key gauge of factory demand, come out Wednesday alongside third-quarter GDP.",
+     "why": "Starship's progress is central to SpaceX's valuation now that it trades publicly, and Wednesday's durable goods report will show whether business equipment spending is holding up.",
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-monday-december-21-130322343.html"
     }
-  ]
+   ]
+  },
+  {
+   "title": "Crypto",
+   "items": [
+    {
+     "headline": "Bitcoin gives back a Friday-night jump",
+     "body": "Bitcoin surged about 5.6% to nearly $47,000 late Friday in thin trading, then slid back to about $45,100 by Monday morning. It is down roughly half from its September record near $86,600, pressured by 5% Treasury yields and a strong dollar.",
+     "why": "With safe bonds paying close to 5%, demand for non-yielding assets like bitcoin has weakened.",
+     "source": "Yahoo Finance / The Rio Times",
+     "url": "https://www.riotimesonline.com/crypto-markets-bitcoin-majors-friday-december-18-2026/"
+    }
+   ]
+  }
+ ],
+ "watch": [
+  "Anthropic, GM, Hilton, Kimberly-Clark and Medline join the Nasdaq-100 today",
+  "SpaceX Starship launch attempt Monday after a weekend delay",
+  "Consumer confidence Tuesday",
+  "PCE inflation, Q3 GDP and durable goods Wednesday Dec. 23 (a test for bets on a January Fed rate hike)",
+  "Markets close early Thursday Dec. 24 and are closed Friday for Christmas",
+  "Oil and Middle East tanker attacks; Brent above $90"
+ ],
+ "terms": [
+  {
+   "t": "NAND",
+   "d": "A type of flash memory that stores data without power, used in phones, laptops and solid-state drives."
+  },
+  {
+   "t": "Correction",
+   "d": "A drop of at least 10% from a recent high in a stock or index."
+  },
+  {
+   "t": "Index rebalance",
+   "d": "A scheduled change to which companies are in an index, which forces funds that track it to buy new members and sell removed ones."
+  },
+  {
+   "t": "Long-lead items",
+   "d": "Parts that take the longest to make, so they are ordered and paid for before the main production contract."
+  }
+ ]
 }
