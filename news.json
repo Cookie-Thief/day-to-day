@@ -1,47 +1,47 @@
 {
- "date": "2026-12-22",
- "headline": "Chip stocks slide before the open after Congress sends China export limits to Trump",
- "summary": "Stocks rose for a fourth straight day Monday, with the S&P 500 up 0.7% to within about 6% of its record. The mood changed after the close, when the House voted 331-0 for a bill limiting advanced chip and chipmaking-tool sales to China. Early Tuesday Nvidia was down roughly 4% to 5% before the open and Nasdaq-100 futures were down about 1%, while Dow futures were slightly higher. Consumer confidence comes out this morning, and Wednesday brings the PCE inflation report before a short Christmas week winds down.",
+ "date": "2026-12-23",
+ "headline": "Chip stocks end Wall Street's winning streak, and core inflation ticks up to 3.4%",
+ "summary": "The S&P 500 slipped 0.4% on Tuesday, its first loss in five days, as Nvidia and other chip stocks fell after Congress passed new limits on sales to China. The Dow was nearly flat and most S&P 500 stocks actually rose. This morning's PCE report showed prices up only 0.1% in November, but core inflation from a year ago edged up to 3.4%. President Trump has not said whether he will sign the chip bill and warned it could hurt chip stocks. Before the inflation report, futures pointed to a slightly higher open.",
  "markets": [
   {
    "name": "S&P 500",
-   "value": "7,349.16",
-   "change": "+0.66%"
+   "value": "7,318.07",
+   "change": "-0.42%"
   },
   {
    "name": "Dow",
-   "value": "49,799.83",
-   "change": "+0.45%"
+   "value": "49,781.23",
+   "change": "-0.04%"
   },
   {
    "name": "Nasdaq",
-   "value": "25,017.28",
-   "change": "+0.52%"
+   "value": "24,745.98",
+   "change": "-1.08%"
   },
   {
    "name": "Russell 2000",
-   "value": "2,695.66",
-   "change": "+0.32%"
+   "value": "2,676.87",
+   "change": "-0.70%"
   },
   {
    "name": "10-yr Treasury",
-   "value": "5.01%",
-   "change": "+0.03 pt"
+   "value": "5.02%",
+   "change": "about flat"
   },
   {
    "name": "WTI oil",
-   "value": "$81.94",
-   "change": "+0.8%"
+   "value": "$84.34",
+   "change": "+3.3%"
   },
   {
    "name": "Gold",
-   "value": "$3,635.90",
-   "change": "-1.1%"
+   "value": "$3,615.70",
+   "change": "-0.56%"
   },
   {
    "name": "Bitcoin",
-   "value": "about $45,200",
-   "change": "about flat (24h)"
+   "value": "about $47,200",
+   "change": "about +4% (24h)"
   }
  ],
  "sections": [
@@ -49,18 +49,18 @@
    "title": "The big picture",
    "items": [
     {
-     "headline": "Congress passes broad limits on chip exports to China",
-     "body": "The House voted 331-0 on Monday for a bill the Senate had already passed unanimously, sending it to President Trump. The White House has not said whether he will sign it. The bill gives Congress power over advanced chip exports, requires companies to track their chips to fight smuggling, and presses US allies to restrict sales of chipmaking equipment to China.\nEarly Tuesday, Nvidia was down about 4.3%, AMD 4.7%, Broadcom 3.5% and Micron 3.5% before the open. S&P 500 futures were down about 0.3%, while Dow futures were up about 0.2%. China's Ministry of Commerce said it would take countermeasures.",
-     "why": "China is a large market for US chip and equipment makers, so tighter rules could cost them sales. The White House decision and any response from Beijing are the next things to watch.",
-     "source": "Reuters",
-     "url": "https://finance.yahoo.com/technology/ai/articles/p-500-nasdaq-futures-slip-101249536.html"
+     "headline": "Core inflation edges up to 3.4%, and consumers turn gloomier",
+     "body": "The PCE price index rose 0.1% in November and 3.8% from a year ago. Core prices, which leave out food and energy, rose 0.2% for the month and 3.4% for the year, up from 3.3% in October. Consumer spending rose 0.4% and incomes 0.3%.\nIn a separate report, third-quarter economic growth was left at a 4.3% annual rate. Weekly jobless claims held at a very low 181,000.\nConsumers feel worse, though. The Conference Board's confidence index, released Tuesday, fell 10.2 points in December to 92.2, a much bigger drop than economists expected.",
+     "why": "Monthly price gains slowed, but inflation is still far above the Federal Reserve's 2% target while growth is strong. That leaves the Fed little reason to back away from the further rate hikes it has signaled.",
+     "source": "Bureau of Economic Analysis / Conference Board",
+     "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
     },
     {
-     "headline": "Stocks rise for a fourth day, the longest streak since October",
-     "body": "The S&P 500 gained 47.83 points on Monday to 7,349.16. The Dow added 225.20 points and the Nasdaq 129.10. Big technology companies did much of the lifting, with Alphabet up 2.7% and Amazon up about 2%.\nThe 10-year Treasury yield rose to 5.01% from 4.98%. Brent crude settled at $90.61 a barrel after more attacks on shipping and Saudi sites in the Middle East. Inflation is still well above the Federal Reserve's 2% target, and many Fed officials expect at least two rate hikes next year.",
-     "why": "The rebound has come even with yields above 5% and oil near $90, two things that usually weigh on stocks. Wednesday's inflation report will test it.",
-     "source": "AP",
-     "url": "https://www.cp24.com/news/money/2026/12/21/us-stocks-roll-to-another-gain-and-wall-streets-longest-winning-streak-since-october/"
+     "headline": "Trump casts doubt on the chip export bill",
+     "body": "Asked whether he would sign the bill limiting chip sales to China, President Trump said \"We'll see.\" He told the Wall Street Journal it \"could drive these stocks down very substantially.\" Both chambers passed it without opposition, so Congress may have the votes to override a veto.\nNvidia rose about 1% in after-hours trading following his comments, recovering a small part of Tuesday's loss.",
+     "why": "Chip stocks could move sharply on whichever way he decides. China has already said it will respond if the bill takes effect.",
+     "source": "Investing.com",
+     "url": "https://finance.yahoo.com/technology/ai/articles/trump-signals-skepticism-chip-export-233142309.html"
     }
    ]
   },
@@ -68,18 +68,18 @@
    "title": "Stocks and sectors",
    "items": [
     {
-     "headline": "GM, Cars.com and Vistra jump",
-     "body": "General Motors rose 7.4% on its first day in the Nasdaq-100, the best performance in the S&P 500. Cars.com jumped 32% after Capital One agreed to buy it for $17 a share in cash, valuing it at $993 million.\nVistra climbed 6.5% after saying it is studying new nuclear power at its Shippingport, Pennsylvania site that could supply Amazon. Reactor developer X-Energy rose 9.3%.",
-     "why": "The gains came from several industries, not only AI. The Vistra news also shows how data centers' need for electricity is reaching power companies.",
-     "source": "AP",
-     "url": "https://www.cp24.com/news/money/2026/12/21/us-stocks-roll-to-another-gain-and-wall-streets-longest-winning-streak-since-october/"
+     "headline": "Nvidia falls 4.6% and loses a notch on its credit rating",
+     "body": "Nvidia was the biggest drag on the S&P 500. On top of the export bill, S&P Global cut its credit rating from AA to AA- with a negative outlook, citing weak internal controls and investigations into its export compliance. S&P noted that no violations have been established and said Nvidia's finances remain strong.\nTechnology was the weakest sector, down about 2%, while energy gained about 1.5% as oil rose.",
+     "why": "AA- is still a high grade, so this is less about Nvidia's ability to pay its debts than about how the company is run.",
+     "source": "Stock Analysis",
+     "url": "https://stockanalysis.com/news/nvidia-credit-rating-cut-sp-aa-minus/"
     },
     {
-     "headline": "Anthropic falls 4.2% in its Nasdaq-100 debut",
-     "body": "Anthropic ended a six-day rally on its first trading day in the index. Funds that track the Nasdaq-100 had to buy the shares, and some investors had bought ahead of that.\nChip equipment makers also fell on Monday before the House vote. KLA lost 3.8%, Applied Materials 3.2% and Lam Research 3.1%.",
-     "why": "Joining a major index brings automatic buying, but traders often buy early, so a stock can fall once the event arrives.",
-     "source": "AP / FinancialMarkets.com",
-     "url": "https://www.financialmarkets.com/article/before-the-vote-chip-stocks-split-overnight-nvidia-fell-as-much-as-the-toolmaker"
+     "headline": "Chip design software makers plunge",
+     "body": "Cadence Design Systems fell 13.9%, the worst drop in the S&P 500, and Synopsys lost 10.7%. Some analysts pointed to a new OpenAI model for chip design, announced Monday, as a possible threat to their business. China sales are another worry: they made up 16% of Cadence's third-quarter revenue.\nNeither company commented on the move.",
+     "why": "Investors keep repricing software companies when AI looks able to do part of their job. OpenAI's results are simulation estimates, not finished chips.",
+     "source": "FinancialMarkets.com",
+     "url": "https://www.financialmarkets.com/article/cadence-fell-three-times-as-far-as-nvidia-and-kept-falling-after-chip-stocks-had"
     }
    ]
   },
@@ -87,64 +87,64 @@
    "title": "Defense, aerospace and manufacturing",
    "items": [
     {
-     "headline": "Raytheon wins $692 million air defense order for Egypt",
-     "body": "The US Army awarded RTX's Raytheon unit $692.4 million to build four NASAMS air defense fire units for Egypt. The work will be done in Tewksbury, Massachusetts, and is due to finish by January 31, 2031. Egypt is paying through the US foreign military sales program.\nSeparately, GE Aerospace received a $44.8 million Air Force contract tied to F-15EX engine production.",
-     "why": "Foreign demand for air defense is adding years of work for US missile and radar factories.",
-     "source": "Army Recognition",
-     "url": "https://www.armyrecognition.com/news/army-news/2026/raytheon-wins-692-million-us-contract-to-supply-four-nasams-air-defense-systems-to-egypt"
-    },
-    {
-     "headline": "Boeing's 777X clears more testing, but an engine fix is still open",
-     "body": "Boeing said it has finished 75% of the 777-9's certification flight tests and has approval for the next phase, which should bring it close to 90%. GE Aerospace said about a week earlier that its first fix for a durability problem in a GE9X engine seal had failed testing, and it is now working on another design.\nBoeing has been targeting a first delivery in 2027, but did not say whether the engine problem will affect that. Its shares rose about 3% on Monday.",
-     "why": "The 777X was first due in 2020. The engine seal is now one of the main things standing between Boeing and deliveries.",
-     "source": "AeroTime",
-     "url": "https://aerotime.aero/articles/boeing-777x-certification-progress-ge9x-engine-issue"
-    },
-    {
-     "headline": "SpaceX catches Starship's booster and will try for the ship today",
-     "body": "Starship's 16th test flight launched Monday from Texas. The launch tower caught the booster, and the upper stage reached orbit and released 24 Starlink V3 satellites. SpaceX plans to catch the upper stage at about 2:45 p.m. ET (11:45 a.m. PT) today if its systems check out. Otherwise it will come down in the ocean.\nSpaceX shares closed down about 1.5% on Monday.",
-     "why": "Catching both halves would be the first full recovery of an orbital rocket, which is central to SpaceX's plan to cut launch costs.",
+     "headline": "Durable goods orders fall 1.6%",
+     "body": "Orders for long-lasting manufactured goods fell to $340.6 billion in November, the first decline since May. Transportation equipment, down 4.3%, did most of the damage, but machinery also fell 2.0%.\nCore capital goods orders, a guide to business investment, fell 1.5% after rising 1.1% in October.",
+     "why": "One month can be noisy, but the drop in machinery and core orders suggests factories' customers were more cautious in November.",
      "source": "Stock Analysis",
-     "url": "https://stockanalysis.com/news/spacex-starship-flight-16-booster-catch"
+     "url": "https://stockanalysis.com/news/us-durable-goods-orders-november-2026/"
+    },
+    {
+     "headline": "EVA Air approves 16 more Boeing 787s",
+     "body": "The Taiwanese airline's board approved buying 16 787-9 jets for up to $6.76 billion, plus four spare GE Aerospace engines for up to $239 million. No delivery schedule was given.\nThe airline flies 23 Dreamliners today and has others already on order. It is planning to replace its older 777-300ERs.",
+     "why": "The order adds to demand for Boeing's 787 line and brings engine work to GE Aerospace.",
+     "source": "Air Data News",
+     "url": "https://www.airdatanews.com/eva-air-approves-purchase-of-16-boeing-787-9s-for-up-to-6-76-billion/"
+    },
+    {
+     "headline": "Special operations support contract worth up to $913 million",
+     "body": "Boeing Sikorsky Aircraft Support received a contract with a $913 million ceiling for logistics support to US Special Operations Command through 2030. Only about $11.8 million was committed at the start.\nLockheed Martin also received a $192.8 million Navy contract change for F-35 modifications and retrofits, running to June 2033.",
+     "why": "Keeping aircraft flying and updated brings in steady money for years after they are built. The ceiling is a maximum, not a guaranteed amount.",
+     "source": "GSM Global News",
+     "url": "https://gsmglobalnews.com/article/d20261222-mail-warcontracts1.html"
     }
    ]
   },
   {
-   "title": "Around the world",
+   "title": "Crypto",
    "items": [
     {
-     "headline": "Asian chipmakers drop after the US vote",
-     "body": "South Korea's Kospi fell 2.2% on Tuesday, with SK Hynix down 5.2% and Samsung Electronics down 3.6%. Taiwan's Taiex also lost 2.2%. Japan's Nikkei 225 slipped 0.7%, with chip-tool makers Tokyo Electron and Advantest each down more than 3%. Hong Kong edged up 0.1%.",
-     "why": "The bill also targets equipment sold by US allies, so chip companies in Asia and Europe are exposed as well as American ones.",
-     "source": "AP",
-     "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/22/asian-shares-mostly-fall-after-us-approves-chip-exports-controls-on-china"
+     "headline": "Bitcoin jumps after research on quantum computing risks",
+     "body": "Bitcoin briefly passed $49,000 for the first time since December 10, then settled back near $47,000. The rally followed notes published by Anthropic on how digital wallets could withstand attacks by quantum computers. About $340 million in bets against crypto were wiped out within four hours.",
+     "why": "Fear of quantum computers had helped push bitcoin below $41,000 earlier this month. Forced closing of bearish bets can exaggerate a jump like this.",
+     "source": "Bloomberg",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rallies-anthropic-research-quantum-055708069.html"
     }
    ]
   }
  ],
  "watch": [
-  "Today, 7:00 AM PT: December consumer confidence (forecast about 101.5, after 103.3) and the Richmond Fed factory survey",
-  "Today, about 11:45 AM PT: SpaceX's attempt to catch Starship's upper stage",
+  "Today, 7:00 AM PT: November new home sales (forecast about 655,000)",
   "Whether President Trump signs the chip export bill, and how China responds",
-  "Wednesday: November PCE inflation (core forecast 3.3% from a year ago), third-quarter GDP and durable goods orders",
+  "Oil: Brent fell about 3% early today to near $91, after a five-day rise tied to attacks on Middle East shipping",
+  "Chip shares: Taiwan's main index fell 3.6% today, with TSMC down 3.7%",
   "Thursday: US stock markets close early at 10:00 AM PT; closed Friday for Christmas"
  ],
  "terms": [
   {
-   "t": "Export controls",
-   "d": "Government rules that limit which products or technology companies may sell to certain countries."
+   "t": "Core inflation",
+   "d": "The rise in prices leaving out food and energy, which jump around too much to show the underlying trend."
   },
   {
-   "t": "Premarket trading",
-   "d": "Buying and selling before the regular 9:30 AM ET open, when fewer people trade and prices can swing more."
+   "t": "Durable goods",
+   "d": "Products meant to last at least three years, such as machinery, vehicles and appliances."
   },
   {
-   "t": "Foreign military sales",
-   "d": "A US program in which the government buys weapons from American companies on behalf of another country, which pays for them."
+   "t": "Credit rating",
+   "d": "A grade showing how likely a company or government is to repay its debts, with AAA the highest."
   },
   {
-   "t": "PCE inflation",
-   "d": "A monthly measure of how fast consumer prices are rising, and the one the Federal Reserve uses for its 2% target."
+   "t": "Contract ceiling",
+   "d": "The most the government could spend under a contract, which is often much more than it commits at the start."
   }
  ]
 }
