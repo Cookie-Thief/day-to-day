@@ -1,27 +1,27 @@
 {
- "date": "2026-12-23",
- "headline": "Chip stocks end Wall Street's winning streak, and core inflation ticks up to 3.4%",
- "summary": "The S&P 500 slipped 0.4% on Tuesday, its first loss in five days, as Nvidia and other chip stocks fell after Congress passed new limits on sales to China. The Dow was nearly flat and most S&P 500 stocks actually rose. This morning's PCE report showed prices up only 0.1% in November, but core inflation from a year ago edged up to 3.4%. President Trump has not said whether he will sign the chip bill and warned it could hurt chip stocks. Before the inflation report, futures pointed to a slightly higher open.",
+ "date": "2026-12-24",
+ "headline": "Chip stocks rebound, oil slides, and the US-China trade truce gets six more months",
+ "summary": "The S&P 500 rose 0.8% on Wednesday and the Dow closed back above 50,000. Nvidia recovered most of Tuesday's loss, and a 3.6% drop in oil helped airlines. Shortly before the close, the US and China extended their trade truce to July 10, 2027. Rate worries have not gone away: core inflation is at 3.4%, and traders see about an 85% chance of another Federal Reserve rate hike in January. Futures were up about 0.2% to 0.3% early today, and stocks close early at 10:00 AM PT.",
  "markets": [
   {
    "name": "S&P 500",
-   "value": "7,318.07",
-   "change": "-0.42%"
+   "value": "7,378.44",
+   "change": "+0.82%"
   },
   {
    "name": "Dow",
-   "value": "49,781.23",
-   "change": "-0.04%"
+   "value": "50,106.46",
+   "change": "+0.65%"
   },
   {
    "name": "Nasdaq",
-   "value": "24,745.98",
-   "change": "-1.08%"
+   "value": "25,028.96",
+   "change": "+1.14%"
   },
   {
    "name": "Russell 2000",
-   "value": "2,676.87",
-   "change": "-0.70%"
+   "value": "2,688.78",
+   "change": "+0.45%"
   },
   {
    "name": "10-yr Treasury",
@@ -30,18 +30,18 @@
   },
   {
    "name": "WTI oil",
-   "value": "$84.34",
-   "change": "+3.3%"
+   "value": "$81.29",
+   "change": "-3.62%"
   },
   {
    "name": "Gold",
-   "value": "$3,615.70",
-   "change": "-0.56%"
+   "value": "about $3,618",
+   "change": "about +0.3%"
   },
   {
    "name": "Bitcoin",
-   "value": "about $47,200",
-   "change": "about +4% (24h)"
+   "value": "about $48,400",
+   "change": "about +2.7% (24h)"
   }
  ],
  "sections": [
@@ -49,18 +49,18 @@
    "title": "The big picture",
    "items": [
     {
-     "headline": "Core inflation edges up to 3.4%, and consumers turn gloomier",
-     "body": "The PCE price index rose 0.1% in November and 3.8% from a year ago. Core prices, which leave out food and energy, rose 0.2% for the month and 3.4% for the year, up from 3.3% in October. Consumer spending rose 0.4% and incomes 0.3%.\nIn a separate report, third-quarter economic growth was left at a 4.3% annual rate. Weekly jobless claims held at a very low 181,000.\nConsumers feel worse, though. The Conference Board's confidence index, released Tuesday, fell 10.2 points in December to 92.2, a much bigger drop than economists expected.",
-     "why": "Monthly price gains slowed, but inflation is still far above the Federal Reserve's 2% target while growth is strong. That leaves the Fed little reason to back away from the further rate hikes it has signaled.",
-     "source": "Bureau of Economic Analysis / Conference Board",
-     "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026"
+     "headline": "US and China extend their trade truce to July 10",
+     "body": "Treasury Secretary Scott Bessent and Trade Representative Jamieson Greer announced the six-month extension on Wednesday, and China's Commerce Ministry confirmed it today. The truce had been due to expire on January 10.\nThe chip export bill is still unresolved. President Trump has until January 1 to sign or veto it, and it becomes law if he does nothing. It passed both chambers without opposition.",
+     "why": "The extension removes one deadline, but not the bigger risk. China has threatened to retaliate if the chip bill becomes law.",
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says"
     },
     {
-     "headline": "Trump casts doubt on the chip export bill",
-     "body": "Asked whether he would sign the bill limiting chip sales to China, President Trump said \"We'll see.\" He told the Wall Street Journal it \"could drive these stocks down very substantially.\" Both chambers passed it without opposition, so Congress may have the votes to override a veto.\nNvidia rose about 1% in after-hours trading following his comments, recovering a small part of Tuesday's loss.",
-     "why": "Chip stocks could move sharply on whichever way he decides. China has already said it will respond if the bill takes effect.",
-     "source": "Investing.com",
-     "url": "https://finance.yahoo.com/technology/ai/articles/trump-signals-skepticism-chip-export-233142309.html"
+     "headline": "New home sales fall to their lowest since 2022",
+     "body": "Sales of new single-family homes dropped 11.1% in November to an annual rate of 562,000, well below the 650,000 economists expected. October's figure was also revised down sharply, to 632,000.\nAt that pace it would take 10.1 months to sell the homes on the market. The median price was $411,800, up 2.3% from a year ago.",
+     "why": "High mortgage rates are holding back buyers. Slower building also means less demand for lumber, appliances and equipment. Monthly home sales figures are often revised.",
+     "source": "Reuters",
+     "url": "https://kelo.com/2026/12/23/us-new-home-sales-drop-to-more-than-four-year-low-in-november/"
     }
    ]
   },
@@ -68,18 +68,18 @@
    "title": "Stocks and sectors",
    "items": [
     {
-     "headline": "Nvidia falls 4.6% and loses a notch on its credit rating",
-     "body": "Nvidia was the biggest drag on the S&P 500. On top of the export bill, S&P Global cut its credit rating from AA to AA- with a negative outlook, citing weak internal controls and investigations into its export compliance. S&P noted that no violations have been established and said Nvidia's finances remain strong.\nTechnology was the weakest sector, down about 2%, while energy gained about 1.5% as oil rose.",
-     "why": "AA- is still a high grade, so this is less about Nvidia's ability to pay its debts than about how the company is run.",
-     "source": "Stock Analysis",
-     "url": "https://stockanalysis.com/news/nvidia-credit-rating-cut-sp-aa-minus/"
+     "headline": "Nvidia leads a chip rebound",
+     "body": "Nvidia rose 4.4% after losing 4.6% on Tuesday. Broadcom gained 2.8% and AMD 2.5%, and all 11 sectors of the S&P 500 finished higher.\nThe New York Times also reported that SpaceX plans to buy about $250 billion of Nvidia hardware in 2027, roughly a third of Nvidia's expected sales. Neither company has publicly confirmed a commitment of that size.",
+     "why": "A single customer that large would support Nvidia's sales, but would also leave it more dependent on one buyer.",
+     "source": "The American Bazaar",
+     "url": "https://americanbazaaronline.com/2026/12/23/spacex-plans-250b-nvidia-chip-purchase-in-2027-report-says-495232/"
     },
     {
-     "headline": "Chip design software makers plunge",
-     "body": "Cadence Design Systems fell 13.9%, the worst drop in the S&P 500, and Synopsys lost 10.7%. Some analysts pointed to a new OpenAI model for chip design, announced Monday, as a possible threat to their business. China sales are another worry: they made up 16% of Cadence's third-quarter revenue.\nNeither company commented on the move.",
-     "why": "Investors keep repricing software companies when AI looks able to do part of their job. OpenAI's results are simulation estimates, not finished chips.",
-     "source": "FinancialMarkets.com",
-     "url": "https://www.financialmarkets.com/article/cadence-fell-three-times-as-far-as-nvidia-and-kept-falling-after-chip-stocks-had"
+     "headline": "Cheaper oil lifts airlines",
+     "body": "Southwest rose 3.8%, United 2.2% and American 2.1% as US crude settled at $81.29 a barrel, down 3.6%. Oil fell after President Trump said there was no immediate plan for new military action against Iran.\nUS crude stockpiles also grew by 828,000 barrels last week, when analysts had expected a decline.",
+     "why": "Fuel is one of an airline's largest costs. Attacks on tankers have continued, so oil could turn back up quickly.",
+     "source": "AP",
+     "url": "https://www.bnnbloomberg.ca/markets/dow-jones/2026/12/23/us-stocks-rise-in-their-last-full-day-of-trading-for-the-week/"
     }
    ]
   },
@@ -87,64 +87,64 @@
    "title": "Defense, aerospace and manufacturing",
    "items": [
     {
-     "headline": "Durable goods orders fall 1.6%",
-     "body": "Orders for long-lasting manufactured goods fell to $340.6 billion in November, the first decline since May. Transportation equipment, down 4.3%, did most of the damage, but machinery also fell 2.0%.\nCore capital goods orders, a guide to business investment, fell 1.5% after rising 1.1% in October.",
-     "why": "One month can be noisy, but the drop in machinery and core orders suggests factories' customers were more cautious in November.",
-     "source": "Stock Analysis",
-     "url": "https://stockanalysis.com/news/us-durable-goods-orders-november-2026/"
+     "headline": "Rare earth miners swing on China's export threat",
+     "body": "Reuters reported that China is considering wider limits on rare earth exports, possibly an outright ban, if the US chip bill becomes law. MP Materials was up about 10% and USA Rare Earth about 23% during Wednesday's session.\nBoth gave back part of that early today, after the truce was extended. China has not decided whether to act.",
+     "why": "China refined 91% of the world's rare earths in 2024. They go into the strong magnets used in motors, electric vehicles and weapons, so a ban would reach many US factories.",
+     "source": "Reuters",
+     "url": "https://finance.yahoo.com/markets/commodities/articles/us-rare-earth-miners-rally-184423567.html"
     },
     {
-     "headline": "EVA Air approves 16 more Boeing 787s",
-     "body": "The Taiwanese airline's board approved buying 16 787-9 jets for up to $6.76 billion, plus four spare GE Aerospace engines for up to $239 million. No delivery schedule was given.\nThe airline flies 23 Dreamliners today and has others already on order. It is planning to replace its older 777-300ERs.",
-     "why": "The order adds to demand for Boeing's 787 line and brings engine work to GE Aerospace.",
-     "source": "Air Data News",
-     "url": "https://www.airdatanews.com/eva-air-approves-purchase-of-16-boeing-787-9s-for-up-to-6-76-billion/"
+     "headline": "Raytheon to build four air defense units for Egypt",
+     "body": "The Army awarded Raytheon $692.4 million for four NASAMS units, a ground-based system that shoots down aircraft, drones and missiles. Egypt is paying, and work in Massachusetts should finish by January 2031.\nSeparately, on Wednesday the Army gave CX2, a California company, a counter-drone contract worth up to $100 million through 2029.",
+     "why": "Demand for air defense now runs from large missile systems to smaller drone defenses, which is opening the door to newer companies.",
+     "source": "The Defense Post",
+     "url": "https://thedefensepost.com/2026/12/22/egypt-nasams-air-defense-raytheon/"
     },
     {
-     "headline": "Special operations support contract worth up to $913 million",
-     "body": "Boeing Sikorsky Aircraft Support received a contract with a $913 million ceiling for logistics support to US Special Operations Command through 2030. Only about $11.8 million was committed at the start.\nLockheed Martin also received a $192.8 million Navy contract change for F-35 modifications and retrofits, running to June 2033.",
-     "why": "Keeping aircraft flying and updated brings in steady money for years after they are built. The ceiling is a maximum, not a guaranteed amount.",
-     "source": "GSM Global News",
-     "url": "https://gsmglobalnews.com/article/d20261222-mail-warcontracts1.html"
+     "headline": "Airbus needs about 90 deliveries in 10 days",
+     "body": "Airbus had handed over 71 jets in December as of Monday, against a goal of 160 for the month. It needs the rest to reach its 2026 target of about 870 aircraft, according to a Bloomberg report.\nThat is about as many jets as it delivered in all of November.",
+     "why": "Airlines pay most of a jet's price at delivery, so a late rush matters for cash as well as for the target.",
+     "source": "Quartz",
+     "url": "https://qz.com/airbus-90-planes-10-days-2026-delivery-target-122226"
     }
    ]
   },
   {
-   "title": "Crypto",
+   "title": "Around the world",
    "items": [
     {
-     "headline": "Bitcoin jumps after research on quantum computing risks",
-     "body": "Bitcoin briefly passed $49,000 for the first time since December 10, then settled back near $47,000. The rally followed notes published by Anthropic on how digital wallets could withstand attacks by quantum computers. About $340 million in bets against crypto were wiped out within four hours.",
-     "why": "Fear of quantum computers had helped push bitcoin below $41,000 earlier this month. Forced closing of bearish bets can exaggerate a jump like this.",
-     "source": "Bloomberg",
-     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rallies-anthropic-research-quantum-055708069.html"
+     "headline": "Nissan jumps 12.8% on reports of a Toyota tie-up",
+     "body": "Nissan had its best day in two years in Tokyo after reports that Toyota had approached it about supplying engines and hybrid technology, and possibly buying a stake. Honda was also reported to have reopened merger talks with Nissan.\nToyota said it is not currently considering a capital alliance, though it did not rule out working together on engines. Nissan's shares hit a record low earlier this month.",
+     "why": "A partnership could give Nissan hybrids it badly needs, but the stake is only a report and Toyota has pushed back on it.",
+     "source": "FinancialMarkets.com",
+     "url": "https://www.financialmarkets.com/article/nissan-had-its-best-day-in-two-years-on-talk-of-a-toyota-stake-toyota-says-it-is"
     }
    ]
   }
  ],
  "watch": [
-  "Today, 7:00 AM PT: November new home sales (forecast about 655,000)",
-  "Whether President Trump signs the chip export bill, and how China responds",
-  "Oil: Brent fell about 3% early today to near $91, after a five-day rise tied to attacks on Middle East shipping",
-  "Chip shares: Taiwan's main index fell 3.6% today, with TSMC down 3.7%",
-  "Thursday: US stock markets close early at 10:00 AM PT; closed Friday for Christmas"
+  "Today: US stocks close early at 10:00 AM PT and stay closed Friday for Christmas. Trading resumes Monday",
+  "By January 1: President Trump's decision on the chip export bill",
+  "Monday, 7:30 AM PT: Dallas Fed manufacturing survey for December",
+  "Wednesday, December 30: Chicago business activity index at 6:45 AM PT, plus the minutes of the Fed's December meeting",
+  "Thursday, December 31, 5:30 AM PT: weekly jobless claims"
  ],
  "terms": [
   {
-   "t": "Core inflation",
-   "d": "The rise in prices leaving out food and energy, which jump around too much to show the underlying trend."
+   "t": "Trade truce",
+   "d": "A temporary agreement between countries to hold off on new tariffs or trade limits while they keep negotiating."
   },
   {
-   "t": "Durable goods",
-   "d": "Products meant to last at least three years, such as machinery, vehicles and appliances."
+   "t": "Rare earths",
+   "d": "A group of 17 metals used in strong magnets, electronics and weapons, most of which are refined in China."
   },
   {
-   "t": "Credit rating",
-   "d": "A grade showing how likely a company or government is to repay its debts, with AAA the highest."
+   "t": "Months' supply",
+   "d": "How long it would take to sell every home on the market at the current sales pace, with five to six months considered balanced."
   },
   {
-   "t": "Contract ceiling",
-   "d": "The most the government could spend under a contract, which is often much more than it commits at the start."
+   "t": "Fed minutes",
+   "d": "A detailed summary of a Federal Reserve meeting, released three weeks later, that shows how officials were thinking about interest rates."
   }
  ]
 }
