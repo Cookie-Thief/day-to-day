@@ -1,47 +1,47 @@
 {
- "date": "2026-12-24",
- "headline": "Chip stocks rebound, oil slides, and the US-China trade truce gets six more months",
- "summary": "The S&P 500 rose 0.8% on Wednesday and the Dow closed back above 50,000. Nvidia recovered most of Tuesday's loss, and a 3.6% drop in oil helped airlines. Shortly before the close, the US and China extended their trade truce to July 10, 2027. Rate worries have not gone away: core inflation is at 3.4%, and traders see about an 85% chance of another Federal Reserve rate hike in January. Futures were up about 0.2% to 0.3% early today, and stocks close early at 10:00 AM PT.",
+ "date": "2026-12-25",
+ "headline": "Stocks close a second winning week as Trump says he will sign the chip export bill",
+ "summary": "US markets are closed today for Christmas. On Thursday, a shortened day, the S&P 500 rose 0.7% and finished the week up 1.8%, its second weekly gain in a row. Chip stocks lagged after President Trump said he will sign the bill limiting chip exports to China, which has promised to respond. Bitcoin touched $50,000 overnight. US trading resumes Monday.",
  "markets": [
   {
    "name": "S&P 500",
-   "value": "7,378.44",
-   "change": "+0.82%"
+   "value": "7,430.93",
+   "change": "+0.71%"
   },
   {
    "name": "Dow",
-   "value": "50,106.46",
-   "change": "+0.65%"
+   "value": "50,539.15",
+   "change": "+0.86%"
   },
   {
    "name": "Nasdaq",
-   "value": "25,028.96",
-   "change": "+1.14%"
+   "value": "25,187.15",
+   "change": "+0.63%"
   },
   {
    "name": "Russell 2000",
-   "value": "2,688.78",
-   "change": "+0.45%"
+   "value": "2,701.40",
+   "change": "+0.47%"
   },
   {
    "name": "10-yr Treasury",
-   "value": "5.02%",
+   "value": "5.03%",
    "change": "about flat"
   },
   {
    "name": "WTI oil",
-   "value": "$81.29",
-   "change": "-3.62%"
+   "value": "$80.93",
+   "change": "-0.44%"
   },
   {
    "name": "Gold",
-   "value": "about $3,618",
-   "change": "about +0.3%"
+   "value": "$3,646.70",
+   "change": "+0.78%"
   },
   {
    "name": "Bitcoin",
-   "value": "about $48,400",
-   "change": "about +2.7% (24h)"
+   "value": "about $50,000",
+   "change": "about +4% (24h)"
   }
  ],
  "sections": [
@@ -49,18 +49,18 @@
    "title": "The big picture",
    "items": [
     {
-     "headline": "US and China extend their trade truce to July 10",
-     "body": "Treasury Secretary Scott Bessent and Trade Representative Jamieson Greer announced the six-month extension on Wednesday, and China's Commerce Ministry confirmed it today. The truce had been due to expire on January 10.\nThe chip export bill is still unresolved. President Trump has until January 1 to sign or veto it, and it becomes law if he does nothing. It passed both chambers without opposition.",
-     "why": "The extension removes one deadline, but not the bigger risk. China has threatened to retaliate if the chip bill becomes law.",
-     "source": "Al Jazeera",
-     "url": "https://www.aljazeera.com/economy/2026/12/24/us-and-china-extend-trade-truce-by-6-months-trump-administration-says"
+     "headline": "Trump says he will sign the chip export bill",
+     "body": "President Trump told NBC News on Thursday that the bill \"can cause lots of problems, but I'm going to sign it.\" Earlier in the week he had sounded doubtful. The bill passed the House and Senate without opposition.\nIt gives Congress more say over exports of advanced chips, makes companies track their chips to prevent smuggling, and pushes allies such as the Netherlands and Japan to limit sales of chipmaking equipment to China.",
+     "why": "The question now is how China responds. Reuters has reported that Beijing is considering wider limits on rare earth exports, which many US factories depend on.",
+     "source": "Reuters",
+     "url": "https://whtc.com/2026/12/24/trump-to-sign-chip-export-controls-into-law-soon-nbc-news-reports/"
     },
     {
-     "headline": "New home sales fall to their lowest since 2022",
-     "body": "Sales of new single-family homes dropped 11.1% in November to an annual rate of 562,000, well below the 650,000 economists expected. October's figure was also revised down sharply, to 632,000.\nAt that pace it would take 10.1 months to sell the homes on the market. The median price was $411,800, up 2.3% from a year ago.",
-     "why": "High mortgage rates are holding back buyers. Slower building also means less demand for lumber, appliances and equipment. Monthly home sales figures are often revised.",
-     "source": "Reuters",
-     "url": "https://kelo.com/2026/12/23/us-new-home-sales-drop-to-more-than-four-year-low-in-november/"
+     "headline": "Few layoffs, even with weak hiring",
+     "body": "New claims for unemployment benefits held at 181,000 last week, when economists had expected 190,000. The four-week average fell to 184,500, the lowest since 1969.\nHiring looks weaker than that suggests. The economy lost 6,000 jobs in November, even as unemployment dipped to 4.0%. The December jobs report is due January 8.",
+     "why": "Low layoffs give the Federal Reserve room to keep raising rates against inflation. Traders largely expect a quarter-point increase in January.",
+     "source": "Stock Analysis",
+     "url": "https://stockanalysis.com/news/jobless-claims-december-23-2026"
     }
    ]
   },
@@ -68,18 +68,11 @@
    "title": "Stocks and sectors",
    "items": [
     {
-     "headline": "Nvidia leads a chip rebound",
-     "body": "Nvidia rose 4.4% after losing 4.6% on Tuesday. Broadcom gained 2.8% and AMD 2.5%, and all 11 sectors of the S&P 500 finished higher.\nThe New York Times also reported that SpaceX plans to buy about $250 billion of Nvidia hardware in 2027, roughly a third of Nvidia's expected sales. Neither company has publicly confirmed a commitment of that size.",
-     "why": "A single customer that large would support Nvidia's sales, but would also leave it more dependent on one buyer.",
-     "source": "The American Bazaar",
-     "url": "https://americanbazaaronline.com/2026/12/23/spacex-plans-250b-nvidia-chip-purchase-in-2027-report-says-495232/"
-    },
-    {
-     "headline": "Cheaper oil lifts airlines",
-     "body": "Southwest rose 3.8%, United 2.2% and American 2.1% as US crude settled at $81.29 a barrel, down 3.6%. Oil fell after President Trump said there was no immediate plan for new military action against Iran.\nUS crude stockpiles also grew by 828,000 barrels last week, when analysts had expected a decline.",
-     "why": "Fuel is one of an airline's largest costs. Attacks on tankers have continued, so oil could turn back up quickly.",
-     "source": "AP",
-     "url": "https://www.bnnbloomberg.ca/markets/dow-jones/2026/12/23/us-stocks-rise-in-their-last-full-day-of-trading-for-the-week/"
+     "headline": "The rally spreads while chip stocks slip",
+     "body": "About four stocks rose for every one that fell on the New York Stock Exchange. Communication companies led, with Meta and Alphabet both higher, and Bank of America gained 1.2%.\nThe main chip stock index fell 0.9% on the day and 4.4% for the week. AMD lost 1.3% and Micron 1.4%, while Nvidia added 0.7%.",
+     "why": "Gains spread across many companies are usually seen as sturdier than gains from a few large ones. Trading was very light, though, so one holiday session says little.",
+     "source": "Reuters",
+     "url": "https://www.spokesman.com/stories/2026/dec/24/wall-street-ends-higher-on-christmas-eve-on-trade-/"
     }
    ]
   },
@@ -87,25 +80,25 @@
    "title": "Defense, aerospace and manufacturing",
    "items": [
     {
-     "headline": "Rare earth miners swing on China's export threat",
-     "body": "Reuters reported that China is considering wider limits on rare earth exports, possibly an outright ban, if the US chip bill becomes law. MP Materials was up about 10% and USA Rare Earth about 23% during Wednesday's session.\nBoth gave back part of that early today, after the truce was extended. China has not decided whether to act.",
-     "why": "China refined 91% of the world's rare earths in 2024. They go into the strong magnets used in motors, electric vehicles and weapons, so a ban would reach many US factories.",
-     "source": "Reuters",
-     "url": "https://finance.yahoo.com/markets/commodities/articles/us-rare-earth-miners-rally-184423567.html"
+     "headline": "Pentagon rethinks how contractors earn profit",
+     "body": "The Defense Department is asking companies for ideas on replacing the formula it uses to set profit targets on negotiated contracts. It wants profit tied more closely to on-time delivery, risk taken and companies' own investment, without artificial caps.\nThis is an early step, not a new rule. Comments are due February 8.",
+     "why": "The formula affects what suppliers of all sizes can earn. One contracting expert said progress payments, which many firms rely on for cash, could also become less automatic.",
+     "source": "Federal News Network",
+     "url": "https://federalnewsnetwork.com/acquisition-policy/2026/12/dod-seeks-to-overhaul-contractor-profit-policy"
     },
     {
-     "headline": "Raytheon to build four air defense units for Egypt",
-     "body": "The Army awarded Raytheon $692.4 million for four NASAMS units, a ground-based system that shoots down aircraft, drones and missiles. Egypt is paying, and work in Massachusetts should finish by January 2031.\nSeparately, on Wednesday the Army gave CX2, a California company, a counter-drone contract worth up to $100 million through 2029.",
-     "why": "Demand for air defense now runs from large missile systems to smaller drone defenses, which is opening the door to newer companies.",
-     "source": "The Defense Post",
-     "url": "https://thedefensepost.com/2026/12/22/egypt-nasams-air-defense-raytheon/"
+     "headline": "Emirates and Lufthansa plan around a late 777-9",
+     "body": "Emirates has taken Boeing's new 777-9 out of its 2027 flight plans, after expecting three to five of them. Lufthansa had already dropped it from its summer 2027 schedule.\nThe holdup is a seal in GE Aerospace's GE9X engine. A redesigned version failed testing, and GE is now working on a more extensive fix. Boeing has not formally changed its goal of delivering the first jet in 2027.",
+     "why": "The FAA has said it will not certify the jet until the engine problem is solved, so the schedule now depends on one part.",
+     "source": "Air Data News",
+     "url": "https://www.airdatanews.com/emirates-and-lufthansa-cast-doubt-on-boeing-777-9-commercial-debut-in-2027/"
     },
     {
-     "headline": "Airbus needs about 90 deliveries in 10 days",
-     "body": "Airbus had handed over 71 jets in December as of Monday, against a goal of 160 for the month. It needs the rest to reach its 2026 target of about 870 aircraft, according to a Bloomberg report.\nThat is about as many jets as it delivered in all of November.",
-     "why": "Airlines pay most of a jet's price at delivery, so a late rush matters for cash as well as for the target.",
-     "source": "Quartz",
-     "url": "https://qz.com/airbus-90-planes-10-days-2026-delivery-target-122226"
+     "headline": "BAE Systems to hire about 2,000 in Colorado",
+     "body": "BAE bought a 144,000-square-foot office building in Broomfield and will add 50,000 square feet in nearby Westminster to support its space business. It plans about 2,000 hires across Colorado in 2027.\nThe new offices are due to open in 2028. BAE did not say how much it is spending.",
+     "why": "It is a sign that demand for military and government space work is growing, and that the competition for engineers in Colorado will be too.",
+     "source": "Industrial Equipment News",
+     "url": "https://ien.com/operations/news/22980551/bae-systems-plans-massive-us-expansion"
     }
    ]
   },
@@ -113,38 +106,51 @@
    "title": "Around the world",
    "items": [
     {
-     "headline": "Nissan jumps 12.8% on reports of a Toyota tie-up",
-     "body": "Nissan had its best day in two years in Tokyo after reports that Toyota had approached it about supplying engines and hybrid technology, and possibly buying a stake. Honda was also reported to have reopened merger talks with Nissan.\nToyota said it is not currently considering a capital alliance, though it did not rule out working together on engines. Nissan's shares hit a record low earlier this month.",
-     "why": "A partnership could give Nissan hybrids it badly needs, but the stake is only a report and Toyota has pushed back on it.",
-     "source": "FinancialMarkets.com",
-     "url": "https://www.financialmarkets.com/article/nissan-had-its-best-day-in-two-years-on-talk-of-a-toyota-stake-toyota-says-it-is"
+     "headline": "Tokyo inflation speeds up to 3.1%",
+     "body": "Core consumer prices in Tokyo rose 3.1% in December from a year earlier, up from 2.9% in November and the fastest since June 2025. Economists had expected 3.2%.\nThe Bank of Japan has raised rates three times this year, to 1.5%. Many analysts expect it to pause in January, and a Reuters poll sees 1.75% by the end of March. The Nikkei fell 0.6% today in quiet trading.",
+     "why": "Tokyo's figures come out before the national ones. Higher Japanese rates can draw money home from US stocks and bonds.",
+     "source": "Reuters",
+     "url": "https://finance.yahoo.com/economy/policy/articles/core-inflation-japans-capital-accelerates-234000201.html"
+    }
+   ]
+  },
+  {
+   "title": "Crypto",
+   "items": [
+    {
+     "headline": "Bitcoin touches $50,000 on Christmas",
+     "body": "Bitcoin reached a two-week high of about $50,600 before easing back. CoinDesk credited lower oil prices, gains in technology shares and a recovery that began Tuesday. Coinbase rose 3.6% on Thursday and Strategy 7.3%.",
+     "why": "Holiday trading is thin, so moves in either direction can be exaggerated. Bitcoin is still down more than 40% this year.",
+     "source": "CoinDesk",
+     "url": "https://www.coindesk.com/markets/2026/12/25/bitcoin-climbs-toward-usd50-000-as-oil-slides-and-tech-stocks-bounce"
     }
    ]
   }
  ],
  "watch": [
-  "Today: US stocks close early at 10:00 AM PT and stay closed Friday for Christmas. Trading resumes Monday",
-  "By January 1: President Trump's decision on the chip export bill",
-  "Monday, 7:30 AM PT: Dallas Fed manufacturing survey for December",
+  "Today: US stock and bond markets are closed for Christmas. Trading resumes Monday",
+  "By January 1: President Trump's signature on the chip export bill, and any response from China",
+  "Monday, December 28: November goods trade balance at 5:30 AM PT and the Dallas Fed manufacturing survey at 7:30 AM PT",
+  "Tuesday, December 29, 6:00 AM PT: October home prices",
   "Wednesday, December 30: Chicago business activity index at 6:45 AM PT, plus the minutes of the Fed's December meeting",
-  "Thursday, December 31, 5:30 AM PT: weekly jobless claims"
+  "Thursday, December 31, 5:30 AM PT: weekly jobless claims. Markets are closed Friday, January 1"
  ],
  "terms": [
   {
-   "t": "Trade truce",
-   "d": "A temporary agreement between countries to hold off on new tariffs or trade limits while they keep negotiating."
+   "t": "Jobless claims",
+   "d": "The number of people who filed for unemployment benefits for the first time in a given week, used as an early sign of layoffs."
   },
   {
-   "t": "Rare earths",
-   "d": "A group of 17 metals used in strong magnets, electronics and weapons, most of which are refined in China."
+   "t": "Four-week average",
+   "d": "The average of the last four weekly readings, which smooths out one-week jumps so the trend is easier to see."
   },
   {
-   "t": "Months' supply",
-   "d": "How long it would take to sell every home on the market at the current sales pace, with five to six months considered balanced."
+   "t": "Progress payments",
+   "d": "Payments the government makes to a contractor while work is still under way, so the company does not have to cover all the costs until delivery."
   },
   {
-   "t": "Fed minutes",
-   "d": "A detailed summary of a Federal Reserve meeting, released three weeks later, that shows how officials were thinking about interest rates."
+   "t": "Type certification",
+   "d": "The FAA's approval that an aircraft design is safe, which is required before airlines can fly passengers on it."
   }
  ]
 }
