@@ -298,6 +298,158 @@
      "w": "The interacting multiple model (IMM) filter weights each model by how well it explains recent residuals."
     }
    ]
+  },
+  {
+   "id": "r6",
+   "title": "SAR imaging: pictures from motion",
+   "lesson": [
+    [
+     "Why a normal beam is too blurry",
+     "A radar separates objects in range by bandwidth, but sideways it can only separate them by beamwidth, and the beam spreads with distance. A 2 m X-band antenna paints a stripe 750 m wide at 50 km, far too coarse for a picture.",
+     "Range detail comes from bandwidth; sideways detail needs aperture."
+    ],
+    [
+     "Fly the antenna you wish you had",
+     "Synthetic aperture radar (SAR) moves a small antenna along a path, records the amplitude and phase of every echo, and combines them in a computer as if they came from one antenna hundreds of metres long.",
+     "Motion plus phase memory equals a giant antenna."
+    ],
+    [
+     "Resolution that ignores distance",
+     "Farther targets stay in the beam longer, so the synthetic aperture grows in step with range and the two effects cancel. The best strip-map resolution along track is half the length of the real antenna, whether the scene is 10 km or 800 km away.",
+     "Strip-map cross-range resolution = D/2."
+    ],
+    [
+     "Reading a radar picture",
+     "SAR works at night and through cloud, but it is not a photograph. Tall objects lean toward the radar, shadows point away from it, moving vehicles appear in the wrong place, and flat areas look grainy from speckle.",
+     "A SAR image maps range and Doppler, not what the eye sees."
+    ]
+   ],
+   "deep": [
+    {
+     "h": "The cross-range problem",
+     "p": [
+      "An imaging radar needs fine resolution in two directions. In slant range, along the line of sight, resolution comes from bandwidth: \u0394R = c/(2B). A 150 MHz chirp gives 1 m, and 600 MHz gives 25 cm, at any distance. Cross-range, the direction along the flight path (also called azimuth), is much harder. A conventional radar can only separate two objects at the same range if they fall in different beam positions, and the beam's width on the ground is about R\u00b7\u03bb/D for an antenna of length D.",
+      "That width grows with range and shrinks only with a larger antenna or a shorter wavelength. Shorter wavelengths suffer more loss in rain and atmosphere, and nobody can bolt a kilometre-long antenna onto an aircraft. Side-looking radars that accept this limit are called real aperture radars, and they are useful only at short range or for coarse mapping. SAR removes the limit by building the long antenna out of motion."
+     ],
+     "ex": "X-band, \u03bb = 3 cm, D = 2 m, R = 50 km. Beam footprint = 50,000 \u00d7 0.03 \u00f7 2 = 750 m. To get 1 m cross-range from a real beam you would need an antenna of D = R\u00b7\u03bb/1 m = 1,500 m."
+    },
+    {
+     "h": "Building the synthetic aperture",
+     "p": [
+      "A phased array forms a narrow beam by adding signals from many elements with the right phase shifts. The elements do not have to exist at the same moment. If the scene stands still, one small antenna can visit each element position in turn, transmit, and store the echo's amplitude and phase. Adding the stored echoes later with the correct phase shifts gives the same focusing. This only works if the radar is coherent, meaning its phase reference stays stable for the entire collection.",
+      "The longest usable aperture is the distance over which a ground point stays inside the real beam: L = R\u00b7\u03bb/D. The synthetic beam is \u03bb/(2L) wide, not \u03bb/L, because each position both transmits and receives, so path differences count twice. Cross-range resolution is therefore R\u00b7\u03bb/(2L). Substitute L and both range and wavelength cancel, leaving D/2. A smaller antenna gives finer resolution because its wider beam sees each point for longer. The price is lower gain, and so a weaker signal."
+     ],
+     "ex": "Same radar at 50 km: L = 50,000 \u00d7 0.03 \u00f7 2 = 750 m. Resolution = 50,000 \u00d7 0.03 \u00f7 (2 \u00d7 750) = 1 m, which equals D/2. An aircraft at 150 m/s needs 750 \u00f7 150 = 5 s to fly that aperture."
+    },
+    {
+     "h": "The Doppler view and pulse rate",
+     "p": [
+      "The same result appears if you think in Doppler. As the radar flies past a fixed point, the range to it first falls and then rises, so its Doppler shift sweeps from positive through zero to negative. Close to broadside the range is approximately R\u2080 + (v\u00b7t)\u00b2/(2R\u2080), which makes the sweep nearly linear with rate 2v\u00b2/(\u03bbR\u2080). In other words, every ground point writes a chirp in slow time, and a matched filter compresses it exactly as pulse compression does in range. Points at different along-track positions cross zero Doppler at different times, which is how they are told apart.",
+      "The Doppler spread across the beam is about 2v/D, and the radar must sample it at least once per pulse, so PRF must exceed 2v/D: roughly one pulse for every half antenna length travelled. The PRF also has a ceiling, because the echoes from the whole imaged swath must return before the next pulse's echoes begin, so the slant-range swath must be less than c/(2\u00b7PRF). Satellites feel this squeeze sharply. A shorter antenna gives finer resolution but forces a higher PRF, which narrows the swath."
+     ],
+     "ex": "Aircraft: v = 150 m/s, \u03bb = 3 cm, R\u2080 = 50 km. Doppler rate = 2 \u00d7 150\u00b2 \u00f7 (0.03 \u00d7 50,000) = 30 Hz/s. Over 5 s the sweep is 150 Hz, matching 2v/D = 150 Hz. Satellite: v = 7,500 m/s, D = 10 m needs PRF above 1,500 Hz, so the slant swath must stay under 3\u00d710\u2078 \u00f7 3,000 = 100 km."
+    },
+    {
+     "h": "Forming and focusing the image",
+     "p": [
+      "Raw SAR data looks like noise, because every point is smeared across the full pulse length and the full aperture. Processing compresses it in range, then in azimuth. One complication is range migration: over a long aperture a point's distance changes by more than one range cell, so its echo traces a curve through the data. The range-Doppler, chirp scaling and omega-K algorithms correct this curve efficiently with FFTs. Backprojection skips the shortcuts and sums the correctly phased echoes for each pixel, which is slower but handles any flight path.",
+      "Focusing also needs the antenna's position to a small fraction of a wavelength. Echo phase is 4\u03c0R/\u03bb, so at X-band an uncorrected range error of only 3.75 mm (\u03bb/8) shifts the phase by 90\u00b0, enough to start blurring the image. Aircraft use GPS and inertial navigation for motion compensation, then autofocus algorithms such as phase gradient autofocus estimate the leftover phase error from the image itself, much as a camera sharpens on contrast."
+     ],
+     "ex": "Range migration at the edge of a 750 m aperture, 375 m from broadside, at 50 km: 375\u00b2 \u00f7 (2 \u00d7 50,000) = 1.41 m. With 1 m range cells the echo crosses into the next cell, so it must be corrected."
+    },
+    {
+     "h": "Imaging modes",
+     "p": [
+      "In strip-map mode the beam points at a fixed angle and sweeps out a continuous strip, with resolution limited to about D/2. Spotlight mode steers the beam to stay on one patch while the platform flies past. That lengthens the aperture beyond what a fixed beam allows, and resolution becomes \u03bb/(2\u0394\u03b8), where \u0394\u03b8 is the total angle in radians through which the scene is viewed. The cost is coverage: you get a sharp patch rather than a long strip.",
+      "ScanSAR and its refinement TOPS go the other way. They share the aperture time among several parallel sub-swaths, giving very wide coverage at coarser resolution, which suits sea ice, floods and ocean surveillance. Inverse SAR (ISAR) swaps the roles: the radar may sit still while the target's own rotation, such as a ship rolling, supplies the change in viewing angle. The mathematics is the same because only relative motion matters."
+     ],
+     "ex": "For 10 cm resolution at \u03bb = 3 cm: \u0394\u03b8 = 0.03 \u00f7 (2 \u00d7 0.1) = 0.15 rad = 8.6\u00b0. At 50 km that is a path of about 7.5 km, or 50 s of flight at 150 m/s."
+    },
+    {
+     "h": "Interpreting SAR images",
+     "p": [
+      "SAR places objects by range, so height distorts position. The top of a tower is closer to the radar than its base, so it lands nearer to the radar in the image; this is layover. Slopes facing the radar look compressed (foreshortening), and ground hidden behind tall objects returns nothing and appears as a black shadow. Smooth water and runways reflect energy away and look dark, while corners formed by walls and ground bounce it straight back and look bright. Speckle, the salt-and-pepper grain, comes from many small scatterers inside one cell adding with random phase. Averaging N independent looks reduces it by \u221aN but costs resolution.",
+      "Moving targets break the assumption of a still scene. A radial velocity v_r adds a Doppler offset that the processor reads as position, shifting the target along track by R\u00b7v_r/v, so a train can appear beside its track. Phase is also useful in its own right. Interferometric SAR (InSAR) compares the phase of two passes over the same ground: each full fringe means \u03bb/2 of movement along the line of sight, enough to map earthquake displacement and subsidence at centimetre level or better."
+     ],
+     "ex": "A truck with 10 m/s radial speed, imaged at 50 km from an aircraft flying 150 m/s, shifts by 50,000 \u00d7 10 \u00f7 150 \u2248 3,330 m. For C-band InSAR with \u03bb = 5.6 cm, one fringe = 2.8 cm of line-of-sight motion."
+    }
+   ],
+   "cards": [
+    [
+     "Synthetic aperture length (strip-map)",
+     "L = R\u00b7\u03bb/D: the distance a ground point stays inside the real beam."
+    ],
+    [
+     "Strip-map cross-range resolution",
+     "About D/2, half the real antenna length, independent of range and wavelength."
+    ],
+    [
+     "Spotlight resolution",
+     "\u03bb/(2\u0394\u03b8), where \u0394\u03b8 is the total viewing angle in radians."
+    ],
+    [
+     "Minimum PRF for strip-map SAR",
+     "PRF > 2v/D, about one pulse per half antenna length of travel."
+    ],
+    [
+     "Layover",
+     "The top of a tall object is closer to the radar than its base, so it appears displaced toward the radar."
+    ],
+    [
+     "InSAR fringe",
+     "One full cycle of phase between passes equals \u03bb/2 of motion along the line of sight."
+    ]
+   ],
+   "quiz": [
+    {
+     "t": "num",
+     "q": "A strip-map SAR uses an antenna 3 m long. What is its best cross-range resolution, in metres?",
+     "v": 1.5,
+     "tol": 0.02,
+     "w": "D/2 = 3 \u00f7 2 = 1.5 m, at any range."
+    },
+    {
+     "t": "mc",
+     "q": "In strip-map SAR, what happens to the best cross-range resolution when range doubles?",
+     "o": [
+      "It gets twice as coarse",
+      "It gets four times as coarse",
+      "It stays the same",
+      "It gets twice as fine"
+     ],
+     "a": 2,
+     "w": "The target stays in the beam for twice the distance, so the synthetic aperture doubles and cancels the extra range."
+    },
+    {
+     "t": "num",
+     "q": "A SAR satellite moves at 7,500 m/s with a 12 m antenna. What minimum PRF does it need, in Hz?",
+     "v": 1250,
+     "tol": 5,
+     "w": "PRF > 2v/D = 2 \u00d7 7,500 \u00f7 12 = 1,250 Hz."
+    },
+    {
+     "t": "mc",
+     "q": "A train moving toward the radar appears beside its track in a SAR image. Why?",
+     "o": [
+      "Speckle has blurred its edges",
+      "It is hidden in radar shadow",
+      "The pulse bandwidth is too low",
+      "Its radial speed adds Doppler that the processor reads as along-track position"
+     ],
+     "a": 3,
+     "w": "Azimuth position is inferred from Doppler, so radial motion shifts the target by R\u00b7v_r/v."
+    },
+    {
+     "t": "txt",
+     "q": "Which SAR mode steers the beam to stay on one patch for finer resolution?",
+     "acc": [
+      "spotlight",
+      "spotlight mode",
+      "spotlight SAR"
+     ],
+     "w": "Spotlight mode increases the viewing angle \u0394\u03b8, and resolution is \u03bb/(2\u0394\u03b8)."
+    }
+   ]
   }
  ],
  "mfg": [
@@ -597,6 +749,158 @@
       "posting"
      ],
      "w": "The post processor converts generic toolpaths into the machine's exact dialect."
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "title": "Metrology: measuring with confidence",
+   "lesson": [
+    [
+     "No measurement is exact",
+     "Every reading differs from the true size by some unknown error. Metrology is the practice of estimating how large that error could be, so a result is reported as a value plus or minus an uncertainty.",
+     "A number without an uncertainty is only half a measurement."
+    ],
+    [
+     "Match the instrument to the tolerance",
+     "A caliper that is good to about 0.02 to 0.03 mm cannot judge a 0.01 mm tolerance. The usual rule is that measurement uncertainty should be no more than a quarter to a tenth of the tolerance being checked.",
+     "Aim for 10:1, accept 4:1."
+    ],
+    [
+     "Temperature is part of the drawing",
+     "Metals grow when warm. Dimensions are defined at 20 \u00b0C (68 \u00b0F), so a part measured hot off the machine can pass inspection and then be out of tolerance once it cools.",
+     "Let parts and gauges reach the same temperature first."
+    ],
+    [
+     "CMMs measure points, software builds features",
+     "A coordinate measuring machine touches a part at many points and fits planes, circles and cylinders to them. The result depends on how many points you take, where you take them and which fitting method you choose.",
+     "The probing strategy matters as much as the machine."
+    ]
+   ],
+   "deep": [
+    {
+     "h": "Accuracy, uncertainty and traceability",
+     "p": [
+      "Three words are often mixed up. Resolution is the smallest step an instrument displays. Precision, or repeatability, is how closely repeated readings agree. Accuracy is how close the readings are to the true value. A digital caliper may display 0.01 mm yet be accurate only to about 0.02 or 0.03 mm, and a micrometer that has been dropped can repeat beautifully while reading 0.05 mm wrong every time. Averaging many readings reduces random error but does nothing to a consistent bias. Only calibration finds bias.",
+      "Calibration compares an instrument with a better standard. Traceability means there is an unbroken, documented chain of such comparisons, each with a stated uncertainty, from the shop micrometer through gauge blocks and a calibration laboratory to a national institute such as NIST and the SI metre. The remaining doubt is expressed as uncertainty. Independent sources are converted to standard uncertainties (one sigma) and combined by root sum of squares, then multiplied by a coverage factor k = 2 to give an expanded uncertainty U covering about 95% of cases."
+     ],
+     "ex": "Calibration 1.0 \u00b5m, repeatability 2.0 \u00b5m and temperature 2.0 \u00b5m (all one sigma). Combined = \u221a(1\u00b2 + 2\u00b2 + 2\u00b2) = 3.0 \u00b5m. Expanded U = 2 \u00d7 3.0 = 6 \u00b5m, so the result is reported as 25.012 \u00b1 0.006 mm (k = 2)."
+    },
+    {
+     "h": "Choosing an instrument",
+     "p": [
+      "Start from the tolerance. The traditional gaugemaker's rule asks for an instrument ten times better than the tolerance. Where that is impractical, a test uncertainty ratio of 4:1 (tolerance divided by expanded uncertainty, both as plus-or-minus values) is a common minimum. Typical shop capability runs from calipers at about \u00b10.03 mm, to outside micrometers at a few micrometres, to gauge blocks and bench comparators at a micrometre or below. Real figures depend on size, condition and operator, so check the calibration certificate rather than the display.",
+      "Geometry matters too. Abbe's principle says the measuring scale should lie on the same line as the dimension measured. A micrometer obeys it. A caliper does not, because its jaws reach out from the beam, so slight tilt of the sliding jaw becomes an error equal to offset times angle. For volume production, fixed limit gauges are faster than instruments: the GO end checks the maximum material limit and must enter the hole, and the NO-GO end checks the least material limit and must not. They sort good from bad but give no numbers for SPC."
+     ],
+     "ex": "Tolerance \u00b10.025 mm with U = \u00b10.006 mm: ratio = 0.025 \u00f7 0.006 \u2248 4.2, just acceptable. Caliper Abbe error: measuring 40 mm out from the beam with 0.0005 rad of jaw tilt gives 40 \u00d7 0.0005 = 0.020 mm."
+    },
+    {
+     "h": "Temperature, force and setup",
+     "p": [
+      "The reference temperature for dimensions is 20 \u00b0C, set by ISO 1. Growth is \u0394L = \u03b1\u00b7L\u00b7\u0394T, with \u03b1 about 11.5 \u00d7 10\u207b\u2076 per \u00b0C for carbon steel and about 23 \u00d7 10\u207b\u2076 for aluminium. If a steel part and a steel gauge are both at 25 \u00b0C, their growth mostly cancels. If the part is aluminium and the gauge is steel, only half the aluminium's growth cancels, which is why shops soak parts in a controlled room before final inspection and why CMMs often carry temperature sensors.",
+      "Contact also changes things. Measuring force squeezes thin walls and soft materials, so micrometers use a ratchet or friction thimble for repeatable force. A tilted instrument measures a diagonal: the cosine error is roughly L\u00b7\u03b8\u00b2/2, small for small angles but always in the same direction. Dirt and burrs add their own thickness. Cleaning the part, deburring it and wiping the anvils is the cheapest accuracy improvement available."
+     ],
+     "ex": "A 300 mm aluminium part at 28 \u00b0C: \u0394L = 23\u00d710\u207b\u2076 \u00d7 300 \u00d7 8 = 0.055 mm longer than at 20 \u00b0C. Measured with a steel scale also at 28 \u00b0C, the scale grows 0.028 mm, so the reading is still about 0.028 mm too large."
+    },
+    {
+     "h": "How a CMM works",
+     "p": [
+      "A coordinate measuring machine carries a probe along three precise axes, usually on air bearings over a granite table. A touch-trigger probe signals the instant its ruby ball contacts the surface, and the controller records X, Y and Z of the ball centre. Before use, the ball is qualified on a reference sphere so the software knows its effective radius and can compensate for it. The operator then aligns the part mathematically by probing the datum features in the drawing's order, primary, secondary, tertiary, so results are reported in the same datum reference frame the designer specified.",
+      "Accuracy is stated as a maximum permissible error that grows with length, defined in ISO 10360-2, in the form A + L/K. That figure covers length measurement under stated conditions. It is not the uncertainty of every feature you measure, which also depends on temperature, fixturing, stylus length and probing strategy. Scanning probes and structured-light or laser scanners collect thousands to millions of points and capture form far better, though optical scanners are generally less accurate than tactile probing."
+     ],
+     "ex": "A CMM specified at 1.9 + L/300 \u00b5m (L in mm): at 450 mm the limit is 1.9 + 1.5 = 3.4 \u00b5m. For position, a hole measured 0.03 mm off in X and 0.04 mm off in Y has a position deviation of 2 \u00d7 \u221a(0.03\u00b2 + 0.04\u00b2) = 0.10 mm diameter."
+    },
+    {
+     "h": "Probing strategy and feature fitting",
+     "p": [
+      "Mathematically a line needs 2 points, a plane or circle 3, a sphere 4 and a cylinder 5. Those minimums always fit perfectly and therefore reveal nothing about form error. Practical inspection takes more, spread over the whole feature, for example 8 or more points around a bore at two or three depths. Even spacing with too few points can still mislead. A three-lobed hole from a drill or a three-jaw chuck has the same width in every direction when checked with a two-point instrument, yet a round pin of that size will not fit.",
+      "The fitting method matters as well. Least squares averages all the points and is stable, so it is the usual default and suits process control. But assembly depends on extremes. The size that governs whether a pin fits a hole is the largest cylinder that fits inside it, the maximum inscribed cylinder, and for a shaft it is the smallest cylinder that surrounds it, the minimum circumscribed. A least-squares diameter of a slightly oval hole reads larger than the pin that will really pass, so reports should state which method was used."
+     ],
+     "ex": "A bore is oval, 20.00 mm across one axis and 20.04 mm across the other. Least squares reports about 20.02 mm. The largest pin that enters is 20.00 mm, so relying on the average overstates the clearance by 0.02 mm."
+    },
+    {
+     "h": "Surface finish and accept-reject decisions",
+     "p": [
+      "Surface texture is measured by drawing a fine stylus across the surface and filtering out the longer waves. Ra is the average absolute deviation of the profile from its mean line. Rz is based on peak-to-valley heights and is more sensitive to scratches. Two surfaces with the same Ra can behave very differently, so sealing and bearing surfaces often specify more than one parameter. Typical Ra values are about 3.2 \u00b5m (125 \u00b5in) for general machining and 0.4 \u00b5m (16 \u00b5in) or better for grinding. In turning, the ideal peak-to-valley height is f\u00b2/(8r) for feed f and tool nose radius r, so halving the feed cuts it by a factor of four.",
+      "Finally, uncertainty has to enter the decision. A reading right at the limit has roughly a 50% chance of being out of tolerance. A guard band pulls the acceptance limits inward by some or all of U, so accepted parts are very likely good. The cost is rejecting some good parts near the edge, which is the economic case for better measurement: a smaller U gives production more usable tolerance. The rule should be agreed in advance between supplier and customer. ISO 14253-1 and ASME B89.7.3.1 describe standard decision rules."
+     ],
+     "ex": "Turning with f = 0.2 mm/rev and r = 0.8 mm: height = 0.04 \u00f7 6.4 = 0.00625 mm = 6.25 \u00b5m, giving an ideal Ra of about a quarter of that, 1.6 \u00b5m. Guard band: limits 25.000 \u00b1 0.025 mm with U = 0.006 mm become acceptance limits of 25.000 \u00b1 0.019 mm."
+    }
+   ],
+   "cards": [
+    [
+     "Traceability",
+     "An unbroken, documented chain of calibrations, each with stated uncertainty, back to a national or SI standard."
+    ],
+    [
+     "Expanded uncertainty U",
+     "Root-sum-square of the standard uncertainties times a coverage factor; k = 2 covers about 95%."
+    ],
+    [
+     "Abbe's principle",
+     "Put the measuring scale in line with the dimension measured. Error is about offset \u00d7 tilt angle (radians)."
+    ],
+    [
+     "Thermal growth",
+     "\u0394L = \u03b1\u00b7L\u00b7\u0394T from the 20 \u00b0C reference. Steel about 11.5, aluminium about 23 \u00d7 10\u207b\u2076 per \u00b0C."
+    ],
+    [
+     "GO / NO-GO gauge",
+     "GO checks the maximum material limit and must fit; NO-GO checks the least material limit and must not."
+    ],
+    [
+     "Guard band",
+     "Acceptance limits pulled inside the tolerance by some or all of the measurement uncertainty."
+    ]
+   ],
+   "quiz": [
+    {
+     "t": "num",
+     "q": "A 200 mm steel shaft (\u03b1 = 11.5 \u00d7 10\u207b\u2076 per \u00b0C) is measured at 30 \u00b0C. How much longer is it than at 20 \u00b0C, in micrometres (\u00b5m)?",
+     "v": 23,
+     "tol": 0.5,
+     "w": "11.5\u00d710\u207b\u2076 \u00d7 200 mm \u00d7 10 = 0.023 mm = 23 \u00b5m."
+    },
+    {
+     "t": "num",
+     "q": "Three independent standard uncertainties are 2, 3 and 6 \u00b5m. What is the expanded uncertainty with k = 2, in \u00b5m?",
+     "v": 14,
+     "tol": 0.1,
+     "w": "\u221a(4 + 9 + 36) = \u221a49 = 7 \u00b5m; 2 \u00d7 7 = 14 \u00b5m."
+    },
+    {
+     "t": "mc",
+     "q": "A micrometer repeats within 0.001 mm but always reads 0.02 mm high. How do you fix the error?",
+     "o": [
+      "Average more readings",
+      "Calibrate it and correct the bias",
+      "Use a display with more digits",
+      "Squeeze the part harder"
+     ],
+     "a": 1,
+     "w": "Averaging reduces random error only. A consistent bias is found and removed by calibration."
+    },
+    {
+     "t": "mc",
+     "q": "Which fit best represents the largest pin that will enter a measured hole?",
+     "o": [
+      "Least squares circle",
+      "Average of two diameters",
+      "Minimum circumscribed cylinder",
+      "Maximum inscribed cylinder"
+     ],
+     "a": 3,
+     "w": "The maximum inscribed cylinder is the largest one that fits inside the hole's surface."
+    },
+    {
+     "t": "txt",
+     "q": "What is the name of the principle that says the scale should lie in line with the dimension being measured?",
+     "acc": [
+      "Abbe",
+      "Abbe's principle",
+      "Abbe principle"
+     ],
+     "w": "Abbe's principle. A micrometer follows it; a caliper does not."
     }
    ]
   }
