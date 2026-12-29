@@ -1,27 +1,27 @@
 {
- "date": "2026-12-28",
- "headline": "Futures slip after a US strike on Cuba and a reversal on the chip bill",
- "summary": "US stock futures were lower early Monday, with Nasdaq 100 futures down about 1%. President Trump now says he won't sign the bill limiting chip exports to China, but it becomes law anyway, and chip stocks are falling. The US also struck a naval shipyard in Havana overnight, which hit airlines and cruise lines but barely moved oil. The index levels below are from Thursday, the last trading day before Christmas.",
+ "date": "2026-12-29",
+ "headline": "Stocks slip after the Cuba strike, and Treasury yields jump",
+ "summary": "US stocks edged lower Monday, with the S&P 500 down 0.2%. Tech and travel stocks fell after the US strike on Cuba and Trump's decision to let the chip export bill become law, but most of the early losses faded by the close. This morning the main story is interest rates: the 10-year Treasury yield has climbed to about 5.08%. Stock futures were down 0.1% to 0.2% early Tuesday. The levels below are Monday's closes, except bitcoin.",
  "markets": [
   {
    "name": "S&P 500",
-   "value": "7,430.93",
-   "change": "+0.71%"
+   "value": "7,418.97",
+   "change": "-0.16%"
   },
   {
    "name": "Dow",
-   "value": "50,539.15",
-   "change": "+0.86%"
+   "value": "50,481.92",
+   "change": "-0.11%"
   },
   {
    "name": "Nasdaq",
-   "value": "25,187.15",
-   "change": "+0.63%"
+   "value": "25,090.63",
+   "change": "-0.38%"
   },
   {
    "name": "Russell 2000",
-   "value": "2,701.40",
-   "change": "+0.47%"
+   "value": "2,692.19",
+   "change": "-0.34%"
   },
   {
    "name": "10-yr Treasury",
@@ -30,18 +30,18 @@
   },
   {
    "name": "WTI oil",
-   "value": "$80.93",
-   "change": "-0.44%"
+   "value": "$79.89",
+   "change": "-1.3%"
   },
   {
    "name": "Gold",
-   "value": "$3,646.70",
-   "change": "+0.78%"
+   "value": "about $3,605",
+   "change": "about -1.1%"
   },
   {
    "name": "Bitcoin",
-   "value": "about $48,300",
-   "change": "about -2% (24h)"
+   "value": "about $48,350",
+   "change": "about flat since Monday morning"
   }
  ],
  "sections": [
@@ -49,18 +49,18 @@
    "title": "The big picture",
    "items": [
     {
-     "headline": "US strikes a naval shipyard in Havana",
-     "body": "US jets hit a shipyard in the Port of Havana overnight. President Trump said the target was Cuba's drone and missile program and that the site was destroyed. The AP reported that officials have offered little evidence the drones threatened the US.\nCuban President Miguel Díaz-Canel said one person was hurt, denied having offensive weapons and said Cuba would respond forcefully to any attack. Cuba had made no immediate move to retaliate. US airlines are barred from Cuban airspace until 11 AM PT.",
-     "why": "Markets are treating this as a limited event so far. US oil was almost unchanged near $81, while cruise lines fell about 4% to 5% and big airlines about 2% before the open. Retaliation would change that.",
-     "source": "Associated Press",
-     "url": "https://www.ksl.com/article/51654964/us-launches-airstrikes-on-cuba-a-major-escalation-after-threatening-the-island-for-months"
+     "headline": "Treasury yields climb as investors expect more Fed hikes",
+     "body": "The 10-year Treasury yield rose about 0.05 points this morning to roughly 5.08%. Prices tracked by CME put the chance of another quarter-point Fed increase in January at about 82%.\nThe Fed raised its rate to a range of 4.00% to 4.25% this month and signaled more increases in 2027. Its preferred inflation measure, leaving out food and energy, was 3.4% in November, well above the 2% goal.",
+     "why": "The 10-year yield helps set mortgage and business loan rates. Higher yields also give investors a safer alternative to stocks. Wednesday's Fed minutes may show how strongly officials favor more hikes.",
+     "source": "Bloomberg via Swissinfo",
+     "url": "https://www.swissinfo.ch/eng/us-equity-futures-waver-as-treasury-yields-rise:-markets-wrap/92608019"
     },
     {
-     "headline": "Goods trade deficit hits a record $162.7 billion",
-     "body": "The US bought $162.7 billion more in goods than it sold in November, up from $149.7 billion in October. Economists had expected the gap to shrink to about $145.6 billion.\nImports rose 1.8%, led by capital goods, the category that covers machinery and other equipment. Exports fell 3.0%.",
-     "why": "A wider trade gap subtracts from measured economic growth, so fourth-quarter estimates may come down. Rising equipment imports also suggest businesses are still investing.",
-     "source": "StockAnalysis",
-     "url": "https://stockanalysis.com/news/us-goods-trade-deficit-november-2026/"
+     "headline": "Cuba cuts diplomatic ties but has not retaliated",
+     "body": "Cuba ended its remaining diplomatic relations with the US and ordered American diplomats to leave after Monday's strike on a Havana shipyard. President Díaz-Canel said Cuba would use force in self-defense, but it had made no military move.\nPresident Trump said \"we're not finished\" and also said the US is willing to talk. The AP reported that the US has not provided evidence for its claims about Cuban weapons.",
+     "why": "Markets still treat this as a contained event. Oil jumped briefly on the strike, then settled down 1.3% at $79.89. It was back near $81 this morning, with attacks on ships near the Strait of Hormuz the larger supply worry.",
+     "source": "Associated Press via ABC News",
+     "url": "https://abcnews.com/International/wireStory/trump-us-launched-strikes-cubas-drone-missile-program-139204917"
     }
    ]
   },
@@ -68,18 +68,18 @@
    "title": "Stocks and sectors",
    "items": [
     {
-     "headline": "Chip stocks fall as the export bill becomes law without Trump's signature",
-     "body": "Trump said Sunday that he won't sign the bill because it \"does serious damage\" to relations with China. On Thursday he had said he would. It becomes law anyway, because his 10-day window to act runs out before this Congress ends, and it takes effect January 1.\nBefore the open, Micron was down about 3%, AMD 2.6% and Nvidia 2%. In Seoul, SK Hynix closed down 3.7% and Samsung 2.7%.",
-     "why": "China has promised countermeasures, and Reuters has reported that it is weighing limits on rare earth exports. Its response may matter more to markets than the law itself.",
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/article/trump-wont-sign-chip-export-control-bill-saying-it-does-serious-damage-to-us-china-relations-221512574.html"
+     "headline": "Tech leads a small decline, and chip stocks recover most of their losses",
+     "body": "The Nasdaq was down 1.2% early Monday and finished down 0.4%. Oracle fell 1.9%, Netflix 1.5% and Meta 1.1%. Nvidia ended flat after an early drop, and AMD rose 0.6%.\nOracle was hurt by a Financial Times report that OpenAI, one of its largest customers, missed its own fourth-quarter targets.",
+     "why": "The rebound suggests investors had already expected much of the chip export law, which takes effect January 1. China's response is still unknown.",
+     "source": "Associated Press via WRAL",
+     "url": "https://www.wral.com/news/ap/8073a-asian-shares-advance-despite-losses-in-u-s-technology-stocks-after-strikes-on-cuba/"
     },
     {
-     "headline": "OpenAI reportedly misses its own targets, hitting its suppliers",
-     "body": "The Financial Times reported that OpenAI's fourth-quarter revenue fell short of internal goals and that it burned $13.5 billion in cash in the latest quarter.\nCompanies that rent computing power to OpenAI fell before the open. CoreWeave was down 5.6%, Nebius 5.1% and Oracle 3.6%.",
-     "why": "OpenAI plans to spend about $600 billion on computing through 2030, including a $300 billion contract with Oracle. If its growth slows, investors will question how much of that gets built.",
-     "source": "Stocktwits via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/crwv-nbis-orcl-openai-suppliers-090457679.html"
+     "headline": "Pentagon takes a Chinese memory chip maker off its military list",
+     "body": "The Pentagon removed CXMT, China's largest maker of DRAM memory, from its list of Chinese military companies. It said a federal appeals court ruling required the change, and that CXMT could be added again on other grounds.\nMicron opened more than 4% lower and closed down about 2%.",
+     "why": "Micron, Samsung and SK Hynix make roughly 90% of the world's DRAM, and CXMT makes most of the rest. Investors saw the change as helping a growing rival, although limits on selling it advanced chipmaking equipment remain.",
+     "source": "Chip Dispatch",
+     "url": "https://chipdispatch.com/articles/pentagon-removes-cxmt-from-1260h-list-memory-stocks-fall"
     }
    ]
   },
@@ -87,25 +87,30 @@
    "title": "Defense, aerospace and manufacturing",
    "items": [
     {
-     "headline": "Rare earth miners and defense stocks rise",
-     "body": "USA Rare Earth was up about 9% and MP Materials about 3% before the open, on the chance that China limits its own exports.\nNorthrop Grumman and Lockheed Martin each gained 1% or more after the Cuba strike. No new orders or budget changes have been tied to it.",
-     "why": "Rare earths go into motors, magnets, missiles and jets. A Chinese cutoff would help miners elsewhere but squeeze the factories that need the material.",
-     "source": "Chip Dispatch",
-     "url": "https://chipdispatch.com/articles/chip-export-bill-and-cuba-strike-knock-nasdaq-futures-1-lower"
+     "headline": "Texas factories produce more but feel worse",
+     "body": "The Dallas Fed's index of general business activity fell to -1.9 in December from 6.8, its first negative reading since April. Economists had expected about 4.5.\nThe details were stronger. Production jumped to 20.2 from 4.4, and new orders turned positive at 5.1. The index of raw material costs rose to 45.8 from 41.7.",
+     "why": "The headline number measures how managers feel about conditions, while production measures what they made. Output is rising, but so are costs, which adds to the inflation the Fed is fighting.",
+     "source": "StockAnalysis",
+     "url": "https://stockanalysis.com/news/dallas-fed-manufacturing-index-december-2026/"
     },
     {
-     "headline": "Army signs a counter-drone deal worth up to $100 million",
-     "body": "CX2, a company in El Segundo, California, won an Army contract for commercial systems that defend against small drones. It runs through December 2029 and drew 76 bids.\nThe same December 23 list included $87.6 million to Microchip Technology for Navy atomic clocks and $43.1 million to Sikorsky to support CH-53K helicopters.",
-     "why": "The Pentagon keeps turning to smaller, newer companies for drone defense, and 76 bids shows how crowded that field has become.",
-     "source": "ClearanceJobs",
-     "url": "https://news.clearancejobs.com/2026/12/23/from-navy-vessels-to-domestic-chips-inside-a-5-5-billion-defense-contract-roundup-2-2/"
-    },
+     "headline": "Lockheed wins up to $100 million for F-35 maintenance software",
+     "body": "The Navy contract covers continued work on ODIN, the system that tracks maintenance and parts for the F-35. It runs through December 2031 and was awarded without competition. No money was committed up front, because each order is funded separately.\nThe F-35 program said in November that it had begun retiring ALIS, the older system ODIN replaces.",
+     "why": "A jet that is waiting on parts or paperwork can't fly. Better maintenance software is one way to get more use out of aircraft the military already owns.",
+     "source": "GovConWire",
+     "url": "https://www.govconwire.com/articles/lockheed-martin-navy-contract-f35-odin-modernization"
+    }
+   ]
+  },
+  {
+   "title": "Around the world",
+   "items": [
     {
-     "headline": "Taiwan expects its largest wave of arms deliveries in 2027",
-     "body": "Unnamed security sources told the Taipei Times that deliveries will peak next year. The list includes 55 F-16V fighters, 18 HIMARS rocket launchers and the rest of an order of 685 Switchblade 300 drones.\nTaiwan also hopes to receive its first home-built submarine by the end of 2027.",
-     "why": "Much of this equipment is made in the US, so the schedule is a test of whether American factories can clear a long backlog. China objects to these sales.",
-     "source": "Taipei Times",
-     "url": "https://www.taipeitimes.com/News/front/archives/2026/12/27/2003870150"
+     "headline": "China criticizes the US but signals it wants calm",
+     "body": "Foreign Minister Wang Yi condemned the strike on Cuba in a speech Tuesday, but also called 2026 a \"historic\" year for US-China relations. He did not mention the chip export law, which his government has promised to answer with countermeasures.\nAsian markets rose Tuesday. South Korea's Kospi was up 1.2%, Hong Kong 1.1% and Japan's Nikkei 0.7% in early trading.",
+     "why": "China refines most of the world's rare earths, and limiting those exports is its strongest form of pressure. A milder response would protect the trade truce that runs until July 2027.",
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties"
     }
    ]
   },
@@ -113,38 +118,38 @@
    "title": "Crypto",
    "items": [
     {
-     "headline": "Bitcoin slips back after a Christmas theft at Coinbase",
-     "body": "Bitcoin traded near $48,300 early Monday, down about 2% in a day, after briefly passing $50,000 over Christmas.\nCoinbase confirmed that attackers used a bug in its deposit system to take company money on December 25. Outside researchers put the loss at roughly $80 million to $86 million. Coinbase says customer funds were not affected and the bug is fixed.",
-     "why": "The loss is about 1% of Coinbase's reported cash, but it is a reminder that even the largest US exchange can be breached.",
-     "source": "TechRadar",
-     "url": "https://www.techradar.com/pro/security/coinbase-confirms-attackers-hacked-its-systems-on-christmas-day"
+     "headline": "Mt. Gox moves $1.66 billion in bitcoin",
+     "body": "Wallets tied to Mt. Gox, the exchange that collapsed in 2014, sent about 34,358 bitcoin to new addresses late Sunday. It was their first move since June. It isn't clear who controls the new addresses, and the trustee has not commented.\nBitcoin fell about 2% to 3% on Monday and traded near $48,350 this morning.",
+     "why": "Mt. Gox is repaying former customers, and some may sell what they receive. A transfer alone doesn't mean the coins are being sold.",
+     "source": "Decrypt via Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/crypto/articles/mt-gox-wallets-move-1-165801902.html"
     }
    ]
   }
  ],
  "watch": [
-  "Any retaliation by Cuba, and any response from China to the chip export law",
-  "Today, 7:30 AM PT: Dallas Fed manufacturing survey for December. Economists expect 4.5, down from 6.8",
-  "Tuesday, December 29, 6:00 AM PT: October home prices",
+  "Any retaliation by Cuba, and China's response to the chip export law before it takes effect January 1",
+  "Today, 6:00 AM PT: October home prices. Economists expect a 2.4% rise from a year earlier, down from 2.6%",
+  "Today: the Treasury sells $44 billion of seven-year notes. Weak demand could push yields higher",
   "Wednesday, December 30: Chicago business activity index at 6:45 AM PT and minutes of the Fed's December meeting at 11:00 AM PT",
   "Thursday, December 31, 5:30 AM PT: weekly jobless claims. Markets are closed Friday, January 1"
  ],
  "terms": [
   {
-   "t": "Goods trade deficit",
-   "d": "The amount by which the value of physical goods a country imports is greater than the value of the goods it exports."
+   "t": "Treasury yield",
+   "d": "The yearly return an investor earns by lending money to the US government, which rises when bond prices fall."
   },
   {
-   "t": "Capital goods",
-   "d": "Long-lasting items such as machinery, computers and aircraft that businesses buy to produce other goods or services."
+   "t": "Fed minutes",
+   "d": "A detailed summary of a Federal Reserve meeting, released three weeks later, that shows what officials discussed and where they disagreed."
   },
   {
-   "t": "Stock futures",
-   "d": "Contracts that trade nearly around the clock and show where investors expect an index such as the S&P 500 to open."
+   "t": "DRAM",
+   "d": "The fast, short-term memory that computers, phones and AI servers use to hold the data they are working on."
   },
   {
-   "t": "Cash burn",
-   "d": "How much more cash a company spends than it brings in over a period, usually a quarter."
+   "t": "Diffusion index",
+   "d": "A survey score equal to the share of firms reporting an increase minus the share reporting a decrease, so a number above zero means more firms are growing than shrinking."
   }
  ]
 }
