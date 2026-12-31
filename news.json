@@ -1,47 +1,47 @@
 {
- "date": "2026-12-30",
- "headline": "Tech pulls stocks lower again as a weak bond sale lifts yields",
- "summary": "US stocks fell for a second day Tuesday, with the S&P 500 down 0.3% and the Nasdaq down 0.6%. Micron and Alphabet were among the biggest drags. The 10-year Treasury yield rose to about 5.06% after investors showed little interest in a sale of new government notes. Early Wednesday, S&P 500 futures were about flat and Nasdaq futures were slightly higher ahead of the Fed minutes at 11:00 AM PT. The levels below are from Tuesday, except bitcoin.",
+ "date": "2026-12-31",
+ "headline": "Stocks fall for a third day, then oil and copper jump",
+ "summary": "US stocks fell again Wednesday, with the S&P 500 down 0.8% and the Dow closing just below 50,000. The Fed's December minutes showed nearly all officials expect more rate increases. Early Thursday, stock futures were about half a percent lower. Oil was up more than 5% after reports that President Trump is weighing new strikes on Iran, and copper surged on a new 15% US import tariff. The levels below are from Wednesday, except bitcoin.",
  "markets": [
   {
    "name": "S&P 500",
-   "value": "7,393.40",
-   "change": "-0.34%"
+   "value": "7,331.44",
+   "change": "-0.84%"
   },
   {
    "name": "Dow",
-   "value": "50,455.94",
-   "change": "-0.05%"
+   "value": "49,962.51",
+   "change": "-0.98%"
   },
   {
    "name": "Nasdaq",
-   "value": "24,936.33",
-   "change": "-0.61%"
+   "value": "24,729.82",
+   "change": "-0.83%"
   },
   {
    "name": "Russell 2000",
-   "value": "2,686.33",
-   "change": "-0.22%"
+   "value": "2,645.17",
+   "change": "-1.53%"
   },
   {
    "name": "10-yr Treasury",
-   "value": "5.06%",
-   "change": "+0.03 pt"
+   "value": "about 5.07%",
+   "change": "little changed"
   },
   {
    "name": "WTI oil",
-   "value": "$78.93",
-   "change": "-1.2%"
+   "value": "$76.36",
+   "change": "-3.3%"
   },
   {
    "name": "Gold",
-   "value": "about $3,541",
-   "change": "-1.5%"
+   "value": "about $3,522",
+   "change": "-0.6%"
   },
   {
    "name": "Bitcoin",
-   "value": "about $48,800",
-   "change": "+1.5% early Wednesday"
+   "value": "about $51,000",
+   "change": "about +6% in 24 hours, early Thursday"
   }
  ],
  "sections": [
@@ -49,18 +49,18 @@
    "title": "The big picture",
    "items": [
     {
-     "headline": "A weak Treasury sale pushes borrowing costs up",
-     "body": "The Treasury sold $44 billion of seven-year notes Tuesday at a yield of 4.985%, higher than traders had expected just before the sale. Bids totaled 2.30 times the amount offered, the lowest since December 2021.\nThe 10-year yield briefly reached 5.10%, its highest in nearly four weeks, and was near 5.08% early Wednesday. Futures prices put the chance of a quarter-point Fed increase in January at about 85%.",
-     "why": "When buyers hold back, the government has to pay more to borrow, and mortgage and business loan rates tend to follow. Today's Fed minutes may show how many officials want to keep raising rates.",
-     "source": "Longbridge",
-     "url": "https://longbridge.com/en/news/310008294"
+     "headline": "Oil jumps on reports of possible new Iran strikes",
+     "body": "The New York Times and Axios reported that President Trump is seriously weighing new strikes on Iran after meeting with top officials Wednesday. The Times said he has not made a final decision.\nUS crude was up more than 5% early Thursday, near $80 a barrel. That more than reversed Wednesday's 3.3% drop, which followed an unexpected 5 million barrel rise in US stockpiles.",
+     "why": "Before the war began in February, about a fifth of the world's oil supply passed through the Strait of Hormuz, off Iran's coast. Higher oil prices feed into gasoline, shipping and inflation, which the Fed is already trying to bring down.",
+     "source": "Al Jazeera",
+     "url": "https://aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran"
     },
     {
-     "headline": "Home prices keep losing ground to inflation",
-     "body": "The Case-Shiller national index rose 1.9% in October from a year earlier, down from 2.1% in September. Inflation was 3.7%, so home values fell after adjusting for it, for the 17th month in a row.\nChicago led with a 6.5% gain, and Seattle had the steepest drop at 2.8%. A separate federal index fell 0.6% from September.",
-     "why": "Thirty-year mortgage rates are about 7.2%, which limits what buyers can pay. Slower housing affects builders, lenders, and makers of appliances and building materials.",
-     "source": "WRE News",
-     "url": "https://wrenews.com/sp-cotality-case-shiller-u-s-home-prices-rise-1-9-in-october-as-chicago-leads-and-inflation-outpaces-gains-for-17th-month/"
+     "headline": "Fed minutes point to more rate increases",
+     "body": "Minutes of the December 8-9 meeting showed nearly all Fed officials expect to keep raising rates gradually in 2027. All of them supported December's quarter-point increase, which took the Fed's rate to a range of 4% to 4.25%.\nTraders see about an 85% chance of another increase at the January 26-27 meeting. New jobless claims came in at 188,000 last week, matching forecasts and still low.",
+     "why": "Higher rates raise the cost of mortgages, car loans and business borrowing. Low layoffs give the Fed less reason to stop.",
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
     }
    ]
   },
@@ -68,18 +68,18 @@
    "title": "Stocks and sectors",
    "items": [
     {
-     "headline": "Micron falls 4.5% as memory price gains slow",
-     "body": "Research firm TrendForce expects DRAM memory prices to rise 3% to 8% next quarter, compared with its 10% to 15% forecast for this quarter. Micron has now fallen seven sessions in a row, losing about 17%.\nOther chip stocks fell too. AMD lost 1.5% and Nvidia 1.2%.",
-     "why": "Prices are still rising, just more slowly. Memory makers' profits depend heavily on price, so investors react quickly to signs that a strong stretch is fading.",
-     "source": "Motley Fool via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/why-micron-stock-keeps-falling-232501199.html"
+     "headline": "Micron falls for an eighth day as chip stocks slide",
+     "body": "Micron lost about 2% to $697.63, its longest losing streak since 2015. It has fallen about 19% over the eight days but is still up more than 150% this year.\nNvidia fell 2.5%. Cybersecurity stocks rose again after this week's theft of Google AI code, with CrowdStrike up 3.4% and Palo Alto Networks up 3%.",
+     "why": "Memory prices are expected to rise more slowly next quarter, and new US limits on chip sales to China are about to take effect. Both raise doubts about how long the chip boom can keep its pace.",
+     "source": "GuruFocus via Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/micron-faces-fresh-china-threat-105652818.html"
     },
     {
-     "headline": "Google says a hacker copied code from two Gemini models",
-     "body": "Alphabet told regulators that an attacker entered a cloud testing system on December 24 and 25 and copied code from two Gemini 4 models. Google found no sign that customer or user data was accessed.\nAlphabet closed down 1.6%. Security stocks rose, with Okta up 5%. Cisco gained 2.1% to a record.",
-     "why": "AI models are expensive to build, so stolen code could help rivals. The filing did not estimate the effect on Alphabet's business.",
-     "source": "StockAnalysis",
-     "url": "https://stockanalysis.com/news/google-gemini-model-code-stolen-breach/"
+     "headline": "SpaceX slips on a report about how it trained Grok",
+     "body": "The New York Times reported that SpaceX engineers used Anthropic's Claude to help train the Grok chatbot, and that Anthropic cut off their access. SpaceX shares fell about 2.3%.\nElon Musk said the report contained \"half-truths and outright lies\" and that he was the one who ended the access. (Anthropic makes Claude, which writes this briefing.)",
+     "why": "SpaceX also rents computing power to Anthropic under commitments of up to $120.5 billion through 2029. A dispute between the two could matter beyond Grok.",
+     "source": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-falls-2-report-trained-214811615.html"
     }
    ]
   },
@@ -87,59 +87,66 @@
    "title": "Defense, aerospace and manufacturing",
    "items": [
     {
-     "headline": "Raytheon wins up to $137 million for Navy jet warning systems",
-     "body": "The contract covers support for the ALR-67(V)3, which alerts F/A-18 pilots when enemy radar is tracking them. Work runs through December 2031.\nLockheed Martin received $69.8 million to support the targeting and night vision sensors on Apache helicopters through December 2027.",
-     "why": "Both are performance-based support contracts, which generally pay a company for keeping equipment ready to use. This kind of work can bring in steady revenue long after the equipment is sold.",
-     "source": "GSM Global News, from Pentagon contract notices",
-     "url": "https://gsmglobalnews.com/article/d20261229-mail-dodcontracts2.html"
+     "headline": "US puts a 15% tariff on refined copper",
+     "body": "President Trump signed the order Wednesday. The tariff starts Friday, January 1, and rises to 30% on January 1, 2028. It covers refined copper and copper alloys, while ore and scrap remain excluded.\nNew York copper futures jumped as much as 18% overnight, and London prices rose as much as 9% before giving back most of the gain.",
+     "why": "The US imports roughly half the copper it uses and has only two operating smelters. Makers of wiring, motors, electronics and machined parts could face higher material costs.",
+     "source": "The White House",
+     "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/"
     },
     {
-     "headline": "Stellantis sells its share of an Indiana battery plant",
-     "body": "Samsung SDI will pay $812 million for Stellantis' 49% stake in StarPlus Energy in Kokomo, making it the sole owner. The deal needs US Department of Energy approval and is expected to close in 2027.\nThe plant was planned for electric car batteries. It has been converting some lines to make batteries for energy storage and began shipping those this month.",
-     "why": "It shows factories built for electric cars finding another use. Converting existing lines can keep a plant busy when its original market grows more slowly than planned.",
-     "source": "Business Day",
-     "url": "https://www.businessday.co.za/motoring/2026-12-30-stellantis-to-sell-us-battery-jv-stake-to-samsung-sdi-for-812m/"
+     "headline": "Raytheon wins $548.5 million for Navy radar jammers",
+     "body": "The contract covers 12 sets of Next Generation Jammer pods for the EA-18G Growler, with ten for the US Navy and two for Australia. Work runs through July 2031, mostly in Mississippi and Texas.\nThe Pentagon also disclosed $293.2 million for Lockheed Martin's Sikorsky unit to build six more combat rescue helicopters, and $169.9 million for GE to supply T700 helicopter engine parts.",
+     "why": "The Growler's job is to blind enemy radar so other aircraft can operate. This is the sixth full-rate production lot, a sign that the newer jammer is well past development.",
+     "source": "TheStreet",
+     "url": "https://thestreet.com/investing/stocks/rtx-rtx-corporation-wins-548-5-million-us-navy-contract-for-next-gen-jammer-shipsets"
+    },
+    {
+     "headline": "Chicago business activity cools more than expected",
+     "body": "The Chicago Business Barometer fell to 53.9 in December from 57.4 in November. Economists had expected about 56.\nIt was the lowest reading since August, but anything above 50 still means growth.",
+     "why": "The Chicago area has a lot of manufacturing, so this survey is often read as an early hint for the national factory report. That one comes out Tuesday.",
+     "source": "Kitco",
+     "url": "https://www.kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude"
     }
    ]
   },
   {
-   "title": "Around the world",
+   "title": "Crypto",
    "items": [
     {
-     "headline": "China prepares its answer to the US chip law",
-     "body": "China's Foreign Ministry repeated that it will take \"resolute countermeasures\" if the US chip export law is carried out. The law takes effect Friday. Reuters reported last week that China is considering wider limits on rare earth exports, possibly a full ban.\nSeparately, Chinese rules requiring export licenses for certain advanced robots and their parts took effect Tuesday. Those were announced in November, before Congress passed the chip bill.",
-     "why": "China produced 91% of the world's refined rare earths for magnets in 2024. Motors, aircraft, weapons and factory equipment all use those magnets, so new limits could reach US manufacturers quickly.",
-     "source": "Seoul Economic Daily",
-     "url": "https://en.sedaily.com/world/2026/12/30/china-weighs-rare-earths-robots-law-to-counter-us-chip-act"
+     "headline": "Bitcoin climbs back above $51,000",
+     "body": "Bitcoin rose about 6% in 24 hours. Many traders who had bet on lower prices were forced to buy back in, which pushed the price up faster.\nDevelopers also moved closer to agreement on protecting bitcoin from future quantum computers, though that plan has no start date.",
+     "why": "Even after the jump, bitcoin is on course to lose about 42% this year, its worst since 2022.",
+     "source": "CoinDesk",
+     "url": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show"
     }
    ]
   }
  ],
  "watch": [
-  "Today, 6:45 AM PT: Chicago business activity index. Economists expect 56.6, down from 57.4",
-  "Today, 11:00 AM PT: minutes of the Fed's December 8-9 meeting",
-  "Oil: US crude fell about 2% early Wednesday, to just above $77, after an industry report showed stockpiles rose 8.5 million barrels",
-  "Thursday, 5:30 AM PT: weekly jobless claims. Stocks trade a full day",
-  "Friday, January 1: US markets are closed and the chip export law takes effect. Watch for China's response",
-  "Cuba: President Trump says the US has delivered its terms to Havana and that talks are continuing",
-  "Next week: the December jobs report is due Friday, January 8, at 5:30 AM PT"
+  "Today: last trading day of 2026. Stocks trade a full day, while the bond market closes early",
+  "Iran: any decision from President Trump on new strikes",
+  "Friday, January 1: US markets are closed and the copper tariff begins",
+  "This weekend: the US chip export law takes effect. Bloomberg reports China will probably start with small steps in response",
+  "Tuesday, January 5, 7:00 AM PT: national factory survey (ISM) and job openings",
+  "Friday, January 8, 5:30 AM PT: December jobs report",
+  "January 26-27: next Fed meeting"
  ],
  "terms": [
   {
-   "t": "Treasury auction",
-   "d": "A sale where the US government borrows money by offering new notes or bonds, with investors' bids setting the interest rate it pays."
+   "t": "Fed minutes",
+   "d": "A detailed summary of what Federal Reserve officials discussed at a meeting, published about three weeks later."
   },
   {
-   "t": "Bid-to-cover ratio",
-   "d": "The total amount investors offered to buy at an auction divided by the amount for sale, so a lower number means weaker demand."
+   "t": "Refined copper",
+   "d": "Copper that has been purified enough to make wire, motors and electronics, as opposed to raw ore or scrap."
   },
   {
-   "t": "Real home prices",
-   "d": "Home prices after subtracting inflation, which shows whether homes are gaining or losing value compared with everything else."
+   "t": "Short squeeze",
+   "d": "A fast price jump that happens when traders who bet on a fall have to buy back in to limit their losses."
   },
   {
-   "t": "Rare earths",
-   "d": "A group of 17 metals used in strong magnets, electronics and weapons that are mined in several countries but refined mostly in China."
+   "t": "Full-rate production",
+   "d": "The stage when a military product has passed its main tests and is being built at its normal planned pace."
   }
  ]
 }
