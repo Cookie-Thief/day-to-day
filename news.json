@@ -1,47 +1,47 @@
 {
- "date": "2026-12-31",
- "headline": "Stocks fall for a third day, then oil and copper jump",
- "summary": "US stocks fell again Wednesday, with the S&P 500 down 0.8% and the Dow closing just below 50,000. The Fed's December minutes showed nearly all officials expect more rate increases. Early Thursday, stock futures were about half a percent lower. Oil was up more than 5% after reports that President Trump is weighing new strikes on Iran, and copper surged on a new 15% US import tariff. The levels below are from Wednesday, except bitcoin.",
+ "date": "2027-01-01",
+ "headline": "Stocks end 2026 on a four-day slide as oil and interest rates jump",
+ "summary": "US markets are closed today for New Year's Day and reopen Monday. On Thursday, the S&P 500 fell 0.9%, its fourth loss in a row. Fears of new US strikes on Iran pushed oil up about 6%, and the 10-year Treasury yield jumped to about 5.2%. The S&P 500 still gained 6.1% for 2026. President Trump later said \"nothing imminent\" is planned on Iran. The levels below are Thursday's closes, except bitcoin.",
  "markets": [
   {
    "name": "S&P 500",
-   "value": "7,331.44",
-   "change": "-0.84%"
+   "value": "7,265.61",
+   "change": "-0.90%"
   },
   {
    "name": "Dow",
-   "value": "49,962.51",
-   "change": "-0.98%"
+   "value": "49,520.78",
+   "change": "-0.88%"
   },
   {
    "name": "Nasdaq",
-   "value": "24,729.82",
-   "change": "-0.83%"
+   "value": "24,493.17",
+   "change": "-0.96%"
   },
   {
    "name": "Russell 2000",
-   "value": "2,645.17",
-   "change": "-1.53%"
+   "value": "2,621.44",
+   "change": "-0.90%"
   },
   {
    "name": "10-yr Treasury",
-   "value": "about 5.07%",
-   "change": "little changed"
+   "value": "about 5.20%",
+   "change": "+0.14 pt"
   },
   {
    "name": "WTI oil",
-   "value": "$76.36",
-   "change": "-3.3%"
+   "value": "$80.87",
+   "change": "+5.9%"
   },
   {
    "name": "Gold",
-   "value": "about $3,522",
-   "change": "-0.6%"
+   "value": "about $3,577",
+   "change": "+1.6%"
   },
   {
    "name": "Bitcoin",
-   "value": "about $51,000",
-   "change": "about +6% in 24 hours, early Thursday"
+   "value": "about $49,400",
+   "change": "about -4% in 24 hours, early Friday"
   }
  ],
  "sections": [
@@ -49,18 +49,18 @@
    "title": "The big picture",
    "items": [
     {
-     "headline": "Oil jumps on reports of possible new Iran strikes",
-     "body": "The New York Times and Axios reported that President Trump is seriously weighing new strikes on Iran after meeting with top officials Wednesday. The Times said he has not made a final decision.\nUS crude was up more than 5% early Thursday, near $80 a barrel. That more than reversed Wednesday's 3.3% drop, which followed an unexpected 5 million barrel rise in US stockpiles.",
-     "why": "Before the war began in February, about a fifth of the world's oil supply passed through the Strait of Hormuz, off Iran's coast. Higher oil prices feed into gasoline, shipping and inflation, which the Fed is already trying to bring down.",
-     "source": "Al Jazeera",
-     "url": "https://aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran"
+     "headline": "A weak finish to a positive year",
+     "body": "The S&P 500 gained 6.1% in 2026, the Nasdaq 5.4% and the Dow 3.0%. December was the S&P 500's fourth losing month in a row, its longest such run since 2011.\nTen of the index's 11 sectors fell Thursday. Energy was the only one to rise, and only slightly.",
+     "why": "The year was still positive, but the market enters 2027 with falling prices, rising interest rates and expensive oil all at once.",
+     "source": "Stock Titan",
+     "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-31-2026"
     },
     {
-     "headline": "Fed minutes point to more rate increases",
-     "body": "Minutes of the December 8-9 meeting showed nearly all Fed officials expect to keep raising rates gradually in 2027. All of them supported December's quarter-point increase, which took the Fed's rate to a range of 4% to 4.25%.\nTraders see about an 85% chance of another increase at the January 26-27 meeting. New jobless claims came in at 188,000 last week, matching forecasts and still low.",
-     "why": "Higher rates raise the cost of mortgages, car loans and business borrowing. Low layoffs give the Fed less reason to stop.",
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+     "headline": "Trump says \"nothing imminent\" on Iran after oil jumps",
+     "body": "US crude settled up 5.9% at $80.87 a barrel on reports that President Trump was weighing new strikes. Brent, the global benchmark, settled at $90.33.\nAsked about strikes on New Year's Eve, Trump said \"nothing imminent, but Iran is misbehaving.\" Iran's foreign minister warned that any attack would bring a \"prompt and decisive response.\"",
+     "why": "Oil is a big reason interest rates jumped too. Costlier energy can push inflation up, which makes another Fed rate increase more likely.",
+     "source": "The Irish Times",
+     "url": "https://www.irishtimes.com/world/us/2027/01/01/trump-say-nothing-imminent-on-iran-amid-worries-of-new-strikes/"
     }
    ]
   },
@@ -68,18 +68,18 @@
    "title": "Stocks and sectors",
    "items": [
     {
-     "headline": "Micron falls for an eighth day as chip stocks slide",
-     "body": "Micron lost about 2% to $697.63, its longest losing streak since 2015. It has fallen about 19% over the eight days but is still up more than 150% this year.\nNvidia fell 2.5%. Cybersecurity stocks rose again after this week's theft of Google AI code, with CrowdStrike up 3.4% and Palo Alto Networks up 3%.",
-     "why": "Memory prices are expected to rise more slowly next quarter, and new US limits on chip sales to China are about to take effect. Both raise doubts about how long the chip boom can keep its pace.",
-     "source": "GuruFocus via Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/micron-faces-fresh-china-threat-105652818.html"
+     "headline": "Copper miners soar while airlines and cruise lines sink",
+     "body": "Freeport-McMoRan rose 12.5% and Southern Copper 4.5% after the US announced a 15% tariff on refined copper, which starts today. US copper futures closed about 10% higher.\nHigher fuel costs hit travel stocks. Norwegian Cruise Line fell 5.1%, United Airlines 4.2% and Delta 3.3%.",
+     "why": "The same day's news helped companies that sell raw materials and hurt companies that burn a lot of fuel. Delta gives the first big airline update on January 12.",
+     "source": "Kiplinger",
+     "url": "https://kiplinger.com/investing/stocks/dow-slides-441-points-in-final-session-of-2026-stock-market-today"
     },
     {
-     "headline": "SpaceX slips on a report about how it trained Grok",
-     "body": "The New York Times reported that SpaceX engineers used Anthropic's Claude to help train the Grok chatbot, and that Anthropic cut off their access. SpaceX shares fell about 2.3%.\nElon Musk said the report contained \"half-truths and outright lies\" and that he was the one who ended the access. (Anthropic makes Claude, which writes this briefing.)",
-     "why": "SpaceX also rents computing power to Anthropic under commitments of up to $120.5 billion through 2029. A dispute between the two could matter beyond Grok.",
-     "source": "Yahoo Finance",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-falls-2-report-trained-214811615.html"
+     "headline": "Chip stocks slip as China export limits become law",
+     "body": "Micron fell 2.6%, its ninth loss in a row, and Nvidia fell 1.3%. Nvidia ended lower for the year, its first annual decline since 2022.\nA new US law taking effect around January 1 bars sales of Nvidia's Blackwell chips to China and raises the penalties for violations. China has threatened to retaliate but has not announced specific steps.",
+     "why": "Limits that were once agency rules are now harder to reverse. Any Chinese response could affect chip supplies well beyond Nvidia.",
+     "source": "Chip Dispatch",
+     "url": "https://chipdispatch.com/articles/nvidia-s-china-ai-chip-curbs-harden-into-federal-law"
     }
    ]
   },
@@ -87,25 +87,25 @@
    "title": "Defense, aerospace and manufacturing",
    "items": [
     {
-     "headline": "US puts a 15% tariff on refined copper",
-     "body": "President Trump signed the order Wednesday. The tariff starts Friday, January 1, and rises to 30% on January 1, 2028. It covers refined copper and copper alloys, while ore and scrap remain excluded.\nNew York copper futures jumped as much as 18% overnight, and London prices rose as much as 9% before giving back most of the gain.",
-     "why": "The US imports roughly half the copper it uses and has only two operating smelters. Makers of wiring, motors, electronics and machined parts could face higher material costs.",
-     "source": "The White House",
-     "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/"
+     "headline": "US raises tariffs on Canadian cars and parts to 35%",
+     "body": "President Trump signed the order Thursday, lifting the rate from 25%. It takes effect within a week of a formal notice that has not yet been given a date.\nVehicles and parts that qualify under the US-Mexico-Canada trade agreement pay the tariff only on their non-US content. Canadian Prime Minister Mark Carney called the increase \"completely unjustified.\"",
+     "why": "US and Canadian auto plants depend on each other's parts. Together with the copper tariff, this could raise material costs for manufacturers early in the year.",
+     "source": "ABC News",
+     "url": "https://abcnews.com/Politics/trump-raises-tariffs-canadian-cars-auto-parts-35/story?id=139289412"
     },
     {
-     "headline": "Raytheon wins $548.5 million for Navy radar jammers",
-     "body": "The contract covers 12 sets of Next Generation Jammer pods for the EA-18G Growler, with ten for the US Navy and two for Australia. Work runs through July 2031, mostly in Mississippi and Texas.\nThe Pentagon also disclosed $293.2 million for Lockheed Martin's Sikorsky unit to build six more combat rescue helicopters, and $169.9 million for GE to supply T700 helicopter engine parts.",
-     "why": "The Growler's job is to blind enemy radar so other aircraft can operate. This is the sixth full-rate production lot, a sign that the newer jammer is well past development.",
-     "source": "TheStreet",
-     "url": "https://thestreet.com/investing/stocks/rtx-rtx-corporation-wins-548-5-million-us-navy-contract-for-next-gen-jammer-shipsets"
+     "headline": "Lockheed Martin leads the big defense stocks in 2026",
+     "body": "Lockheed was up about 34% for the year with one session left, compared with about 15% for RTX. L3Harris was down about 4%.\nLockheed's PAC-3 missile interceptor deal grew to $58.6 billion over seven years, and it plans to triple production capacity by the end of 2030.",
+     "why": "Demand for missile defense is now large enough to fill factories for years. The challenge for these companies is building fast enough.",
+     "source": "Stocktwits",
+     "url": "https://stocktwits.com/news-articles/markets/equity/lockheed-led-the-big-defense-stocks-early-in-2026-did-it-hold-off-rtx-and-l3-harris/cN3be5ZRag3"
     },
     {
-     "headline": "Chicago business activity cools more than expected",
-     "body": "The Chicago Business Barometer fell to 53.9 in December from 57.4 in November. Economists had expected about 56.\nIt was the lowest reading since August, but anything above 50 still means growth.",
-     "why": "The Chicago area has a lot of manufacturing, so this survey is often read as an early hint for the national factory report. That one comes out Tuesday.",
-     "source": "Kitco",
-     "url": "https://www.kitco.com/news/article/2026-12-30/gold-and-silver-extend-losses-hawkish-fed-minutes-sink-wall-street-crude"
+     "headline": "Boeing fuels Starliner for an uncrewed test",
+     "body": "Boeing has begun fueling its Starliner capsule in Florida for a flight to the International Space Station, no earlier than January 19. No crew will be aboard.\nThe flight will deliberately push the thrusters beyond normal conditions. Several shut down during the 2024 crewed flight, and heat and a deformed seal are the likely causes.",
+     "why": "The results will help NASA decide whether Starliner can carry astronauts again, possibly as early as 2028.",
+     "source": "R&D World",
+     "url": "https://rdworldonline.com/boeing-begins-fueling-starliner-ahead-of-january-propulsion-stress-test"
     }
    ]
   },
@@ -113,40 +113,41 @@
    "title": "Crypto",
    "items": [
     {
-     "headline": "Bitcoin climbs back above $51,000",
-     "body": "Bitcoin rose about 6% in 24 hours. Many traders who had bet on lower prices were forced to buy back in, which pushed the price up faster.\nDevelopers also moved closer to agreement on protecting bitcoin from future quantum computers, though that plan has no start date.",
-     "why": "Even after the jump, bitcoin is on course to lose about 42% this year, its worst since 2022.",
-     "source": "CoinDesk",
-     "url": "https://www.coindesk.com/markets/2026/12/31/bitcoin-jumps-above-usd51-000-and-zec-and-dash-steal-the-show"
+     "headline": "Bitcoin starts the year below $50,000",
+     "body": "Bitcoin briefly topped $51,000 on Thursday but could not hold it. It finished 2026 down 43.6%, including a 17% drop in December.",
+     "why": "Rising interest rates make riskier assets less attractive, and the Fed is expected to raise rates again.",
+     "source": "Cointelegraph",
+     "url": "https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks"
     }
    ]
   }
  ],
  "watch": [
-  "Today: last trading day of 2026. Stocks trade a full day, while the bond market closes early",
-  "Iran: any decision from President Trump on new strikes",
-  "Friday, January 1: US markets are closed and the copper tariff begins",
-  "This weekend: the US chip export law takes effect. Bloomberg reports China will probably start with small steps in response",
-  "Tuesday, January 5, 7:00 AM PT: national factory survey (ISM) and job openings",
-  "Friday, January 8, 5:30 AM PT: December jobs report",
-  "January 26-27: next Fed meeting"
+  "Today: US stock and bond markets are closed. The 15% refined copper tariff begins",
+  "Monday, January 4: first trading day of 2027",
+  "Tuesday, January 5, 7:00 AM PT: national factory survey (ISM), expected near 55.1, and job openings",
+  "January 6-9: CES technology show in Las Vegas",
+  "Friday, January 8, 5:30 AM PT: December jobs report, with about 70,000 new jobs expected",
+  "Wednesday, January 13: December consumer inflation report",
+  "January 26-27: next Fed meeting",
+  "Any date: new US action on Iran, or a Chinese response to the chip law"
  ],
  "terms": [
   {
-   "t": "Fed minutes",
-   "d": "A detailed summary of what Federal Reserve officials discussed at a meeting, published about three weeks later."
+   "t": "Treasury yield",
+   "d": "The yearly return investors get for lending money to the US government, which influences mortgage and other loan rates."
   },
   {
-   "t": "Refined copper",
-   "d": "Copper that has been purified enough to make wire, motors and electronics, as opposed to raw ore or scrap."
+   "t": "Brent crude",
+   "d": "The oil price used as the main global benchmark, while WTI is the main US one."
   },
   {
-   "t": "Short squeeze",
-   "d": "A fast price jump that happens when traders who bet on a fall have to buy back in to limit their losses."
+   "t": "Basis point",
+   "d": "One hundredth of a percentage point, so a yield moving from 5.06% to 5.20% rose 14 basis points."
   },
   {
-   "t": "Full-rate production",
-   "d": "The stage when a military product has passed its main tests and is being built at its normal planned pace."
+   "t": "Export controls",
+   "d": "Government rules that limit which products and technology companies can sell to certain countries."
   }
  ]
 }
